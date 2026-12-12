@@ -1,0 +1,15 @@
+node_modules/
+
+# Артефакты прогонов
+reports/generated/
+test-results/
+playwright-report/
+*.trace.zip
+*.heapsnapshot
+
+# Локальные временные файлы
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/

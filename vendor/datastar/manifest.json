@@ -1,0 +1,39 @@
+{
+  "name": "datastar",
+  "edition": "free",
+  "version": "1.0.5",
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/starfederation/datastar",
+    "tag": "v1.0.5",
+    "tagObjectSha": "315b5b6484b40480d422b3744bf36a92e45f4620",
+    "commitSha": "fb03989a5fbb5584d15198e1a4bac151a848ef08",
+    "releaseUrl": "https://github.com/starfederation/datastar/releases/tag/v1.0.5",
+    "releasePublishedAt": "2026-11-09T17:20:30Z",
+    "tagSignature": "GitHub API verification.verified=true (PGP, tagger Ben Croker, 2026-11-09T17:13:16Z). Проверено GitHub, не локально."
+  },
+  "retrievedAt": "2026-12-11T23:37:36Z",
+  "files": [
+    {
+      "path": "datastar.js",
+      "url": "https://raw.githubusercontent.com/starfederation/datastar/fb03989a5fbb5584d15198e1a4bac151a848ef08/bundles/datastar.js",
+      "upstreamPath": "bundles/datastar.js",
+      "gitBlobSha1": "6943114011a4cd301238e6cfdbba23b1c2cae6d9",
+      "sha256": "7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd",
+      "size": 35673
+    },
+    {
+      "path": "LICENSE.md",
+      "url": "https://raw.githubusercontent.com/starfederation/datastar/fb03989a5fbb5584d15198e1a4bac151a848ef08/LICENSE.md",
+      "upstreamPath": "LICENSE.md",
+      "gitBlobSha1": "0abc2194aa7722c00a6ff95f9623239b9a5f59e6",
+      "sha256": "17da0e216d3c6a819526f5b72a6a44d84d34bcd9beb4191ac6af89c1508ef08f",
+      "size": 1052
+    }
+  ],
+  "notes": [
+    "SHA-256 вычислен локально после загрузки; это контроль целостности локальной копии, а не подпись издателя.",
+    "gitBlobSha1 совпал с GitHub Contents API для ref v1.0.5 на момент загрузки.",
+    "Source map (bundles/datastar.js.map) не вендорится; сервер отвечает на него 404."
+  ]
+}

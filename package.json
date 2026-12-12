@@ -1,0 +1,24 @@
+{
+  "name": "datastar-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Локальный исследовательский стенд Datastar (DS-LAB). Только синтетические данные.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "22.17.1",
+    "npm": "11.6.2"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test --test-reporter=spec \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 --test-reporter=spec \"tests/e2e/**/*.test.mjs\"",
+    "verify:integrity": "node scripts/verify-vendor.mjs",
+    "verify": "npm run verify:integrity && npm test && npm run test:e2e",
+    "fingerprint": "node scripts/fingerprint.mjs",
+    "env": "node scripts/env-report.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
