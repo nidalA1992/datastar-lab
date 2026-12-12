@@ -1,0 +1,19 @@
+
+> datastar-lab@0.1.0 verify:mutations
+> node scripts/run-isolated.mjs node scripts/mutation-check.mjs
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+run 2026-12-12T14-34-49-678Z: копии .cache/mutation/2026-12-12T14-34-49-678Z, журналы reports/generated/mutation-runs/2026-12-12T14-34-49-678Z
+M0: CONTROL_PASS  verify:integrity=PASS(exit 0) test=PASS(exit 0) test:e2e=PASS(exit 0)
+M1: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M2: KILLED  verify:integrity=TARGET_FAIL(exit 1) test=TARGET_FAIL(exit 1) test:e2e=TARGET_FAIL(exit 1)
+M3a: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M3b: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M4a: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M4b: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M5a: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M5b: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M6a: KILLED  test:e2e=TARGET_FAIL(exit 1)
+M6b: KILLED  test:e2e=TARGET_FAIL(exit 1)
+project sources unchanged: true (4ac5c4d85a321fa2532fce74ada611ed8a8698f25f4a0e4a54ced0a28f4124cd)
+mutation run: PASS, KILLED 10/10

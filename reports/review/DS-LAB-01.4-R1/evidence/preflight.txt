@@ -1,0 +1,9 @@
+DS-LAB-01.4-R1 preflight (2026-12-12, до изменений)
+git branch / HEAD            feature/ds-lab-01.4 / ab315439714aff864c1fa41b4a70822358d8ee89
+origin/feature/ds-lab-01.4   ab315439714aff864c1fa41b4a70822358d8ee89 (= локальный), git status: clean
+npm run fingerprint          files: 104, 7d1851c73785bfa4a79620165a9c36b86268a9c9523a1ee63e4951ad6d6291bd (= R0)
+npm run verify:integrity     vendor integrity: datastar v1.0.5 (v1.0.5 @ fb03989a…) OK
+node -v / npm -v             v22.17.1 / 11.6.2
+gh api user / user.email     nidalA1992 / 94831849+nidalA1992@users.noreply.github.com
+порт 8640                    свободен (dev-сервер, запущенный по запросу PO, остановлен SIGTERM: graceful)
+Notion                       ТЗ R1 и Technical Review R0 прочитаны только через официальный Notion MCP

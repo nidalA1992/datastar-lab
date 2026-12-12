@@ -1,0 +1,21 @@
+
+> datastar-lab@0.1.0 lab:qualify
+> node scripts/run-isolated.mjs node scripts/lab-qualify.mjs
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+run 1 p00: exit=0 signal=null {"tests":11,"pass":11,"fail":0,"cancelled":0,"skipped":0,"todo":0} 6145ms
+run 1 e01: exit=0 signal=null {"tests":9,"pass":9,"fail":0,"cancelled":0,"skipped":0,"todo":0} 3538ms
+run 1 e02: exit=0 signal=null {"tests":8,"pass":8,"fail":0,"cancelled":0,"skipped":0,"todo":0} 14515ms
+run 2 p00: exit=0 signal=null {"tests":11,"pass":11,"fail":0,"cancelled":0,"skipped":0,"todo":0} 6323ms
+run 2 e01: exit=0 signal=null {"tests":9,"pass":9,"fail":0,"cancelled":0,"skipped":0,"todo":0} 3618ms
+run 2 e02: exit=0 signal=null {"tests":8,"pass":8,"fail":0,"cancelled":0,"skipped":0,"todo":0} 14294ms
+run 3 p00: exit=0 signal=null {"tests":11,"pass":11,"fail":0,"cancelled":0,"skipped":0,"todo":0} 6143ms
+run 3 e01: exit=0 signal=null {"tests":9,"pass":9,"fail":0,"cancelled":0,"skipped":0,"todo":0} 3467ms
+run 3 e02: exit=0 signal=null {"tests":8,"pass":8,"fail":0,"cancelled":0,"skipped":0,"todo":0} 14228ms
+run 4 p00: exit=0 signal=null {"tests":11,"pass":11,"fail":0,"cancelled":0,"skipped":0,"todo":0} 6133ms
+run 4 e01: exit=0 signal=null {"tests":9,"pass":9,"fail":0,"cancelled":0,"skipped":0,"todo":0} 3534ms
+run 4 e02: exit=0 signal=null {"tests":8,"pass":8,"fail":0,"cancelled":0,"skipped":0,"todo":0} 14247ms
+run 5 p00: exit=0 signal=null {"tests":11,"pass":11,"fail":0,"cancelled":0,"skipped":0,"todo":0} 6202ms
+run 5 e01: exit=0 signal=null {"tests":9,"pass":9,"fail":0,"cancelled":0,"skipped":0,"todo":0} 3585ms
+run 5 e02: exit=0 signal=null {"tests":8,"pass":8,"fail":0,"cancelled":0,"skipped":0,"todo":0} 14235ms
+lab qualify: PASS (15 строк, 140 test executions, без retry) → reports/generated/lab-qualify-2026-12-12T14-31-16-710Z/

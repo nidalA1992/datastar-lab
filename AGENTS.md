@@ -32,13 +32,17 @@ PO — пользователь. Technical Lead — ChatGPT. Исполните�
 - Установка браузера — только `npm run browsers:install`. Запрещены `npx playwright install` и любой
   `playwright install` в обход `scripts/run-isolated.mjs`.
 - Тесты и вспомогательные команды — только через npm-скрипты (`npm test`, `npm run test:e2e`, `npm run verify`,
-  `npm run env`, `npm run verify:mutations`, `npm run test:p00|test:e01|test:e02`, `npm run lab:qualify`, `npm run lab:heap`). Новая команда, которая загружает Playwright или запускает тесты,
+  `npm run env`, `npm run verify:mutations`, `npm run test:p00|test:e01|test:e02`, `npm run lab:qualify`, `npm run lab:heap`,
+  `npm run lab:screenshots`). Новый код, создающий сервер/браузер/context, регистрирует их в resource scope
+  (`scripts/lab-resources.mjs`) сразу после получения. Новая команда, которая загружает Playwright или запускает тесты,
   обязана идти через `scripts/run-isolated.mjs`, а браузер запускается только через
   `launchIsolatedChromium()` (launch contract R2: до запуска проверяется именно запускаемый headless shell,
   опции запуска фиксированы). Прямой `chromium.launch()` запрещён.
 - Рекурсивное удаление, создание каталогов и запись evidence/временных файлов — только через
   `scripts/fs-guard.mjs` (canonical root, strict containment, без symlink, без `..`). Новые прогоны пишут
   в уникальные per-run каталоги и не удаляют старые evidence.
+- Evidence для `reports/review/` готовится только через `scripts/evidence-pipeline.mjs` (`npm run evidence:publish`):
+  без `cp`/`mkdir`/`rm` в обход fs-guard, без перезаписи прежних evidence.
 - Ошибка изоляции (`[isolation:*]`), отказ в доступе или признаки записи за пределы проекта — остановиться и
   сообщить PO, не обходить.
 

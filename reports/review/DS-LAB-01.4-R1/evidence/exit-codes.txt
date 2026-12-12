@@ -1,0 +1,8 @@
+fingerprint-before exit=0
+verify:integrity exit=0
+verify exit=0
+lab:qualify exit=0
+lab:heap exit=0
+verify:mutations exit=0
+env exit=0
+fingerprint exit=0

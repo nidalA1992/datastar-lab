@@ -22,6 +22,8 @@
     "verify:mutations": "node scripts/run-isolated.mjs node scripts/mutation-check.mjs",
     "lab:heap": "node scripts/run-isolated.mjs node scripts/lab-heap.mjs",
     "lab:qualify": "node scripts/run-isolated.mjs node scripts/lab-qualify.mjs",
+    "lab:screenshots": "node scripts/run-isolated.mjs node scripts/lab-screenshots.mjs",
+    "evidence:publish": "node scripts/evidence-pipeline.mjs",
     "fingerprint": "node scripts/fingerprint.mjs",
     "env": "node scripts/run-isolated.mjs node scripts/env-report.mjs"
   },

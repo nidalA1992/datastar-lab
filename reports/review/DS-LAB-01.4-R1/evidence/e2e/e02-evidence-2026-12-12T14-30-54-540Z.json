@@ -1,0 +1,429 @@
+{
+  "runId": "2026-12-12T14-30-54-540Z",
+  "name": "e02",
+  "startedAt": "2026-12-12T14:30:54.627Z",
+  "playwright": "1.65.2",
+  "chromium": "159.0.8154.6",
+  "node": "v22.17.1",
+  "platform": "darwin arm64",
+  "chromiumExecutable": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "tests": {
+    "e02-01": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-01",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=62216c49-af7d-49cc-a3ce-768b42190336&run=a59251c9-9cb3-4280-b97a-7edab142623f"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "result": {
+          "applies": 2,
+          "active": 2,
+          "listeners": 2,
+          "intervals": 2,
+          "timeouts": 2,
+          "observers": 2,
+          "effects": 2,
+          "initialEffectRuns": 2,
+          "clicks": 1,
+          "effectDeltaOnTick": 2,
+          "handlerDeltaOnPing": 1,
+          "zombie": 0
+        },
+        "lifecycle": [
+          "apply n1#2",
+          "apply n1c#3"
+        ],
+        "resources": {
+          "active": "2",
+          "listeners": "2",
+          "intervals": "2",
+          "timeouts": "2",
+          "observers": "2",
+          "effects": "2",
+          "zombie": "0"
+        }
+      }
+    },
+    "e02-02": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-02",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=efd7d39f-19bc-4a00-bfd0-395921e0af3c&run=3f7376ac-1e47-434c-97e9-84dc76d16084"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "result": {
+          "appliesAfterChange": 1,
+          "cleanupsAfterChange": 1,
+          "activeAfterChange": 1,
+          "pingV1": 0,
+          "pingV2": 1,
+          "sameValueApplies": 1,
+          "sameValueCleanups": 1,
+          "activeAfterSame": 1,
+          "clickA": 0,
+          "clickB": 1,
+          "a": 1,
+          "b": 1,
+          "activeAfterRemove": 0,
+          "handlerAfterRemove": 0,
+          "effectAfterRemove": 0,
+          "activeAfterReadd": 1,
+          "zombie": 0,
+          "maxCleanupsPerId": 1
+        },
+        "lifecycle": [
+          "apply v1#2",
+          "apply v2#4",
+          "cleanup v1#2",
+          "apply v2#6",
+          "cleanup v2#4",
+          "cleanup v2#6",
+          "apply v3#10"
+        ],
+        "resources": {
+          "active": "1",
+          "listeners": "1",
+          "intervals": "1",
+          "timeouts": "1",
+          "observers": "1",
+          "effects": "1",
+          "zombie": "0"
+        }
+      }
+    },
+    "e02-03": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-03",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=94cca1a4-02f0-47db-bc3d-307c98c74c85&run=02d2f138-d925-4147-8b3f-5a153765f4c4"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "result": {
+          "mounted": 3,
+          "activeAfterChild": 2,
+          "cleanupsAfterChild": 1,
+          "idsAfterChild": "P,C2",
+          "activeAfterParent": 0,
+          "cleanupsAfterParent": 2,
+          "listeners": 0,
+          "intervals": 0,
+          "timeouts": 0,
+          "observers": 0,
+          "effects": 0,
+          "handlerDelta": 0,
+          "effectDelta": 0,
+          "intervalDelta": 0,
+          "observerDelta": 0,
+          "zombie": 0,
+          "maxCleanupsPerId": 1
+        },
+        "lifecycle": [
+          "apply P#2",
+          "apply C1#3",
+          "apply C2#4",
+          "cleanup C1#3",
+          "cleanup P#2",
+          "cleanup C2#4"
+        ],
+        "resources": {
+          "active": "0",
+          "listeners": "0",
+          "intervals": "0",
+          "timeouts": "0",
+          "observers": "0",
+          "effects": "0",
+          "zombie": "0"
+        }
+      }
+    },
+    "e02-04": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-04",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=bb46134f-08b5-456b-acca-989d63682c17&run=0c48ca8c-2e0a-47da-b52a-a74ed1ea525c"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "result": {
+          "moveApply": 1,
+          "moveCleanup": 1,
+          "identityPreserved": true,
+          "idChanged": true,
+          "sameTurnApply": 1,
+          "sameTurnCleanup": 1,
+          "separateRemoveActive": 0,
+          "separateReinsertActive": 1,
+          "clicksDelta": 1,
+          "pingDelta": 1,
+          "active": 1,
+          "zombie": 0,
+          "maxCleanupsPerId": 1
+        },
+        "lifecycle": [
+          "apply N#2",
+          "cleanup N#2",
+          "apply N#4",
+          "cleanup N#4",
+          "apply N#6",
+          "cleanup N#6",
+          "apply N#9"
+        ],
+        "resources": {
+          "active": "1",
+          "listeners": "1",
+          "intervals": "1",
+          "timeouts": "1",
+          "observers": "1",
+          "effects": "1",
+          "zombie": "0"
+        }
+      }
+    },
+    "e02-05": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-05",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=664b16c1-33af-4e01-8777-4fa6e194cadb&run=a667e8b1-07be-44a6-aca3-3de0cee7c97a"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "result": {
+          "cycles": 1000,
+          "cleanups": 1000,
+          "nonZeroAfterUnmount": 0,
+          "maxActive": 1,
+          "checkpoints": "0:0 100:0 250:0 500:0 750:0 1000:0",
+          "finalClicks": 1,
+          "finalPing": 1,
+          "finalActive": 1,
+          "endActive": 0,
+          "endListeners": 0,
+          "endIntervals": 0,
+          "endTimeouts": 0,
+          "endObservers": 0,
+          "endEffects": 0,
+          "zombie": 0,
+          "maxCleanupsPerId": 1
+        },
+        "lifecycle": [],
+        "resources": {
+          "active": "0",
+          "listeners": "0",
+          "intervals": "0",
+          "timeouts": "0",
+          "observers": "0",
+          "effects": "0",
+          "zombie": "0"
+        },
+        "duration": {
+          "ms": 9539
+        }
+      }
+    },
+    "e02-06": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-06",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=42c34107-b80e-4abc-b70e-3d156a088a50&run=7a13e997-ceac-496f-adcd-366d6a94787a"
+      ],
+      "blocked": [],
+      "pageErrors": [
+        "AggregateError: Datastar attribute cleanup failed",
+        "Datastar attribute cleanup failed"
+      ],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "result": {
+          "mounted": 3,
+          "errorCount": 1,
+          "error": "AggregateError: Datastar attribute cleanup failed",
+          "throwingCleanups": 1,
+          "cleanupsAfterRemove": 1,
+          "activeAfterRemove": 2,
+          "activeIds": "C,Z",
+          "detachedLive": 1,
+          "secondBindingDisposed": true,
+          "independentPing": 1,
+          "zombie": 0
+        },
+        "emergency": {
+          "released": 2,
+          "active": 0,
+          "listeners": 0,
+          "intervals": 0,
+          "effects": 0
+        },
+        "errors": [
+          "datastar.js (pinned v1.0.5):5:6032 error: AggregateError: Datastar attribute cleanup failed"
+        ],
+        "unexpected": [],
+        "expectedPageErrors": 2
+      }
+    },
+    "e02-07-context-1": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-07",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=9c1bae3c-1f8f-4adb-9671-47879fb17eb4&run=99476022-f553-497c-8ec7-1e6daa5fbe73",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=9c1bae3c-1f8f-4adb-9671-47879fb17eb4&run=775a99ae-d567-44b1-9b03-4b1c465704b4",
+        "http://127.0.0.1:65398/",
+        "http://127.0.0.1:65398/assets/lab.css"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "navigation": {
+          "framesAfterNavigation": 1
+        }
+      }
+    },
+    "e02-07-context-2": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-07",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=da273cd0-2017-4786-b803-3212bf1b4ba6&run=7f005d5e-2af7-4a76-9d13-19c1c5212014"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    },
+    "e02-07-context-3": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-07",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=c820552f-d14d-461a-9fc8-9279abb88a08&run=94311b03-b210-4bc7-b995-014e26aa12ef"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    },
+    "e02-07-context-4": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-07",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=85284128-f526-4bab-acc3-65cc9a0b8fb7&run=9952be54-3c5e-4e4f-8617-0581ac51129a"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    },
+    "e02-07-context-5": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02/e02-07",
+        "http://127.0.0.1:65398/assets/lab.css",
+        "http://127.0.0.1:65398/assets/playground/playground.css",
+        "http://127.0.0.1:65398/assets/playground/shell.js",
+        "http://127.0.0.1:65398/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65398/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65398/experiments/e02/modules/lifecycle-probe.js",
+        "http://127.0.0.1:65398/experiments/playground/frame?session=6047600e-845c-45f9-9acc-243c4958bcda&run=fa785b69-abe9-4de0-a64b-518fd0b4df25"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    },
+    "e02-index": {
+      "requests": [
+        "http://127.0.0.1:65398/experiments/e02",
+        "http://127.0.0.1:65398/assets/lab.css"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    }
+  },
+  "teardown": {
+    "browserConnected": false,
+    "serverListening": false,
+    "serverClose": {
+      "forced": false
+    },
+    "closed": [
+      "browser",
+      "server"
+    ],
+    "portAfterClose": "ECONNREFUSED"
+  },
+  "finishedAt": "2026-12-12T14:31:08.379Z"
+}

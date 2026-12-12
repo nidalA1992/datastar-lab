@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 import { CODE_ROOT, launchIsolatedChromium } from '../../scripts/browser-isolation.mjs';
 import { guardedMkdir, guardedWriteFile } from '../../scripts/fs-guard.mjs';
 import { createLabServer } from '../../src/server.mjs';
+import { createResourceScope, startOwnedLab } from '../../scripts/lab-resources.mjs';
 import { connect } from '../helpers.mjs';
 
 const require = createRequire(import.meta.url);
@@ -31,9 +32,23 @@ export const newRunId = () => new Date().toISOString().replace(/[:.]/g, '-');
 export async function startLab(name) {
   guardedMkdir(CODE_ROOT, REPORT_DIR);
   const runId = newRunId();
-  const lab = await createLabServer({ port: 0 });
-  const { browser, isolation } = await launchIsolatedChromium(chromium);
-  assert.equal(browser.version(), isolation.pinned.browserVersion);
+  // DS-LAB-01.4-R1 (RV-01): сервер и браузер регистрируются сразу после получения; при отказе launch или
+  // проверки версии уже полученные ресурсы закрываются, первичная ошибка сохраняется.
+  const scope = createResourceScope({ closeTimeoutMs: 15_000 });
+  /** @type {Awaited<ReturnType<typeof startOwnedLab>>} */
+  let started;
+  try {
+    started = await startOwnedLab(scope, {
+      createServer: () => createLabServer({ port: 0 }),
+      launch: () => launchIsolatedChromium(chromium),
+      verify: (b, iso) => assert.equal(b.version(), iso.pinned.browserVersion),
+    });
+  } catch (err) {
+    const report = await scope.closeAll();
+    if (report.errors.length) Object.assign(/** @type {object} */ (err), { cleanupErrors: report.errors });
+    throw err;
+  }
+  const { lab, browser, isolation } = started;
   /** @type {Record<string, any>} */
   const evidence = {
     runId,
@@ -54,7 +69,8 @@ export async function startLab(name) {
    * @param {{ viewport?: { width: number, height: number } }} [opts]
    */
   async function openGuardedPage(testName, opts = {}) {
-    const context = await browser.newContext({ serviceWorkers: 'block', viewport: opts.viewport ?? { width: 1440, height: 1000 } });
+    const contextName = `context:${testName}`;
+    const context = scope.adopt(contextName, await browser.newContext({ serviceWorkers: 'block', viewport: opts.viewport ?? { width: 1440, height: 1000 } }), (c) => c.close());
     /** @type {GuardEvidence} */
     const ev = { requests: [], blocked: [], pageErrors: [], console: [], failed: [] };
     await context.route('**/*', (route) => {
@@ -73,15 +89,17 @@ export async function startLab(name) {
     /** @type {Record<string, unknown>} */
     const notes = {};
     const finish = async () => {
-      await context.close();
       evidence.tests[testName] = { ...ev, notes };
+      await context.close();
+      scope.release(contextName);
     };
     return { context, page, ev, notes, finish };
   }
 
   async function stop() {
-    await browser.close();
-    const result = await lab.close({ forceAfterMs: 2_000 });
+    // Все оставшиеся ресурсы (contexts, browser, server) закрываются независимо друг от друга, с deadline.
+    const report = await scope.closeAll();
+    const result = report.errors.length ? { errors: report.errors.map((e) => e.message) } : { forced: false };
     /** @type {string} */
     let portAfterClose;
     try {
@@ -90,7 +108,7 @@ export async function startLab(name) {
     } catch (err) {
       portAfterClose = /** @type {NodeJS.ErrnoException} */ (err).code ?? String(err);
     }
-    evidence.teardown = { browserConnected: browser.isConnected(), serverListening: lab.server.listening, serverClose: result, portAfterClose };
+    evidence.teardown = { browserConnected: browser.isConnected(), serverListening: lab.server.listening, serverClose: result, closed: report.closed, portAfterClose };
     evidence.finishedAt = new Date().toISOString();
     guardedWriteFile(CODE_ROOT, path.join(REPORT_DIR, `${name}-evidence-${runId}.json`), `${JSON.stringify(evidence, null, 2)}\n`);
     assert.equal(browser.isConnected(), false);

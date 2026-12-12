@@ -1,0 +1,438 @@
+{
+  "runId": "2026-12-12T14-31-09-134Z",
+  "name": "playground-p00",
+  "startedAt": "2026-12-12T14:31:09.248Z",
+  "playwright": "1.65.2",
+  "chromium": "159.0.8154.6",
+  "node": "v22.17.1",
+  "platform": "darwin arm64",
+  "chromiumExecutable": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "tests": {
+    "canonical-source": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      }
+    },
+    "research-run": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=f25064ba-2d2d-4b16-bbe2-3246098dd913&run=b93e801f-d828-4835-aa8a-5d0bc40496ff"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "frameUrl": "/experiments/playground/frame",
+        "requests": [
+          "/assets/lab.css",
+          "/assets/playground/lab-probe.js",
+          "/assets/playground/playground.css",
+          "/assets/playground/shell.js",
+          "/experiments/e01/e01-01",
+          "/experiments/playground/frame",
+          "/vendor/datastar/datastar.js"
+        ]
+      }
+    },
+    "bundle-substitution": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    },
+    "frame-bundle-check": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=cf441f99-7b1a-4f28-8d97-937798a45bd7&run=9a6279c9-e34c-49d2-8c49-5ad0395c17ff"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "messages": [
+          {
+            "type": "ready"
+          },
+          {
+            "type": "status",
+            "state": "blocked",
+            "reason": "bundle sha256 943b1b3ca765f0e9232f71b19c20c55c57e968409b7203c61a0a32db3f7e1b29 не совпадает с pinned 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd"
+          }
+        ]
+      }
+    },
+    "edit-run-reset": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=a709c323-8748-46bd-8d5b-df9525e264b3&run=b3b32667-d13e-436d-b277-444319405309",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=a709c323-8748-46bd-8d5b-df9525e264b3&run=6416fc63-74fa-46db-af1d-0d9a82ce4bd3"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    },
+    "errors-visible": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=b4d9fdda-7597-48e2-bce5-332be24dcc63&run=b7602540-2577-4c3b-8a87-d9bb47761512",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=b4d9fdda-7597-48e2-bce5-332be24dcc63&run=338e4b2e-069a-4407-8cee-f62bbbf9f540",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=b4d9fdda-7597-48e2-bce5-332be24dcc63&run=7fa1e49d-609f-49d7-8ec2-eb74d574db4c",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=b4d9fdda-7597-48e2-bce5-332be24dcc63&run=35f53da9-06a3-4a7d-ab50-99e49a7c8353"
+      ],
+      "blocked": [],
+      "pageErrors": [
+        "SyntaxError: missing ) after argument list",
+        "missing ) after argument list",
+        "Error: синтетическая ошибка",
+        "синтетическая ошибка",
+        "Error: GenerateExpression\nMore info: https://data-star.dev/errors/generate_expression?metadata=%7B%22expression%22%3A%7B%22fnContent%22%3A%22return+%28%24%5B%27a%27%5D.%28%29%3B%22%2C%22value%22%3A%22%24a.%28%22%7D%2C%22error%22%3A%22Unexpected+token+%27%28%27%22%7D\nContext: {\n  \"expression\": {\n    \"fnContent\": \"return ($['a'].();\",\n    \"value\": \"$a.(\"\n  },\n  \"error\": \"Unexpected token '('\"\n}",
+        "GenerateExpression\nMore info: https://data-star.dev/errors/generate_expression?metadata=%7B%22expression%22%3A%7B%22fnContent%22%3A%22return+%28%24%5B%27a%27%5D.%28%29%3B%22%2C%22value%22%3A%22%24a.%28%22%7D%2C%22error%22%3A%22Unexpected+token+%27%28%27%22%7D\nContext: {\n  \"expression\": {\n    \"fnContent\": \"return ($['a'].();\",\n    \"value\": \"$a.(\"\n  },\n  \"error\": \"Unexpected token '('\"\n}"
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "SyntaxError: Unexpected token '('\n    at Function (<anonymous>)\n    at De (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:4:375)\n    at Hn (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:6:370)\n    at Ke.u.rx (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:5:8878)\n    at Object.n [as S] (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:9:11825)\n    at A (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:5:1120)\n    at Object.apply (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:9:11901)\n    at Ke (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:5:8940)\n    at Qt (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:5:6306)\n    at _n (blob:null/3b0fdc86-06d4-4c95-8cf6-fcf2c7ea0095:5:7470)",
+          "url": "http://127.0.0.1:65470/experiments/playground/frame?session=b4d9fdda-7597-48e2-bce5-332be24dcc63&run=7fa1e49d-609f-49d7-8ec2-eb74d574db4c"
+        }
+      ],
+      "failed": [],
+      "notes": {
+        "syntax": [
+          "example.js:6:18 error: SyntaxError: missing ) after argument list"
+        ],
+        "runtime": [
+          "example.js:42:76 error: Error: синтетическая ошибка"
+        ],
+        "expression": [
+          "console.error: SyntaxError: Unexpected token '('",
+          "datastar.js (pinned v1.0.5):2:1292 error: Error: GenerateExpression\nMore info: https://data-star.dev/errors/generate_expression?metadata=%7B%22expression%22%3A%7B%22fnContent%22%3A%22return+%28%24%5B%27a%27%5D.%28%29%3B%22%2C%22value%22%3A%22%24a.%28%22%7D%2C%22error%22%3A%22Unexpected+token+%27%28%27%22%7D\nContext: {\n  \"expression\": {\n    \"fnContent\": \"return ($['a'].();\",\n    \"value\": \"$a.(\"\n  },\n  \"error\": \"Unexpected token '('\"\n}"
+        ],
+        "importError": [
+          "bootstrap: example.js: импорт «https://external.invalid/evil.js» запрещён; доступны: datastar, lab"
+        ]
+      }
+    },
+    "fresh-run": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=f12dabb9-8374-4961-bf67-f4b677242ee4&run=4e8fddff-d59b-4ba5-af8f-d30182a3db73",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=f12dabb9-8374-4961-bf67-f4b677242ee4&run=9eda2ab0-5c08-4d2d-9f6b-b9b68f19e070"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    },
+    "sandbox": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=74ff1785-8b87-4ce3-9d36-f05488b9dca6&run=0fd26100-e7df-4ea2-a2a3-9c7dfbff00a6"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [
+        {
+          "type": "error",
+          "text": "Unsafe attempt to initiate navigation for frame with URL 'http://127.0.0.1:65470/experiments/e01/e01-01' from frame with URL 'http://127.0.0.1:65470/experiments/playground/frame?session=74ff1785-8b87-4ce3-9d36-f05488b9dca6&run=0fd26100-e7df-4ea2-a2a3-9c7dfbff00a6'. The frame attempting navigation of the top-level window is sandboxed, but the flag of 'allow-top-navigation' or 'allow-top-navigation-by-user-activation' is not set.\n",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Blocked opening 'https://external.invalid/popup' in a new window because the request was made in a sandboxed frame whose 'allow-popups' permission is not set.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Blocked form submission to 'https://external.invalid/submit?' because the form's frame is sandboxed and the 'allow-forms' permission is not set.",
+          "url": ""
+        }
+      ],
+      "failed": [],
+      "notes": {
+        "probe": {
+          "origin": "null",
+          "parentDocument": {
+            "ok": false,
+            "error": "SecurityError"
+          },
+          "parentLocation": {
+            "ok": false,
+            "error": "SecurityError"
+          },
+          "topNavigation": {
+            "ok": false,
+            "error": "SecurityError"
+          },
+          "localStorage": {
+            "ok": false,
+            "error": "SecurityError"
+          },
+          "sessionStorage": {
+            "ok": false,
+            "error": "SecurityError"
+          },
+          "cookie": {
+            "ok": false,
+            "error": "SecurityError"
+          },
+          "indexedDB": {
+            "ok": false,
+            "error": "SecurityError"
+          },
+          "popup": {
+            "ok": true,
+            "value": "null"
+          },
+          "rtc": "undefined",
+          "secureContext": true
+        },
+        "consoleErrors": [
+          "Unsafe attempt to initiate navigation for frame with URL 'http://127.0.0.1:65470/experiments/e01/e01-01' from frame with URL 'http://127.0.0.1:65470/experiments/playground/frame?session=74ff1785-8b87-4ce3-9d36-f05488b9dca6&run=0fd26100-e7df-4ea2-a2a3-9c7dfbff00a6'. The frame attempting navigation of the top-level window is sandboxed, but the flag of 'allow-top-navigation' or 'allow-top-navigation-by-user-activation' is not set.\n",
+          "Blocked opening 'https://external.invalid/popup' in a new window because the request was made in a sandboxed frame whose 'allow-popups' permission is not set.",
+          "Blocked form submission to 'https://external.invalid/submit?' because the form's frame is sandboxed and the 'allow-forms' permission is not set."
+        ]
+      }
+    },
+    "forged-messages": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=82b9c9ab-f0b6-4709-9cfc-74782557a642&run=14d45379-c92a-4a5f-8c81-8d67a8f69355"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {
+        "rejected": 10,
+        "lastRejectReason": "source"
+      }
+    },
+    "external-blocked": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/e01/e01-01",
+        "http://127.0.0.1:65470/assets/lab.css",
+        "http://127.0.0.1:65470/assets/playground/playground.css",
+        "http://127.0.0.1:65470/assets/playground/shell.js",
+        "http://127.0.0.1:65470/vendor/datastar/datastar.js",
+        "http://127.0.0.1:65470/assets/playground/lab-probe.js",
+        "http://127.0.0.1:65470/experiments/playground/frame?session=e8f00374-d4df-4d06-a6a1-c9dc30858131&run=def8dfe6-558e-4e0e-96f4-c4eb3fa44e21",
+        "https://external.invalid/pixel.png",
+        "https://external.invalid/x.css",
+        "https://external.invalid/m.js",
+        "https://external.invalid/sse"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [
+        {
+          "type": "error",
+          "text": "Connecting to 'https://external.invalid/beacon' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Connecting to 'https://external.invalid/data' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Fetch API cannot load https://external.invalid/data. Refused to connect because it violates the document's Content Security Policy.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Connecting to 'http://127.0.0.1:65470/healthz' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Fetch API cannot load http://127.0.0.1:65470/healthz. Refused to connect because it violates the document's Content Security Policy.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Loading the image 'https://external.invalid/pixel.png' violates the following Content Security Policy directive: \"img-src data:\". The action has been blocked.",
+          "url": "http://127.0.0.1:65470/experiments/playground/frame?session=e8f00374-d4df-4d06-a6a1-c9dc30858131&run=def8dfe6-558e-4e0e-96f4-c4eb3fa44e21"
+        },
+        {
+          "type": "error",
+          "text": "Loading the stylesheet 'https://external.invalid/x.css' violates the following Content Security Policy directive: \"style-src 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Loading the script 'https://external.invalid/m.js' violates the following Content Security Policy directive: \"script-src 'sha256-FpX/FQE7U17Tm8Sh21q+Ve/iwu+JZoG8Mde0jUmf3Jo=' blob: 'unsafe-eval'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Connecting to 'wss://external.invalid/ws' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Connecting to 'https://external.invalid/sse' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "url": "http://127.0.0.1:65470/experiments/playground/frame?session=e8f00374-d4df-4d06-a6a1-c9dc30858131&run=def8dfe6-558e-4e0e-96f4-c4eb3fa44e21"
+        },
+        {
+          "type": "error",
+          "text": "Framing 'https://external.invalid/' violates the following Content Security Policy directive: \"frame-src 'none'\". The request has been blocked.\n",
+          "url": ""
+        },
+        {
+          "type": "error",
+          "text": "Framing 'https://external.invalid/' violates the following Content Security Policy directive: \"frame-src 'self'\". The request has been blocked.\n",
+          "url": ""
+        }
+      ],
+      "failed": [
+        {
+          "url": "https://external.invalid/pixel.png",
+          "failure": "csp"
+        },
+        {
+          "url": "https://external.invalid/x.css",
+          "failure": "csp"
+        },
+        {
+          "url": "https://external.invalid/m.js",
+          "failure": "csp"
+        },
+        {
+          "url": "https://external.invalid/sse",
+          "failure": "csp"
+        }
+      ],
+      "notes": {
+        "results": {
+          "fetch": "rejected:TypeError",
+          "fetchOwnOrigin": "rejected:TypeError",
+          "img": "rejected:Error",
+          "css": "rejected:Error",
+          "import": "rejected:TypeError",
+          "ws": "rejected:Error",
+          "eventSource": "rejected:Error",
+          "nested": "resolved",
+          "beacon": "true"
+        },
+        "consoleErrors": [
+          "Connecting to 'https://external.invalid/beacon' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "Connecting to 'https://external.invalid/data' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "Fetch API cannot load https://external.invalid/data. Refused to connect because it violates the document's Content Security Policy.",
+          "Connecting to 'http://127.0.0.1:65470/healthz' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "Fetch API cannot load http://127.0.0.1:65470/healthz. Refused to connect because it violates the document's Content Security Policy.",
+          "Loading the image 'https://external.invalid/pixel.png' violates the following Content Security Policy directive: \"img-src data:\". The action has been blocked.",
+          "Loading the stylesheet 'https://external.invalid/x.css' violates the following Content Security Policy directive: \"style-src 'unsafe-inline'\". Note that 'style-src-elem' was not explicitly set, so 'style-src' is used as a fallback. The action has been blocked.",
+          "Loading the script 'https://external.invalid/m.js' violates the following Content Security Policy directive: \"script-src 'sha256-FpX/FQE7U17Tm8Sh21q+Ve/iwu+JZoG8Mde0jUmf3Jo=' blob: 'unsafe-eval'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+          "Connecting to 'wss://external.invalid/ws' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "Connecting to 'https://external.invalid/sse' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.",
+          "Framing 'https://external.invalid/' violates the following Content Security Policy directive: \"frame-src 'none'\". The request has been blocked.\n",
+          "Framing 'https://external.invalid/' violates the following Content Security Policy directive: \"frame-src 'self'\". The request has been blocked.\n"
+        ],
+        "cspReports": [
+          "CSP заблокировала https://external.invalid/beacon [connect-src]",
+          "CSP заблокировала https://external.invalid/data [connect-src]",
+          "CSP заблокировала http://127.0.0.1:65470/healthz [connect-src]",
+          "CSP заблокировала https://external.invalid/pixel.png [img-src]",
+          "CSP заблокировала https://external.invalid/x.css [style-src-elem]",
+          "CSP заблокировала https://external.invalid/m.js [script-src-elem]",
+          "CSP заблокировала wss://external.invalid/ws [connect-src]",
+          "CSP заблокировала https://external.invalid/sse [connect-src]",
+          "CSP заблокировала https://external.invalid [frame-src]"
+        ],
+        "foreignRequestEvents": [
+          "https://external.invalid/pixel.png",
+          "https://external.invalid/x.css",
+          "https://external.invalid/m.js",
+          "https://external.invalid/sse"
+        ],
+        "frameUrlAfterNavigation": "chrome-error://chromewebdata/"
+      }
+    },
+    "frame-direct": {
+      "requests": [
+        "http://127.0.0.1:65470/experiments/playground/frame"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": [],
+      "notes": {}
+    }
+  },
+  "teardown": {
+    "browserConnected": false,
+    "serverListening": false,
+    "serverClose": {
+      "forced": false
+    },
+    "closed": [
+      "browser",
+      "server"
+    ],
+    "portAfterClose": "ECONNREFUSED"
+  },
+  "finishedAt": "2026-12-12T14:31:15.145Z"
+}

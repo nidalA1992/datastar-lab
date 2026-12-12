@@ -129,6 +129,8 @@ npm run test:e01          # E01: 8 сценариев, независимый or
 npm run test:e02          # E02: 7 функциональных сценариев (включая 1000 циклов), teardown, 5 свежих context
 npm run lab:qualify       # 5 независимых прогонов P00/E01/E02 без retry → reports/generated/lab-qualify-<run>/
 npm run lab:heap          # E02-08: heap-серии native/datastar/leak 3×3 через CDP → reports/generated/heap-<run>/
+npm run lab:screenshots   # скриншоты Playground для ручного review UX → reports/generated/screenshots-<run>/
+npm run evidence:publish -- <plan.json>   # guarded публикация evidence в reports/review/DS-LAB-01.4-R1 (см. ниже)
 npm run env               # версии OS/Node/npm/Playwright/Datastar, путь и версия Chromium из локального кеша
 npm run fingerprint       # SHA-256 исходников (без .git, node_modules, .cache, reports/generated, reports/review)
 ```
@@ -144,6 +146,26 @@ Playwright traces `trace-*.zip`; мутации — `mutation-runs/<runId>/` (ж
 origin прерывается и роняет тест). Мутации M3a/M3b проверяют каждый слой отдельно. Это изоляция браузерного
 контекста, а **не** сетевая изоляция на уровне ОС: процессы Node и браузера технически могут открыть
 соединение, просто тесты такие соединения фиксируют и падают.
+
+## Квалификация и evidence (DS-LAB-01.4-R1)
+
+- **Владение ресурсами** (`scripts/lab-resources.mjs`): E2E-хелпер, `lab:heap` и `lab:screenshots` регистрируют
+  сервер, браузер, contexts и CDP сразу после получения; при отказе старта (launch, версия браузера), сценария
+  или записи evidence уже полученные ресурсы закрываются в обратном порядке, каждый close ограничен deadline,
+  отказ одного close не мешает остальным. Первичная ошибка сохраняется, ошибки cleanup — отдельно; ошибка
+  cleanup никогда не даёт PASS. Зависший close помечается `CLEANUP_TIMEOUT` (процессы по имени/PID не убиваются).
+- **Квалификация** (`scripts/qualify-oracle.mjs`): `lab:qualify` принимает только полную матрицу 5 × (P00 11,
+  E01 9, E02 8) — 15 строк, 140 test executions, exit 0, без signal/spawn error, сводка однозначно распознана,
+  fail/cancelled/skipped/todo = 0. Отказ изоляции останавливает выполнение (BLOCKED).
+- **Heap** (`scripts/heap-series.mjs`): превышение лимита, нарушение инварианта ресурсов, pageerror/blocked или
+  ошибка останавливают все дальнейшие точки, прогоны и режимы; сохраняются данные до аварийной точки и список
+  невыполненных серий; вердикт для неполного набора не вычисляется; exit ≠ 0.
+- **Evidence** (`scripts/evidence-pipeline.mjs`): staging → очистка → manifest → доставка, всё через fs-guard.
+  План `reports/generated/<…>/plan.json`: `{ "runId", "include": [пути относительно reports/generated],
+  "rename": { src: dest }, "manifest": true }`. Источник — только явный список обычных текстовых файлов
+  (`.txt/.json/.jsonl/.md`, ≤ 4 MiB) внутри `reports/generated`, без symlink/`..`/абсолютных путей и запрещённых
+  имён; назначение — только новые файлы в `reports/review/DS-LAB-01.4-R1` (без перезаписи R0). План проверяется
+  целиком до чтения; признаки credentials после очистки отменяют публикацию всего набора.
 
 ## Структура
 
@@ -163,7 +185,8 @@ src/integrity.mjs        проверка vendor по manifest (сервер н�
 src/public/lab.css       стили
 scripts/                 verify-vendor, fingerprint (+ source-files), env-report,
                          browser-isolation, run-isolated, install-browsers, fs-guard,
-                         mutation-check (+ mutation-classify), lab-qualify, lab-heap
+                         mutation-check (+ mutation-classify), lab-qualify (+ qualify-oracle),
+                         lab-heap (+ heap-series), lab-screenshots, lab-resources, evidence-pipeline
 tests/unit/              node:test
 tests/e2e/               node:test + Playwright
 reports/                 README; generated/ — артефакты прогонов (игнорируются); review/ — проверенные evidence
