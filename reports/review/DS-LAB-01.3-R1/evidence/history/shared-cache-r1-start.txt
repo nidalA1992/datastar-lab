@@ -1,0 +1,37 @@
+# shared cache read-only metadata snapshot (BEFORE R1)
+taken_at_utc: 2026-12-12T00:07:49Z
+path: /Users/nidal/Library/Caches/ms-playwright
+total 0
+drwxr-xr-x@  11 nidal  staff   352 12 дек 02:38 .
+drwx------+ 175 nidal  staff  5600 12 дек 02:58 ..
+drwxr-xr-x@   5 nidal  staff   160 12 дек 02:38 .links
+drwxr-xr-x@   3 nidal  staff    96 16 янв  2026 .settings
+drwxr-xr-x@   5 nidal  staff   160 26 июл 16:35 chromium_headless_shell-1234
+drwxr-xr-x@   5 nidal  staff   160 12 дек 02:38 chromium_headless_shell-1255
+drwxr-xr-x@   5 nidal  staff   160 26 июл 16:35 chromium-1234
+drwxr-xr-x@   5 nidal  staff   160 12 дек 02:38 chromium-1255
+drwxr-xr-x@   6 nidal  staff   192 16 янв  2026 ffmpeg-1011
+drwxr-xr-x@   6 nidal  staff   192 12 дек 02:38 ffmpeg-1013
+drwxr-xr-x@  23 nidal  staff   736  7 авг 15:33 webkit-2336
+
+chromium_headless_shell-1234	entries=3	du_kb=200744	mtime=2026-07-26T16:35:53
+chromium_headless_shell-1255	entries=3	du_kb=211068	mtime=2026-12-12T02:38:35
+chromium-1234	entries=3	du_kb=364372	mtime=2026-07-26T16:35:53
+chromium-1255	entries=3	du_kb=385992	mtime=2026-12-12T02:38:35
+ffmpeg-1011	entries=4	du_kb=2548	mtime=2026-01-16T20:12:55
+ffmpeg-1013	entries=4	du_kb=2972	mtime=2026-12-12T02:38:35
+webkit-2336	entries=21	du_kb=299040	mtime=2026-08-07T15:33:50
+
+## .links (names/mtime only; contents not read — may reference other projects)
+total 24
+drwxr-xr-x@  5 nidal  staff  160 12 дек 02:38 .
+drwxr-xr-x@ 11 nidal  staff  352 12 дек 02:38 ..
+-rw-r--r--@  1 nidal  staff   69 26 июл 16:30 3fd0c8624a88a80ad22257da05a4c910f072df8f
+-rw-r--r--@  1 nidal  staff   71 12 дек 02:38 48a2ceb529623424d43cdbc61b138f43bf12b5a0
+-rw-r--r--@  1 nidal  staff   62  7 авг 15:33 e40652c21efad42901d1379131466fd307d5217e
+
+## .settings (names only)
+total 8
+drwxr-xr-x@  3 nidal  staff   96 16 янв  2026 .
+drwxr-xr-x@ 11 nidal  staff  352 12 дек 02:38 ..
+-rw-r--r--@  1 nidal  staff   30 16 янв  2026 traceviewer.json

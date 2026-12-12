@@ -1,0 +1,4 @@
+# diff BEFORE(resume) vs AFTER(resume), entries/du/mtime per dir + ls -la
+IDENTICAL
+# vs R1 start snapshot 2026-12-12T00:07:49Z (entries lines)
+IDENTICAL

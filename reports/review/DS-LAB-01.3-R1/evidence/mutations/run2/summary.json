@@ -1,0 +1,163 @@
+{
+  "finishedAt": "2026-12-12T00:42:24.822Z",
+  "workDir": ".cache/mutation",
+  "fingerprintBefore": "fd8e177d3a3fbbe9e4ee40679d3ce1661368fe796624527101cefbb420d01e79",
+  "fingerprintAfter": "fd8e177d3a3fbbe9e4ee40679d3ce1661368fe796624527101cefbb420d01e79",
+  "sourcesUnchanged": true,
+  "results": [
+    {
+      "id": "M0",
+      "description": "контроль: немодифицированная копия",
+      "verdict": "CONTROL_PASS",
+      "steps": [
+        {
+          "script": "verify:integrity",
+          "expected": "pass",
+          "actual": "pass",
+          "exitCode": 0,
+          "counts": {},
+          "log": "M0-verify-integrity.log"
+        },
+        {
+          "script": "test",
+          "expected": "pass",
+          "actual": "pass",
+          "exitCode": 0,
+          "counts": {
+            "tests": 76,
+            "pass": 76,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "log": "M0-test.log"
+        },
+        {
+          "script": "test:e2e",
+          "expected": "pass",
+          "actual": "pass",
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "log": "M0-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M1",
+      "description": "сломанный счётчик: $count++ → $count+=2",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "test:e2e",
+          "expected": "fail",
+          "actual": "fail",
+          "exitCode": 1,
+          "counts": {
+            "tests": 5,
+            "pass": 4,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "log": "M1-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M2",
+      "description": "1 байт в vendor/datastar/datastar.js",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "verify:integrity",
+          "expected": "fail",
+          "actual": "fail",
+          "exitCode": 1,
+          "counts": {},
+          "log": "M2-verify-integrity.log"
+        },
+        {
+          "script": "test",
+          "expected": "fail",
+          "actual": "fail",
+          "exitCode": 1,
+          "counts": {
+            "tests": 76,
+            "pass": 25,
+            "fail": 6,
+            "cancelled": 45,
+            "skipped": 0
+          },
+          "log": "M2-test.log"
+        },
+        {
+          "script": "test:e2e",
+          "expected": "fail",
+          "actual": "fail",
+          "exitCode": 1,
+          "counts": {
+            "tests": 5,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 4,
+            "skipped": 0
+          },
+          "log": "M2-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M3a",
+      "description": "внешний stylesheet https://cdn.example.invalid/x.css в layout; CSP не менялась → блокирует CSP",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "test:e2e",
+          "expected": "fail",
+          "actual": "fail",
+          "exitCode": 1,
+          "counts": {
+            "tests": 5,
+            "pass": 3,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "log": "M3a-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M3b",
+      "description": "внешний stylesheet https://cdn.example.invalid/x.css + CSP разрешает этот origin → блокирует Playwright route guard",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "test:e2e",
+          "expected": "fail",
+          "actual": "fail",
+          "exitCode": 1,
+          "counts": {
+            "tests": 5,
+            "pass": 3,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "log": "M3b-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+verify exit=0
+mutations exit=1
+run2 exit=0
+run3 exit=0
+env exit=0
+fingerprint exit=0

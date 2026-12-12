@@ -1,0 +1,65 @@
+{
+  "runId": "2026-12-12T00-40-34-525Z",
+  "startedAt": "2026-12-12T00:40:34.525Z",
+  "tests": {
+    "smoke": {
+      "requests": [
+        "http://127.0.0.1:51630/smoke",
+        "http://127.0.0.1:51630/assets/lab.css",
+        "http://127.0.0.1:51630/vendor/datastar/datastar.js"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": []
+    },
+    "index": {
+      "requests": [
+        "http://127.0.0.1:51630/",
+        "http://127.0.0.1:51630/assets/lab.css"
+      ],
+      "blocked": [],
+      "pageErrors": [],
+      "console": [],
+      "failed": []
+    },
+    "guard-selftest": {
+      "requests": [
+        "https://external.invalid/pixel.png"
+      ],
+      "blocked": [
+        "https://external.invalid/pixel.png"
+      ],
+      "pageErrors": [],
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "failed": [
+        {
+          "url": "https://external.invalid/pixel.png",
+          "failure": "net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ]
+    }
+  },
+  "origin": "http://127.0.0.1:51630",
+  "browsersPath": "/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright",
+  "chromiumExecutable": "/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "playwright": "1.65.2",
+  "chromium": "159.0.8154.6",
+  "node": "v22.17.1",
+  "platform": "darwin arm64",
+  "teardown": {
+    "browserConnected": false,
+    "serverListening": false,
+    "serverClose": {
+      "forced": false
+    },
+    "portAfterClose": "ECONNREFUSED",
+    "durationMs": 14
+  },
+  "finishedAt": "2026-12-12T00:40:35.763Z"
+}

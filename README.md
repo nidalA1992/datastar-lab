@@ -1,7 +1,7 @@
 # Datastar Lab (DS-LAB)
 
-Локальный исследовательский стенд для изучения Datastar. Текущий этап — **DS-LAB-01.3 Bootstrap**:
-минимальный каркас без экспериментов E01–E05.
+Локальный исследовательский стенд для изучения Datastar. Текущий этап — **DS-LAB-01.3 Bootstrap**
+(с корректирующей задачей R1: изоляция кеша браузеров): минимальный каркас без экспериментов E01–E05.
 
 > Только синтетические данные. Не production. Сервер слушает исключительно `127.0.0.1`.
 
@@ -13,6 +13,7 @@
 | Node.js | 22.17.1 | `.node-version`, `package.json#engines` |
 | npm | 11.6.2 | `package.json#engines` |
 | Playwright | 1.65.2 (Chromium 159.0.8154.6, r1255) | `package.json`, `package-lock.json` |
+| Chromium | r1255, **только** в `.cache/ms-playwright/` проекта | `node_modules/playwright-core/browsers.json` |
 
 `engine-strict=true` в `.npmrc`: `npm ci` откажется работать на другой версии Node/npm.
 Если нужна другая версия — обновите оба файла осознанно и зафиксируйте это в отчёте.
@@ -24,15 +25,48 @@ git blob SHA-1 с GitHub API для тега `v1.0.5` (commit `fb03989a5fbb5584d
 ## Установка (единственный шаг, которому нужна сеть)
 
 ```sh
-npm ci                          # playwright@1.65.2 из registry.npmjs.org или локального npm-кеша
-npx playwright install chromium # браузер в ~/Library/Caches/ms-playwright (без sudo)
+npm ci                     # playwright@1.65.2 из registry.npmjs.org или локального npm-кеша
+npm run browsers:install   # Chromium r1255 в <проект>/.cache/ms-playwright (без sudo, без общего кеша)
 ```
 
 Сетевые обращения при установке: `registry.npmjs.org` (пакеты `playwright`, `playwright-core`) и CDN Playwright
-(Chromium r1255). Datastar уже лежит в `vendor/` и при установке/запуске не скачивается.
+(`cdn.playwright.dev`: Chromium r1255, Chrome Headless Shell r1255, FFmpeg r1013). Datastar уже лежит в `vendor/`
+и при установке/запуске не скачивается. Firefox и WebKit не устанавливаются.
 
-Внимание: `npx playwright install` удаляет из общего кеша ревизии браузеров, на которые не ссылается
-ни одна установка Playwright (штатная сборка мусора Playwright).
+**Не запускайте `npx playwright install`** (и любой `playwright install` вне `npm run browsers:install`): без
+переменных изоляции он пишет в общий кеш `~/Library/Caches/ms-playwright` и удаляет оттуда ревизии,
+на которые не ссылается ни одна установка Playwright (штатная сборка мусора). Именно так в R0 были удалены
+`chromium-1228` и `chromium_headless_shell-1228` (finding DS-BS-DEV-01).
+
+## Изоляция браузеров Playwright (R1)
+
+Все команды, которые загружают Playwright или запускают тесты, идут через один механизм —
+`scripts/run-isolated.mjs`. Он до старта дочернего процесса (т. е. до загрузки Playwright) выставляет:
+
+| Переменная | Значение |
+| --- | --- |
+| `PLAYWRIGHT_BROWSERS_PATH` | `<realpath проекта>/.cache/ms-playwright` |
+| `PLAYWRIGHT_SKIP_BROWSER_GC` | `1` — сборка мусора браузеров отключена |
+| `TMPDIR`, `TMP`, `TEMP` | `<realpath проекта>/.cache/tmp` — профили браузера, загрузки установки, временные каталоги тестов |
+
+Переменные действуют только в процессах лаборатории; shell profiles и глобальное окружение не меняются,
+унаследованные значения этих переменных перекрываются. Выставлять их вручную не нужно.
+
+Проверки (`scripts/browser-isolation.mjs`), все fail closed:
+
+- путь кеша абсолютный, лежит строго внутри канонического корня проекта, ни один компонент пути не symlink
+  (в том числе symlink внутри проекта), realpath не выходит за корень;
+- код, запускающий браузер (E2E, `npm run env`, установка), сверяет переменные окружения с ожидаемыми и
+  завершается с `[isolation:ENV_MISMATCH]`, если его запустили в обход npm-скриптов;
+- executable Chromium должен существовать и лежать в локальном кеше. Если браузер не установлен —
+  `[isolation:BROWSER_MISSING] … Установите: npm run browsers:install`, браузер не запускается.
+  Общий кеш как fallback **не используется**: Playwright с заданным `PLAYWRIGHT_BROWSERS_PATH` ищет executable
+  только там (проверено unit-тестом на пустом синтетическом кеше);
+- E2E-тест `tests/e2e/isolation.test.mjs` фиксирует путь реально запущенного процесса (`ps`) и проверяет,
+  что он лежит в локальном кеше и завершён после `browser.close()`.
+
+`.cache/` в `.gitignore` и исключён из `npm run fingerprint`. Копии проекта для мутационных проверок
+(`.cache/mutation/<id>`) используют тот же кеш лаборатории.
 
 ## Запуск (офлайн)
 
@@ -58,18 +92,24 @@ PORT=9000 npm start   # другой порт; PORT=0 — эфемерный
 
 ```sh
 npm run verify:integrity  # SHA-256 и размер vendor-файлов против manifest
-npm test                  # node:test: сервер, маршруты, traversal, лимиты, shutdown, integrity
-npm run test:e2e          # Playwright Chromium: счётчик 0→1→2→1, сеть только loopback, teardown
+npm test                  # node:test: сервер, маршруты, traversal, лимиты, shutdown, integrity, изоляция кеша
+npm run test:e2e          # Playwright Chromium: изоляция, счётчик 0→1→2→1, сеть только loopback, teardown
 npm run verify            # всё вышеперечисленное; ненулевой exit code при любой ошибке
-npm run env               # версии OS/Node/npm/Playwright/браузеров
-npm run fingerprint       # SHA-256 исходников (без node_modules и reports/generated)
+npm run verify:mutations  # M0–M3 на копиях в .cache/mutation; исходники не меняются
+npm run env               # версии OS/Node/npm/Playwright/Datastar, путь и версия Chromium из локального кеша
+npm run fingerprint       # SHA-256 исходников (без .git, node_modules, .cache, reports/generated, reports/review)
 ```
 
-E2E пишет доказательства в `reports/generated/`: `e2e-evidence-<run>.json` (все запросы, консоль, teardown)
-и Playwright traces `trace-*.zip` (`npx playwright show-trace <file>`). Каталог не предназначен для коммита.
+E2E пишет доказательства в `reports/generated/`: `e2e-evidence-<run>.json` (все запросы, консоль, teardown),
+`browser-isolation-<run>.json` (executable, версия Chromium, путь запущенного процесса, его завершение) и
+Playwright traces `trace-*.zip`. Каталог не коммитится. Проверенные доказательства для review лежат в
+`reports/review/<задача>/` с manifest SHA-256.
 
-После установки тесты и сервер не используют сеть, кроме loopback: E2E блокирует любой запрос
-не к собственному origin и падает, если такой запрос был.
+После установки тесты и сервер не используют сеть, кроме loopback. Внешние запросы страниц стенда
+блокируются двумя независимыми слоями: CSP сервера и route guard Playwright (любой запрос не к собственному
+origin прерывается и роняет тест). Мутации M3a/M3b проверяют каждый слой отдельно. Это изоляция браузерного
+контекста, а **не** сетевая изоляция на уровне ОС: процессы Node и браузера технически могут открыть
+соединение, просто тесты такие соединения фиксируют и падают.
 
 ## Структура
 
@@ -82,10 +122,13 @@ src/routes.mjs           allowlist маршрутов, валидация URL, C
 src/pages.mjs            HTML индекса и smoke
 src/integrity.mjs        проверка vendor по manifest (сервер не стартует при расхождении)
 src/public/lab.css       стили
-scripts/                 verify-vendor, fingerprint, env-report
+scripts/                 verify-vendor, fingerprint (+ source-files), env-report,
+                         browser-isolation, run-isolated, install-browsers, mutation-check
 tests/unit/              node:test
 tests/e2e/               node:test + Playwright
-reports/                 README; generated/ — артефакты прогонов (игнорируются)
+reports/                 README; generated/ — артефакты прогонов (игнорируются); review/ — проверенные evidence
+.cache/                  локальный кеш браузеров, TMPDIR, копии для мутаций (игнорируется)
+CLAUDE.md                ссылка на AGENTS.md для Claude Code
 ```
 
 Каталоги `experiments/`, `src/transport/`, `src/fixtures/` из предложенной архитектуры v0.1 **не созданы**:
@@ -97,7 +140,15 @@ reports/                 README; generated/ — артефакты прогон�
   `Function`. Это не заявление о CSP security readiness; nonce-режим проверяется в E05.
   Индекс и ответы с ошибками отдаются со строгой CSP без скриптов.
 - Проверен только Chromium. Firefox и WebKit для Playwright 1.65.2 не установлены и не прогонялись.
+- Изоляция кеша гарантируется для команд из `package.json`. Прямой запуск `npx playwright …` или
+  `node --test tests/e2e/…` в обход npm-скриптов не защищён от записи в общий кеш на уровне ОС;
+  E2E и `npm run env` в этом случае падают на проверке окружения до запуска браузера.
+- Отсутствие побочных записей вне проекта проверено выборочно (общий кеш до/после, системный TMPDIR),
+  а не трассировкой файловой системы. Chromium может писать в пользовательские каталоги macOS вне TMPDIR;
+  это не исследовалось.
+- `.npmrc` отключает файлы логов npm (`logs-max=0`) и update-notifier, чтобы `npm run` не писал в `~/.npm`.
 - Принудительный teardown проверен в unit-тесте с подменённым «никогда не отвечающим» обработчиком:
   все маршруты bootstrap синхронны, реального долгоживущего ответа пока нет (появится с SSE в E04).
 - Хранилища, SSE, fault-сценарии, `/api/e04/*`, `/experiments/*` отсутствуют намеренно.
-- Нет git-репозитория; воспроизводимость фиксируется через `npm run fingerprint`.
+- Исходники и review evidence — в GitHub-репозитории Datastar Lab (правила — `AGENTS.md`);
+  `npm run fingerprint` не зависит от git и остаётся основной сверкой исходников.

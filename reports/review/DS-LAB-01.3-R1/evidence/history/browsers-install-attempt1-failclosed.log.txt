@@ -1,0 +1,7 @@
+
+> datastar-lab@0.1.0 browsers:install
+> node scripts/run-isolated.mjs node scripts/install-browsers.mjs
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=/Users/nidal/WebstormProjects/datastar-lab/.cache/tmp
+[isolation:NOT_DIRECTORY] не каталог: /Users/nidal/WebstormProjects/datastar-lab/node_modules/playwright/cli.js
+exit=1

@@ -1,0 +1,364 @@
+$ npm run test  (cwd: .cache/mutation/m2)
+
+> datastar-lab@0.1.0 test
+> node scripts/run-isolated.mjs node --test --test-reporter=spec "tests/unit/**/*.test.mjs"
+
+▶ vendor manifest integrity
+  ✖ pinned bundle: v1.0.5, ожидаемый SHA-256 и размер (6.443834ms)
+  ✔ изменение одного байта bundle → ошибка целостности (26.792334ms)
+  ✔ подмена bundle другим содержимым → ошибка size и sha256 (18.991583ms)
+  ✔ отсутствующий файл → ошибка (4.063667ms)
+  ✔ путь с выходом из каталога в manifest → ошибка (6.115625ms)
+  ✔ сервер не стартует с подменённым bundle (19.29925ms)
+✖ vendor manifest integrity (87.372375ms)
+▶ browser isolation: пути
+  ✔ 1. разрешённый локальный путь принимается и канонизируется (0.858416ms)
+  ✔ конфигурация проекта: кеш и TMPDIR внутри канонического корня (0.529458ms)
+  ✔ 2. путь за пределами проекта отклоняется (1.991167ms)
+  ✔ 3. symlink, ведущий за пределы проекта, отклоняется (промежуточный и конечный) (0.751292ms)
+  ✔ symlink внутри проекта на каталог проекта тоже отклоняется (без исключений) (0.723584ms)
+  ✔ копия проекта в <lab>/.cache/… использует кеш внешней лаборатории, прочие — свой (1.331ms)
+  ✔ 4a. отсутствие браузера в локальном кеше — понятная ошибка, без fallback (0.694625ms)
+  ✔ 4b. Playwright с пустым локальным кешем падает на локальном пути, а не берёт общий кеш (374.530125ms)
+  ✔ без run-isolated: assertIsolatedEnv и npm run env завершаются с ошибкой (33.919542ms)
+✔ browser isolation: пути (418.122083ms)
+▶ browser isolation: единая конфигурация команд
+  ✔ 6a. все команды с Playwright и тестами идут через run-isolated.mjs (0.202333ms)
+  ✔ 6b. run-isolated выставляет одинаковые переменные и перекрывает унаследованные (84.722916ms)
+  ✔ run-isolated передаёт exit code дочернего процесса (54.548916ms)
+✔ browser isolation: единая конфигурация команд (139.679666ms)
+✔ escapeHtml экранирует спецсимволы (0.373625ms)
+✔ индекс экранирует данные runtime (2.2825ms)
+✔ пять будущих экспериментов, все Not implemented (0.400541ms)
+✔ smoke: начальный текст счётчика не «0» (значение появляется только после инициализации Datastar) (0.113917ms)
+▶ HTTP server
+  ✖ слушает только 127.0.0.1 на эфемерном порту
+  ✖ GET /healthz → 200 JSON с версией и хешем runtime
+  ✖ GET / → индекс: версия runtime, 5 экспериментов Not implemented, строгая CSP без скриптов
+  ✖ GET /smoke → реальные data-атрибуты Datastar, локальный bundle, временная CSP с unsafe-eval
+  ✖ CSP: unsafe-eval только на /smoke, unsafe-inline нигде
+  ✖ allowlist ассетов: корректные content-type
+  ✖ HEAD → заголовки без тела
+  ✖ неизвестный маршрут /nope → 404 text/plain
+  ✖ неизвестный маршрут /index.html → 404 text/plain
+  ✖ неизвестный маршрут /assets/ → 404 text/plain
+  ✖ неизвестный маршрут /assets/missing.css → 404 text/plain
+  ✖ неизвестный маршрут /vendor/datastar/manifest.json → 404 text/plain
+  ✖ неизвестный маршрут /vendor/datastar/LICENSE.md → 404 text/plain
+  ✖ неизвестный маршрут /vendor/datastar/datastar.js.map → 404 text/plain
+  ✖ неизвестный маршрут /src/server.mjs → 404 text/plain
+  ✖ неизвестный маршрут /package.json → 404 text/plain
+  ✖ неизвестный маршрут /healthz/ → 404 text/plain
+  ✖ метод POST → 405 с Allow: GET, HEAD
+  ✖ метод PUT → 405 с Allow: GET, HEAD
+  ✖ метод PATCH → 405 с Allow: GET, HEAD
+  ✖ метод DELETE → 405 с Allow: GET, HEAD
+  ✖ метод OPTIONS → 405 с Allow: GET, HEAD
+  ✖ метод TRACE → 405 с Allow: GET, HEAD
+  ✖ path traversal / некорректный путь "/../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/../../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/vendor/datastar/../../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%2e%2e/package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%2E%2E/%2E%2E/package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/..%2fpackage.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%2e%2e%2fpackage.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%252e%252e/package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets\\..\\package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%5c..%5cpackage.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/lab.css%00" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/./healthz" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "//127.0.0.1/healthz" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/%zz" → 400/404, без утечки файлов
+  ✖ absolute-form request target → 400
+  ✖ чужой Host (DNS rebinding) → 421
+  ✖ Host localhost:<port> допустим
+  ✖ слишком длинный URL → 414
+  ✖ слишком большие заголовки → 431
+  ✖ тело у GET → 413 и закрытие соединения
+  ✖ незавершённые заголовки → сервер закрывает соединение по headersTimeout
+✖ HTTP server (23.829792ms)
+▶ конфигурация
+  ✔ host отличный от 127.0.0.1 запрещён (0.731792ms)
+  ✔ parsePort: default, 0 и диапазон (0.213125ms)
+  ✔ parsePathname (0.127375ms)
+✔ конфигурация (1.265167ms)
+▶ graceful shutdown
+  ✖ idle keep-alive соединение закрывается, порт освобождается, forced=false (4.253125ms)
+  ✖ незавершённые заголовки считаются idle и закрываются сразу, forced=false (12.426ms)
+  ✖ незавершённый ответ закрывается принудительно после forceAfterMs (14.53125ms)
+  ✖ повторный close возвращает тот же результат (2.587834ms)
+✖ graceful shutdown (35.202834ms)
+▶ CLI (npm start)
+  ✖ PORT=0: печатает loopback URL, отвечает, по SIGTERM завершается с кодом 0 (82.731791ms)
+  ✔ некорректный PORT → exit code 1 (56.608916ms)
+✖ CLI (npm start) (140.128875ms)
+ℹ tests 76
+ℹ suites 7
+ℹ pass 25
+ℹ fail 6
+ℹ cancelled 45
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 609.002875
+
+✖ failing tests:
+
+test at tests/unit/integrity.test.mjs:29:3
+✖ pinned bundle: v1.0.5, ожидаемый SHA-256 и размер (6.443834ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/integrity.mjs:78:11)
+      at async TestContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/tests/unit/integrity.test.mjs:30:33)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at tests/unit/server.test.mjs:21:3
+✖ слушает только 127.0.0.1 на эфемерном порту
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:29:3
+✖ GET /healthz → 200 JSON с версией и хешем runtime
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:39:3
+✖ GET / → индекс: версия runtime, 5 экспериментов Not implemented, строгая CSP без скриптов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:57:3
+✖ GET /smoke → реальные data-атрибуты Datastar, локальный bundle, временная CSP с unsafe-eval
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:71:3
+✖ CSP: unsafe-eval только на /smoke, unsafe-inline нигде
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:78:3
+✖ allowlist ассетов: корректные content-type
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:92:3
+✖ HEAD → заголовки без тела
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /nope → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /index.html → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /assets/ → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /assets/missing.css → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /vendor/datastar/manifest.json → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /vendor/datastar/LICENSE.md → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /vendor/datastar/datastar.js.map → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /src/server.mjs → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /package.json → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /healthz/ → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод POST → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод PUT → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод PATCH → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод DELETE → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод OPTIONS → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод TRACE → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/../../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/vendor/datastar/../../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%2e%2e/package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%2E%2E/%2E%2E/package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/..%2fpackage.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%2e%2e%2fpackage.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%252e%252e/package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets\\..\\package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%5c..%5cpackage.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/lab.css%00" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/./healthz" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "//127.0.0.1/healthz" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/%zz" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:143:3
+✖ absolute-form request target → 400
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:148:3
+✖ чужой Host (DNS rebinding) → 421
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:153:3
+✖ Host localhost:<port> допустим
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:158:3
+✖ слишком длинный URL → 414
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:163:3
+✖ слишком большие заголовки → 431
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:168:3
+✖ тело у GET → 413 и закрытие соединения
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:174:3
+✖ незавершённые заголовки → сервер закрывает соединение по headersTimeout
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:10:1
+✖ HTTP server (23.829792ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/server.mjs:56:31)
+      at async SuiteContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/tests/unit/server.test.mjs:15:11)
+      at async TestHook.run (node:internal/test_runner/test:1054:7)
+      at async Suite.runHook (node:internal/test_runner/test:965:9)
+      at async Suite.run (node:internal/test_runner/test:1436:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at tests/unit/shutdown.test.mjs:27:3
+✖ idle keep-alive соединение закрывается, порт освобождается, forced=false (4.253125ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/server.mjs:56:31)
+      at async TestContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/tests/unit/shutdown.test.mjs:28:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at tests/unit/shutdown.test.mjs:37:3
+✖ незавершённые заголовки считаются idle и закрываются сразу, forced=false (12.426ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/server.mjs:56:31)
+      at async TestContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/tests/unit/shutdown.test.mjs:38:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/unit/shutdown.test.mjs:47:3
+✖ незавершённый ответ закрывается принудительно после forceAfterMs (14.53125ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/server.mjs:56:31)
+      at async TestContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/tests/unit/shutdown.test.mjs:48:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/unit/shutdown.test.mjs:71:3
+✖ повторный close возвращает тот же результат (2.587834ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/src/server.mjs:56:31)
+      at async TestContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/tests/unit/shutdown.test.mjs:72:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/unit/shutdown.test.mjs:79:3
+✖ PORT=0: печатает loopback URL, отвечает, по SIGTERM завершается с кодом 0 (82.731791ms)
+  Error: exited early: 1
+  vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+  
+      at ChildProcess.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m2/tests/unit/shutdown.test.mjs:94:43)
+      at Object.onceWrapper (node:events:633:26)
+      at ChildProcess.emit (node:events:518:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[isolation] PLAYWRIGHT_BROWSERS_PATH=/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=/Users/nidal/WebstormProjects/datastar-lab/.cache/tmp
+
+exit=1

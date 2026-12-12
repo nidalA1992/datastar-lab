@@ -6,6 +6,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { assertPlaywrightIsolation } from '../../scripts/browser-isolation.mjs';
 import { createLabServer } from '../../src/server.mjs';
 import { connect } from '../helpers.mjs';
 
@@ -39,10 +40,14 @@ describe('Chromium smoke', () => {
 
   before(async () => {
     await mkdir(REPORT_DIR, { recursive: true });
+    // Fail closed: только локальный кеш проекта, без fallback на общий.
+    const isolation = assertPlaywrightIsolation(chromium);
     lab = await createLabServer({ port: 0 });
     browser = await chromium.launch();
     Object.assign(evidence, {
       origin: lab.origin,
+      browsersPath: isolation.browsersPath,
+      chromiumExecutable: isolation.executablePath,
       playwright: require('playwright/package.json').version,
       chromium: browser.version(),
       node: process.version,

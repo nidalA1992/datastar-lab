@@ -1,0 +1,2 @@
+[isolation:ENV_MISMATCH] PLAYWRIGHT_BROWSERS_PATH=<unset>, ожидается /Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright. Запускайте через npm-скрипты (scripts/run-isolated.mjs)
+exit=1

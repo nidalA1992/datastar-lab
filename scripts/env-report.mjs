@@ -1,9 +1,11 @@
-// npm run env — версии окружения и доступность браузеров Playwright (без запуска тестов).
+// npm run env — версии окружения и браузеры Playwright в локальном кеше проекта (без запуска тестов).
+// Playwright загружается только после проверки изоляции: без run-isolated.mjs скрипт завершается с ошибкой.
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
-import { chromium, firefox, webkit } from 'playwright';
+import path from 'node:path';
+import { assertIsolatedEnv, assertLocalExecutable } from './browser-isolation.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -16,22 +18,39 @@ function tryExec(cmd, args) {
   }
 }
 
+/** @type {import('./browser-isolation.mjs').IsolationConfig} */
+let isolation;
+try {
+  isolation = assertIsolatedEnv();
+} catch (err) {
+  console.error(err instanceof Error ? err.message : err);
+  process.exit(1);
+}
+const { chromium, firefox, webkit } = await import('playwright');
+
 const report = {
   os: `${os.type()} ${os.release()} ${os.arch()}`,
   macos: process.platform === 'darwin' ? tryExec('sw_vers', ['-productVersion']) : undefined,
   node: process.version,
   npm: tryExec('npm', ['--version']),
   playwright: require('playwright/package.json').version,
-  /** @type {Record<string, { executable: string, installed: boolean, version?: string }>} */
+  datastar: require('../vendor/datastar/manifest.json').version,
+  isolation: { browsersPath: isolation.browsersPath, skipBrowserGc: process.env.PLAYWRIGHT_SKIP_BROWSER_GC, tmpDir: isolation.tmpDir },
+  /** @type {Record<string, { executable: string, installed: boolean, revision?: string, version?: string }>} */
   browsers: {},
 };
+
+const revisions = Object.fromEntries(
+  JSON.parse(readFileSync(path.join(path.dirname(require.resolve('playwright-core/package.json')), 'browsers.json'), 'utf8')).browsers.map((/** @type {{ name: string, revision: string }} */ b) => [b.name, b.revision]),
+);
 
 for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
   const executable = type.executablePath();
   const installed = existsSync(executable);
-  /** @type {{ executable: string, installed: boolean, version?: string }} */
-  const info = { executable, installed };
+  /** @type {{ executable: string, installed: boolean, revision?: string, version?: string }} */
+  const info = { executable, installed, revision: revisions[name] };
   if (installed && name === 'chromium') {
+    assertLocalExecutable(executable, isolation);
     const browser = await type.launch();
     info.version = browser.version();
     await browser.close();

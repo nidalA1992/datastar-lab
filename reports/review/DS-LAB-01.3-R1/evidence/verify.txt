@@ -1,0 +1,134 @@
+
+> datastar-lab@0.1.0 verify
+> npm run verify:integrity && npm test && npm run test:e2e
+
+
+> datastar-lab@0.1.0 verify:integrity
+> node scripts/verify-vendor.mjs
+
+OK  datastar.js  sha256=7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd  size=35673
+OK  LICENSE.md  sha256=17da0e216d3c6a819526f5b72a6a44d84d34bcd9beb4191ac6af89c1508ef08f  size=1052
+vendor integrity: datastar v1.0.5 (v1.0.5 @ fb03989a5fbb5584d15198e1a4bac151a848ef08)
+
+> datastar-lab@0.1.0 test
+> node scripts/run-isolated.mjs node --test --test-reporter=spec "tests/unit/**/*.test.mjs"
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=/Users/nidal/WebstormProjects/datastar-lab/.cache/tmp
+▶ vendor manifest integrity
+  ✔ pinned bundle: v1.0.5, ожидаемый SHA-256 и размер (1.738833ms)
+  ✔ изменение одного байта bundle → ошибка целостности (5.244084ms)
+  ✔ подмена bundle другим содержимым → ошибка size и sha256 (5.226458ms)
+  ✔ отсутствующий файл → ошибка (4.371041ms)
+  ✔ путь с выходом из каталога в manifest → ошибка (7.169ms)
+  ✔ сервер не стартует с подменённым bundle (7.872625ms)
+✔ vendor manifest integrity (37.549291ms)
+▶ browser isolation: пути
+  ✔ 1. разрешённый локальный путь принимается и канонизируется (1.591833ms)
+  ✔ конфигурация проекта: кеш и TMPDIR внутри канонического корня (0.725417ms)
+  ✔ 2. путь за пределами проекта отклоняется (1.34575ms)
+  ✔ 3. symlink, ведущий за пределы проекта, отклоняется (промежуточный и конечный) (0.410875ms)
+  ✔ symlink внутри проекта на каталог проекта тоже отклоняется (без исключений) (0.184042ms)
+  ✔ копия проекта в <lab>/.cache/… использует кеш внешней лаборатории, прочие — свой (0.560792ms)
+  ✔ 4a. отсутствие браузера в локальном кеше — понятная ошибка, без fallback (0.434208ms)
+  ✔ 4b. Playwright с пустым локальным кешем падает на локальном пути, а не берёт общий кеш (210.29875ms)
+  ✔ без run-isolated: assertIsolatedEnv и npm run env завершаются с ошибкой (24.706166ms)
+✔ browser isolation: пути (242.49ms)
+▶ browser isolation: единая конфигурация команд
+  ✔ 6a. все команды с Playwright и тестами идут через run-isolated.mjs (0.140625ms)
+  ✔ 6b. run-isolated выставляет одинаковые переменные и перекрывает унаследованные (47.423ms)
+  ✔ run-isolated передаёт exit code дочернего процесса (50.45625ms)
+✔ browser isolation: единая конфигурация команд (98.142833ms)
+✔ escapeHtml экранирует спецсимволы (0.4805ms)
+✔ индекс экранирует данные runtime (0.337292ms)
+✔ пять будущих экспериментов, все Not implemented (0.650083ms)
+✔ smoke: начальный текст счётчика не «0» (значение появляется только после инициализации Datastar) (0.127166ms)
+▶ HTTP server
+  ✔ слушает только 127.0.0.1 на эфемерном порту (0.4915ms)
+  ✔ GET /healthz → 200 JSON с версией и хешем runtime (13.947ms)
+  ✔ GET / → индекс: версия runtime, 5 экспериментов Not implemented, строгая CSP без скриптов (2.706541ms)
+  ✔ GET /smoke → реальные data-атрибуты Datastar, локальный bundle, временная CSP с unsafe-eval (1.66775ms)
+  ✔ CSP: unsafe-eval только на /smoke, unsafe-inline нигде (0.108209ms)
+  ✔ allowlist ассетов: корректные content-type (5.038625ms)
+  ✔ HEAD → заголовки без тела (2.923917ms)
+  ✔ неизвестный маршрут /nope → 404 text/plain (1.180375ms)
+  ✔ неизвестный маршрут /index.html → 404 text/plain (0.912875ms)
+  ✔ неизвестный маршрут /assets/ → 404 text/plain (0.944166ms)
+  ✔ неизвестный маршрут /assets/missing.css → 404 text/plain (0.683333ms)
+  ✔ неизвестный маршрут /vendor/datastar/manifest.json → 404 text/plain (0.377834ms)
+  ✔ неизвестный маршрут /vendor/datastar/LICENSE.md → 404 text/plain (0.681042ms)
+  ✔ неизвестный маршрут /vendor/datastar/datastar.js.map → 404 text/plain (0.996708ms)
+  ✔ неизвестный маршрут /src/server.mjs → 404 text/plain (2.366ms)
+  ✔ неизвестный маршрут /package.json → 404 text/plain (0.532291ms)
+  ✔ неизвестный маршрут /healthz/ → 404 text/plain (0.411958ms)
+  ✔ метод POST → 405 с Allow: GET, HEAD (1.580416ms)
+  ✔ метод PUT → 405 с Allow: GET, HEAD (1.340542ms)
+  ✔ метод PATCH → 405 с Allow: GET, HEAD (0.799834ms)
+  ✔ метод DELETE → 405 с Allow: GET, HEAD (0.349125ms)
+  ✔ метод OPTIONS → 405 с Allow: GET, HEAD (0.274958ms)
+  ✔ метод TRACE → 405 с Allow: GET, HEAD (0.252792ms)
+  ✔ path traversal / некорректный путь "/../package.json" → 400/404, без утечки файлов (0.277375ms)
+  ✔ path traversal / некорректный путь "/assets/../package.json" → 400/404, без утечки файлов (0.261375ms)
+  ✔ path traversal / некорректный путь "/assets/../../package.json" → 400/404, без утечки файлов (0.265083ms)
+  ✔ path traversal / некорректный путь "/vendor/datastar/../../package.json" → 400/404, без утечки файлов (0.994208ms)
+  ✔ path traversal / некорректный путь "/assets/%2e%2e/package.json" → 400/404, без утечки файлов (1.119083ms)
+  ✔ path traversal / некорректный путь "/assets/%2E%2E/%2E%2E/package.json" → 400/404, без утечки файлов (0.784417ms)
+  ✔ path traversal / некорректный путь "/assets/..%2fpackage.json" → 400/404, без утечки файлов (1.077125ms)
+  ✔ path traversal / некорректный путь "/assets/%2e%2e%2fpackage.json" → 400/404, без утечки файлов (1.118125ms)
+  ✔ path traversal / некорректный путь "/assets/%252e%252e/package.json" → 400/404, без утечки файлов (0.895834ms)
+  ✔ path traversal / некорректный путь "/assets\\..\\package.json" → 400/404, без утечки файлов (0.678625ms)
+  ✔ path traversal / некорректный путь "/assets/%5c..%5cpackage.json" → 400/404, без утечки файлов (0.33725ms)
+  ✔ path traversal / некорректный путь "/assets/lab.css%00" → 400/404, без утечки файлов (0.385625ms)
+  ✔ path traversal / некорректный путь "/./healthz" → 400/404, без утечки файлов (0.355125ms)
+  ✔ path traversal / некорректный путь "//127.0.0.1/healthz" → 400/404, без утечки файлов (0.305666ms)
+  ✔ path traversal / некорректный путь "/%zz" → 400/404, без утечки файлов (0.451584ms)
+  ✔ absolute-form request target → 400 (0.266292ms)
+  ✔ чужой Host (DNS rebinding) → 421 (0.236083ms)
+  ✔ Host localhost:<port> допустим (0.241416ms)
+  ✔ слишком длинный URL → 414 (0.221625ms)
+  ✔ слишком большие заголовки → 431 (0.33225ms)
+  ✔ тело у GET → 413 и закрытие соединения (0.250708ms)
+  ✔ незавершённые заголовки → сервер закрывает соединение по headersTimeout (450.078084ms)
+✔ HTTP server (510.382208ms)
+▶ конфигурация
+  ✔ host отличный от 127.0.0.1 запрещён (0.442208ms)
+  ✔ parsePort: default, 0 и диапазон (0.349084ms)
+  ✔ parsePathname (0.086417ms)
+✔ конфигурация (0.978667ms)
+▶ graceful shutdown
+  ✔ idle keep-alive соединение закрывается, порт освобождается, forced=false (28.080708ms)
+  ✔ незавершённые заголовки считаются idle и закрываются сразу, forced=false (4.816542ms)
+  ✔ незавершённый ответ закрывается принудительно после forceAfterMs (203.849125ms)
+  ✔ повторный close возвращает тот же результат (0.939834ms)
+✔ graceful shutdown (238.277458ms)
+▶ CLI (npm start)
+  ✔ PORT=0: печатает loopback URL, отвечает, по SIGTERM завершается с кодом 0 (40.600417ms)
+  ✔ некорректный PORT → exit code 1 (34.562334ms)
+✔ CLI (npm start) (75.308625ms)
+ℹ tests 76
+ℹ suites 7
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 588.931542
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=/Users/nidal/WebstormProjects/datastar-lab/.cache/tmp
+✔ изоляция: Chromium запускается только из локального кеша проекта, процессы завершаются (505.75925ms)
+▶ Chromium smoke
+  ✔ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (381.6395ms)
+  ✔ индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов (90.032208ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (634.882ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (42.529583ms)
+✔ Chromium smoke (1235.56ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2100.482542

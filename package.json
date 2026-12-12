@@ -11,12 +11,14 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
-    "test": "node --test --test-reporter=spec \"tests/unit/**/*.test.mjs\"",
-    "test:e2e": "node --test --test-concurrency=1 --test-reporter=spec \"tests/e2e/**/*.test.mjs\"",
+    "browsers:install": "node scripts/run-isolated.mjs node scripts/install-browsers.mjs",
+    "test": "node scripts/run-isolated.mjs node --test --test-reporter=spec \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec \"tests/e2e/**/*.test.mjs\"",
     "verify:integrity": "node scripts/verify-vendor.mjs",
     "verify": "npm run verify:integrity && npm test && npm run test:e2e",
+    "verify:mutations": "node scripts/run-isolated.mjs node scripts/mutation-check.mjs",
     "fingerprint": "node scripts/fingerprint.mjs",
-    "env": "node scripts/env-report.mjs"
+    "env": "node scripts/run-isolated.mjs node scripts/env-report.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.2"

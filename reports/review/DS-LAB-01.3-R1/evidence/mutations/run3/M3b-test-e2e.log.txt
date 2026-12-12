@@ -1,0 +1,69 @@
+$ npm run test:e2e  (cwd: .cache/mutation/m3b)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+✔ изоляция: Chromium запускается только из локального кеша проекта, процессы завершаются (368.444042ms)
+▶ Chromium smoke
+  ✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (279.92825ms)
+  ✖ индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов (111.445334ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (654.292333ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (49.516334ms)
+✖ Chromium smoke (1203.09975ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1937.733125
+
+✖ failing tests:
+
+test at tests/e2e/smoke.test.mjs:144:3
+✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (279.92825ms)
+  AssertionError [ERR_ASSERTION]: внешние запросы заблокированы и зафиксированы
+  + actual - expected
+  
+  + [
+  +   'https://cdn.example.invalid/x.css'
+  + ]
+  - []
+  
+      at assertCleanNetworkAndConsole (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m3b/tests/e2e/smoke.test.mjs:136:12)
+      at TestContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m3b/tests/e2e/smoke.test.mjs:158:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'https://cdn.example.invalid/x.css' ],
+    expected: [],
+    operator: 'deepStrictEqual'
+  }
+
+test at tests/e2e/smoke.test.mjs:164:3
+✖ индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов (111.445334ms)
+  AssertionError [ERR_ASSERTION]: внешние запросы заблокированы и зафиксированы
+  + actual - expected
+  
+  + [
+  +   'https://cdn.example.invalid/x.css'
+  + ]
+  - []
+  
+      at assertCleanNetworkAndConsole (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m3b/tests/e2e/smoke.test.mjs:136:12)
+      at TestContext.<anonymous> (file:///Users/nidal/WebstormProjects/datastar-lab/.cache/mutation/m3b/tests/e2e/smoke.test.mjs:176:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'https://cdn.example.invalid/x.css' ],
+    expected: [],
+    operator: 'deepStrictEqual'
+  }
+[isolation] PLAYWRIGHT_BROWSERS_PATH=/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=/Users/nidal/WebstormProjects/datastar-lab/.cache/tmp
+
+exit=1

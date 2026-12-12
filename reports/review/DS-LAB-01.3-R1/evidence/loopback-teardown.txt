@@ -1,0 +1,23 @@
+# taken_utc: 2026-12-12T00:43:11Z
+$ PORT=8640 node src/server.mjs &
+# lsof listeners on :8640 (server pid 66434)
+COMMAND   PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+node    66434 nidal   12u  IPv4 0x26c15ac29f6ab0bb      0t0  TCP 127.0.0.1:8640 (LISTEN)
+# curl via LAN IP <LAN-IP>:8640 (expect refused)
+000
+curl exit=7
+# curl loopback 127.0.0.1:8640/healthz
+{"status":"ok","datastar":{"version":"1.0.5","sha256":"7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd"}}
+curl exit=0
+# kill -TERM server pid
+server exit=0
+# after shutdown
+port 8640: no listener
+server pid 66434: gone
+curl after shutdown exit=7 (7 = connection refused)
+
+# leftover processes
+(none)
+# .cache/tmp entries
+.r1-resume-marker
+node-compile-cache

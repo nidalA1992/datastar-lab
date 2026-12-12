@@ -1,0 +1,46 @@
+# DS-LAB-01.3-R1 incident: writes outside project by unit test 4b
+# (first removal attempt failed harmlessly: shell passed list as one name, nothing removed)
+# listing before removal, utc 2026-12-12T00:31:53Z
+drwx------@ 2026-12-12T03:24:44 /private/tmp/playwright_chromiumdev_profile-RWivTF  entries=0
+drwx------@ 2026-12-12T03:24:54 /private/tmp/playwright_chromiumdev_profile-PHnTkF  entries=0
+drwx------@ 2026-12-12T03:25:50 /private/tmp/playwright_chromiumdev_profile-FIywi6  entries=0
+drwx------@ 2026-12-12T03:26:01 /private/tmp/playwright_chromiumdev_profile-HbcCeM  entries=0
+drwx------@ 2026-12-12T03:26:13 /private/tmp/playwright_chromiumdev_profile-LFHBZu  entries=0
+drwx------@ 2026-12-12T03:26:23 /private/tmp/playwright_chromiumdev_profile-Huson4  entries=0
+drwx------@ 2026-12-12T03:27:35 /private/tmp/playwright_chromiumdev_profile-40RTp3  entries=0
+drwx------@ 2026-12-12T03:27:39 /private/tmp/playwright_chromiumdev_profile-DuxDGu  entries=0
+drwx------@ 2026-12-12T03:27:46 /private/tmp/playwright_chromiumdev_profile-4DCQ6W  entries=0
+drwx------@ 2026-12-12T03:27:57 /private/tmp/playwright_chromiumdev_profile-0EZCeV  entries=0
+drwx------@ 2026-12-12T03:24:44 /private/tmp/playwright-artifacts-YyhMVc  entries=0
+drwx------@ 2026-12-12T03:24:54 /private/tmp/playwright-artifacts-OOmbtl  entries=0
+drwx------@ 2026-12-12T03:25:50 /private/tmp/playwright-artifacts-nPUSp8  entries=0
+drwx------@ 2026-12-12T03:26:01 /private/tmp/playwright-artifacts-PBVRnM  entries=0
+drwx------@ 2026-12-12T03:26:13 /private/tmp/playwright-artifacts-5JC4T3  entries=0
+drwx------@ 2026-12-12T03:26:23 /private/tmp/playwright-artifacts-xhSQKE  entries=0
+drwx------@ 2026-12-12T03:27:35 /private/tmp/playwright-artifacts-K6MCCA  entries=0
+drwx------@ 2026-12-12T03:27:39 /private/tmp/playwright-artifacts-dUs82J  entries=0
+drwx------@ 2026-12-12T03:27:46 /private/tmp/playwright-artifacts-cqiQGS  entries=0
+drwx------@ 2026-12-12T03:27:57 /private/tmp/playwright-artifacts-WPljTl  entries=0
+# removal (PO-approved: exactly these 20, rmdir only)
+rmdir /private/tmp/playwright_chromiumdev_profile-RWivTF: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-PHnTkF: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-FIywi6: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-HbcCeM: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-LFHBZu: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-Huson4: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-40RTp3: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-DuxDGu: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-4DCQ6W: ok
+rmdir /private/tmp/playwright_chromiumdev_profile-0EZCeV: ok
+rmdir /private/tmp/playwright-artifacts-YyhMVc: ok
+rmdir /private/tmp/playwright-artifacts-OOmbtl: ok
+rmdir /private/tmp/playwright-artifacts-nPUSp8: ok
+rmdir /private/tmp/playwright-artifacts-PBVRnM: ok
+rmdir /private/tmp/playwright-artifacts-5JC4T3: ok
+rmdir /private/tmp/playwright-artifacts-xhSQKE: ok
+rmdir /private/tmp/playwright-artifacts-K6MCCA: ok
+rmdir /private/tmp/playwright-artifacts-dUs82J: ok
+rmdir /private/tmp/playwright-artifacts-cqiQGS: ok
+rmdir /private/tmp/playwright-artifacts-WPljTl: ok
+(eval):1: no matches found: /private/tmp/playwright*
+# remaining today-dated playwright* in /private/tmp: 0

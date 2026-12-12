@@ -1,0 +1,27 @@
+{
+  "runId": "2026-12-12T00-40-33-843Z",
+  "playwright": "1.65.2",
+  "node": "v22.17.1",
+  "platform": "darwin arm64",
+  "env": {
+    "PLAYWRIGHT_BROWSERS_PATH": "/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright",
+    "PLAYWRIGHT_SKIP_BROWSER_GC": "1",
+    "TMPDIR": "/Users/nidal/WebstormProjects/datastar-lab/.cache/tmp"
+  },
+  "browsersPath": "/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright",
+  "chromiumExecutable": "/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "chromiumVersion": "159.0.8154.6",
+  "launchedProcesses": [
+    {
+      "pid": 63329,
+      "command": "/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  ],
+  "afterClose": [
+    {
+      "pid": 63329,
+      "alive": false
+    }
+  ],
+  "childrenAfterClose": []
+}

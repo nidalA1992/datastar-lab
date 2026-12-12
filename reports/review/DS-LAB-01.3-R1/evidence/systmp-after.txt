@@ -1,0 +1,20 @@
+taken_at_utc: 2026-12-12T00:43:43Z
+## /private/tmp playwright*/chrom* entries (lab-related)
+(none)
+## $TMPDIR playwright* entries
+drwxr-xr-x@   7 nidal  staff        224  8 дек 20:07 playwright-transform-cache-501
+## new entries in /private/tmp (depth 1-2) since regression start marker
+/private/tmp/unblocked-mcp.log
+/private/tmp/.s.PGSQL.5432
+/private/tmp/.s.PGSQL.5432.lock
+/private/tmp/boost_interprocess/CefRasterB0_page_18372800_0
+## owner of above (lsof)
+unblocked 12751
+unblocked 32749
+unblocked 32788
+unblocked 62460
+unblocked 85195
+cef_serve 56084
+webstorm 55269
+## new entries in $TMPDIR (depth 1) since marker
+/var/folders/n0/yr72hq2s7gj93wggsy5yrtj40000gn/T/TemporaryItems

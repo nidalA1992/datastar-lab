@@ -1,5 +1,8 @@
 node_modules/
 
+# Локальный кеш браузеров Playwright и временные каталоги процессов лаборатории (R1)
+.cache/
+
 # Артефакты прогонов
 reports/generated/
 test-results/

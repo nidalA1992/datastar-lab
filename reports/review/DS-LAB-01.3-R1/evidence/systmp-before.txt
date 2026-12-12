@@ -1,0 +1,40 @@
+taken_at_utc: 2026-12-12T00:39:44Z
+## /tmp
+srwxr-xr-x@   1 nidal  wheel       0  7 дек 01:35 steam_chrome_overlay_uid501_spid22687
+srwxr-xr-x@   1 nidal  wheel       0 11 дек 01:23 steam_chrome_overlay_uid501_spid22855
+srwxr-xr-x@   1 nidal  wheel       0 11 дек 01:23 steam_chrome_overlay_uid501_spid22978
+srwxr-xr-x@   1 nidal  wheel       0  4 дек 16:10 steam_chrome_overlay_uid501_spid25183
+srwxr-xr-x@   1 nidal  wheel       0 11 дек 01:34 steam_chrome_overlay_uid501_spid25418
+srwxr-xr-x@   1 nidal  wheel       0  8 дек 16:29 steam_chrome_overlay_uid501_spid25543
+srwxr-xr-x@   1 nidal  wheel       0  8 дек 23:38 steam_chrome_overlay_uid501_spid26407
+srwxr-xr-x@   1 nidal  wheel       0  9 дек 02:48 steam_chrome_overlay_uid501_spid29166
+srwxr-xr-x@   1 nidal  wheel       0  8 дек 23:45 steam_chrome_overlay_uid501_spid29199
+srwxr-xr-x@   1 nidal  wheel       0  5 дек 15:27 steam_chrome_overlay_uid501_spid33183
+srwxr-xr-x@   1 nidal  wheel       0  9 дек 14:25 steam_chrome_overlay_uid501_spid3391
+srwxr-xr-x@   1 nidal  wheel       0  9 дек 00:01 steam_chrome_overlay_uid501_spid36897
+srwxr-xr-x@   1 nidal  wheel       0  9 дек 00:03 steam_chrome_overlay_uid501_spid38184
+srwxr-xr-x@   1 nidal  wheel       0  8 дек 04:55 steam_chrome_overlay_uid501_spid39081
+srwxr-xr-x@   1 nidal  wheel       0 10 дек 03:26 steam_chrome_overlay_uid501_spid41264
+srwxr-xr-x@   1 nidal  wheel       0 11 дек 05:57 steam_chrome_overlay_uid501_spid42025
+srwxr-xr-x@   1 nidal  wheel       0  8 дек 05:41 steam_chrome_overlay_uid501_spid45000
+srwxr-xr-x@   1 nidal  wheel       0  4 дек 16:41 steam_chrome_overlay_uid501_spid47063
+srwxr-xr-x@   1 nidal  wheel       0  4 дек 16:42 steam_chrome_overlay_uid501_spid47537
+srwxr-xr-x@   1 nidal  wheel       0  4 дек 20:23 steam_chrome_overlay_uid501_spid47743
+srwxr-xr-x@   1 nidal  wheel       0  6 дек 14:22 steam_chrome_overlay_uid501_spid49822
+srwxr-xr-x@   1 nidal  wheel       0  8 дек 06:30 steam_chrome_overlay_uid501_spid51023
+srwxr-xr-x@   1 nidal  wheel       0 10 дек 22:28 steam_chrome_overlay_uid501_spid52809
+srwxr-xr-x@   1 nidal  wheel       0  6 дек 04:12 steam_chrome_overlay_uid501_spid55141
+srwxr-xr-x@   1 nidal  wheel       0  9 дек 22:05 steam_chrome_overlay_uid501_spid64683
+srwxr-xr-x@   1 nidal  wheel       0  8 дек 12:32 steam_chrome_overlay_uid501_spid65742
+srwxr-xr-x@   1 nidal  wheel       0 10 дек 14:30 steam_chrome_overlay_uid501_spid76651
+srwxr-xr-x@   1 nidal  wheel       0 10 дек 14:31 steam_chrome_overlay_uid501_spid77006
+srwxr-xr-x@   1 nidal  wheel       0  4 дек 23:12 steam_chrome_overlay_uid501_spid87021
+srwxr-xr-x@   1 nidal  wheel       0  7 дек 23:17 steam_chrome_overlay_uid501_spid95034
+srwxr-xr-x@   1 nidal  wheel       0  7 дек 15:54 steam_chrome_overlay_uid501_spid95412
+srwxr-xr-x@   1 nidal  wheel       0 10 дек 00:58 steam_chrome_overlay_uid501_spid98243
+srwxr-xr-x@   1 nidal  wheel       0  5 дек 20:31 steam_chrome_overlay_uid501_spid99772
+## $TMPDIR=/var/folders/n0/yr72hq2s7gj93wggsy5yrtj40000gn/T/
+drwx------@   5 nidal  staff        160 11 дек 12:42 claude-chrome-screenshots-W6WTpI
+drwx------@   3 nidal  staff         96 11 дек 19:03 com.google.Chrome.scoped_dir.peCVk5
+drwx------@   4 nidal  staff        128  4 дек 15:22 com.google.Chrome.SXR9JQ
+drwxr-xr-x@   7 nidal  staff        224  8 дек 20:07 playwright-transform-cache-501

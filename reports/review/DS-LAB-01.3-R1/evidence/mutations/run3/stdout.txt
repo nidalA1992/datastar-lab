@@ -1,0 +1,11 @@
+
+> datastar-lab@0.1.0 verify:mutations
+> node scripts/run-isolated.mjs node scripts/mutation-check.mjs
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=/Users/nidal/WebstormProjects/datastar-lab/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=/Users/nidal/WebstormProjects/datastar-lab/.cache/tmp
+M0: CONTROL_PASS  verify:integrity=pass(exit 0) test=pass(exit 0) test:e2e=pass(exit 0)
+M1: KILLED  test:e2e=fail(exit 1)
+M2: KILLED  verify:integrity=fail(exit 1) test=fail(exit 1) test:e2e=fail(exit 1)
+M3a: KILLED  test:e2e=fail(exit 1)
+M3b: KILLED  test:e2e=fail(exit 1)
+project sources unchanged: true (fd8e177d3a3fbbe9e4ee40679d3ce1661368fe796624527101cefbb420d01e79)
