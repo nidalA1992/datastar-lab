@@ -1,0 +1,25 @@
+# taken_utc: 2026-12-12T01:16:33Z
+$ PORT=8640 node src/server.mjs &
+# listeners on :8640 (own server)
+node TCP 127.0.0.1:8640 (LISTEN)
+# curl via LAN IP (expect refused)
+000
+curl exit=7
+# curl loopback 127.0.0.1:8640/healthz
+{"status":"ok","datastar":{"version":"1.0.5","sha256":"7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd"}}
+curl exit=0
+# SIGTERM own server
+server exit=0
+# after shutdown
+port 8640: no listener
+own server: gone
+curl after shutdown exit=7 (7 = connection refused)
+# leftover lab processes (.cache browsers or src/server)
+0
+# processes referencing lab profile dirs
+0  (исправлено: первичный счётчик 3 совпадал с командной строкой самой проверки (grep/zsh -c); повторная проверка через `ps -o pid=,command=` с исключением проверяющего процесса — 0 строк, `ps -o comm=` с путём .cache — 0)
+# .cache/tmp entries
+.r1-resume-marker
+.r2-marker
+diag-shutdown.txt
+node-compile-cache

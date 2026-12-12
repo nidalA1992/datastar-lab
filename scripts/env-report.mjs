@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
-import { assertIsolatedEnv, assertLocalExecutable } from './browser-isolation.mjs';
+import { assertIsolatedEnv, launchIsolatedChromium } from './browser-isolation.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -36,7 +36,7 @@ const report = {
   playwright: require('playwright/package.json').version,
   datastar: require('../vendor/datastar/manifest.json').version,
   isolation: { browsersPath: isolation.browsersPath, skipBrowserGc: process.env.PLAYWRIGHT_SKIP_BROWSER_GC, tmpDir: isolation.tmpDir },
-  /** @type {Record<string, { executable: string, installed: boolean, revision?: string, version?: string }>} */
+  /** @type {Record<string, { executable: string, installed: boolean, revision?: string, version?: string, launchedExecutable?: string }>} */
   browsers: {},
 };
 
@@ -47,11 +47,12 @@ const revisions = Object.fromEntries(
 for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
   const executable = type.executablePath();
   const installed = existsSync(executable);
-  /** @type {{ executable: string, installed: boolean, revision?: string, version?: string }} */
+  /** @type {{ executable: string, installed: boolean, revision?: string, version?: string, launchedExecutable?: string }} */
   const info = { executable, installed, revision: revisions[name] };
-  if (installed && name === 'chromium') {
-    assertLocalExecutable(executable, isolation);
-    const browser = await type.launch();
+  if (name === 'chromium') {
+    // Версию сообщает реально запускаемый бинарник (headless shell), проверенный launch contract до запуска.
+    const { browser, isolation: launched } = await launchIsolatedChromium(chromium);
+    info.launchedExecutable = launched.executablePath;
     info.version = browser.version();
     await browser.close();
   }

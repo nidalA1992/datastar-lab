@@ -4,8 +4,8 @@
 // TMPDIR=<проект>/.cache/tmp до старта дочернего процесса, т. е. до загрузки Playwright.
 // Унаследованные значения этих переменных перекрываются. `node` заменяется текущим process.execPath.
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
 import { isolationConfig, isolationEnv } from './browser-isolation.mjs';
+import { guardedMkdir } from './fs-guard.mjs';
 
 const [command, ...args] = process.argv.slice(2);
 if (!command) {
@@ -16,7 +16,8 @@ if (!command) {
 /** @type {import('./browser-isolation.mjs').IsolationConfig} */
 let config;
 try {
-  mkdirSync(isolationConfig().tmpDir, { recursive: true });
+  const initial = isolationConfig();
+  guardedMkdir(initial.root, initial.tmpDir);
   // Повторная проверка уже после создания каталога: realpath и отсутствие symlink.
   config = isolationConfig();
 } catch (err) {

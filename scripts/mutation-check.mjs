@@ -1,19 +1,31 @@
-// npm run verify:mutations — мутационные проверки M0–M3 на копиях проекта в .cache/mutation/<id>.
-// Исходники проекта не меняются (fingerprint сверяется до и после). Копии используют тот же
-// изолированный кеш браузеров (isolationRootFor), node_modules разрешаются из корня проекта.
-// Логи и сводка: reports/generated/mutations-r1/. Exit code 0 — все ожидания выполнены.
+// npm run verify:mutations — мутационные проверки M0–M3b на копиях проекта (DS-LAB-01.3-R1, квалификация R2).
+// Каждый прогон получает новые уникальные каталоги: копии — .cache/mutation/<runId>/<id>, журналы и сводка —
+// reports/generated/mutation-runs/<runId>/. Старые журналы и evidence не удаляются. Все записи и единственное
+// рекурсивное удаление (собственный каталог копий этого прогона) идут через fs-guard.
+// Исходы: M0 — CONTROL_PASS/CONTROL_FAIL; мутанты — KILLED/SURVIVED/INVALID/INFRA_ERROR (scripts/mutation-classify.mjs).
+// Если M0 не CONTROL_PASS, мутанты не запускаются, прогон INVALID. Exit code 0 — только PASS.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { assertIsolatedEnv, resolveInsideRoot } from './browser-isolation.mjs';
+import { assertIsolatedEnv } from './browser-isolation.mjs';
+import { guardedCopyFile, guardedMkdir, guardedRm, guardedWriteFile } from './fs-guard.mjs';
+import { STEP, VERDICT, classifyMutation, classifyRun, classifyStep } from './mutation-classify.mjs';
 import { listSourceFiles } from './source-files.mjs';
 
 const config = assertIsolatedEnv();
 const ROOT = config.root;
-const WORK = resolveInsideRoot(ROOT, path.join(ROOT, '.cache', 'mutation'));
-const LOGS = path.join(ROOT, 'reports', 'generated', 'mutations-r1');
+const RUN_ID = new Date().toISOString().replace(/[:.]/g, '-');
+const WORK = path.join(ROOT, '.cache', 'mutation', RUN_ID);
+const LOGS = path.join(ROOT, 'reports', 'generated', 'mutation-runs', RUN_ID);
 const EXTERNAL_CSS = 'https://cdn.example.invalid/x.css';
+const STEP_TIMEOUT_MS = 180_000;
+
+const INTEGRITY_ERROR = /vendor integrity check failed:\s+datastar\.js: sha256 [0-9a-f]{64} != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd/;
+const COUNTER_TEST = 'счётчик на реальном Datastar: 0 → 1 → 2 → 1';
+const INDEX_TEST = 'индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов';
+
+/** @typedef {import('./mutation-classify.mjs').StepSpec} StepSpec */
 
 /**
  * @typedef {object} Edit
@@ -25,47 +37,107 @@ const EXTERNAL_CSS = 'https://cdn.example.invalid/x.css';
  */
 
 /**
- * @typedef {object} Mutation
- * @property {string} id
- * @property {string} description
- * @property {Edit[]} edits
- * @property {Record<string, 'pass' | 'fail'>} expect npm-скрипт → ожидаемый исход.
- * @property {(e2e: E2eEvidence | undefined) => string[]} [checkEvidence] Возвращает список нарушений.
+ * @typedef {{ tests?: Record<string, { blocked: string[], console: { type: string, text: string }[], pageErrors: string[] }>, teardown?: { serverClose?: { forced: boolean } } }} E2eEvidence
  */
 
 /**
- * @typedef {{ tests?: Record<string, { blocked: string[], console: { type: string, text: string }[] }> }} E2eEvidence
+ * @typedef {object} Mutation
+ * @property {string} id
+ * @property {string} description
+ * @property {boolean} [control]
+ * @property {Edit[]} edits
+ * @property {StepSpec[]} steps
+ * @property {(e2e: E2eEvidence[]) => string[]} [checkEvidence] Возвращает нарушения; e2e — evidence этого прогона.
  */
+
+/** @param {E2eEvidence[]} list */
+function single(list) {
+  return list.length === 1 ? list[0] : undefined;
+}
 
 /** @type {Mutation[]} */
 const MUTATIONS = [
   {
     id: 'M0',
+    control: true,
     description: 'контроль: немодифицированная копия',
     edits: [],
-    expect: { 'verify:integrity': 'pass', test: 'pass', 'test:e2e': 'pass' },
+    steps: [
+      { script: 'verify:integrity', kind: 'integrity', expect: 'pass' },
+      { script: 'test', kind: 'node-test', expect: 'pass' },
+      { script: 'test:e2e', kind: 'node-test', expect: 'pass' },
+    ],
+    checkEvidence: (list) => {
+      const e2e = single(list);
+      if (!e2e) return [`ожидается ровно один e2e evidence, найдено ${list.length}`];
+      const problems = [];
+      for (const name of ['smoke', 'index', 'guard-selftest']) if (!e2e.tests?.[name]) problems.push(`нет evidence ${name}`);
+      if (e2e.teardown?.serverClose?.forced !== false) problems.push('teardown сервера не graceful');
+      return problems;
+    },
   },
   {
     id: 'M1',
     description: 'сломанный счётчик: $count++ → $count+=2',
     edits: [{ file: 'src/pages.mjs', from: 'data-on:click="$count++"', to: 'data-on:click="$count+=2"' }],
-    expect: { 'test:e2e': 'fail' },
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      // Отказ именно сценария счётчика из-за неверного значения (actual 2 вместо 1), а не таймаута/инфраструктуры.
+      failures: [{ name: COUNTER_TEST, error: /AssertionError \[ERR_ASSERTION\]: #count после клика #inc: ожидается 1\s+'2' !== '1'/, required: true }],
+    }],
+    checkEvidence: (list) => {
+      const smoke = single(list)?.tests?.smoke;
+      if (!smoke) return ['нет e2e evidence для smoke'];
+      const problems = [];
+      if (smoke.blocked.length) problems.push(`посторонние заблокированные запросы: ${JSON.stringify(smoke.blocked)}`);
+      if (smoke.console.some((m) => m.type === 'error')) problems.push('console errors в сценарии счётчика');
+      if (smoke.pageErrors.length) problems.push('pageerror в сценарии счётчика');
+      return problems;
+    },
   },
   {
     id: 'M2',
     description: '1 байт в vendor/datastar/datastar.js',
     edits: [{ file: 'vendor/datastar/datastar.js', flipByteAt: 1000 }],
-    expect: { 'verify:integrity': 'fail', test: 'fail', 'test:e2e': 'fail' },
+    steps: [
+      { script: 'verify:integrity', kind: 'integrity', expect: 'fail', output: INTEGRITY_ERROR },
+      {
+        script: 'test',
+        kind: 'node-test',
+        expect: 'fail',
+        allowCancelled: true,
+        // Каждый отказ — следствие проверки integrity (тест pinned bundle и все, кто стартует сервер).
+        failures: [
+          { name: 'pinned bundle: v1.0.5, ожидаемый SHA-256 и размер', error: INTEGRITY_ERROR, required: true },
+          { error: INTEGRITY_ERROR },
+        ],
+      },
+      {
+        script: 'test:e2e',
+        kind: 'node-test',
+        expect: 'fail',
+        allowCancelled: true,
+        failures: [{ name: 'Chromium smoke', error: INTEGRITY_ERROR, required: true }],
+      },
+    ],
   },
   {
     id: 'M3a',
     description: `внешний stylesheet ${EXTERNAL_CSS} в layout; CSP не менялась → блокирует CSP`,
     edits: [{ file: 'src/pages.mjs', from: '<link rel="stylesheet" href="/assets/lab.css">', to: `<link rel="stylesheet" href="/assets/lab.css"><link rel="stylesheet" href="${EXTERNAL_CSS}">` }],
-    expect: { 'test:e2e': 'fail' },
-    checkEvidence: (e2e) => {
-      const smoke = e2e?.tests?.smoke;
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: [COUNTER_TEST, INDEX_TEST].map((name) => ({
+        name, error: /AssertionError \[ERR_ASSERTION\]: нет console errors[\s\S]*cdn\.example\.invalid\/x\.css[\s\S]*Content Security Policy/, required: true,
+      })),
+    }],
+    checkEvidence: (list) => {
+      const smoke = single(list)?.tests?.smoke;
       if (!smoke) return ['нет e2e evidence для smoke'];
-      /** @type {string[]} */
       const problems = [];
       if (smoke.blocked.length !== 0) problems.push(`route guard не должен был сработать: ${JSON.stringify(smoke.blocked)}`);
       if (!smoke.console.some((m) => m.type === 'error' && m.text.includes(EXTERNAL_CSS) && /Content Security Policy/.test(m.text))) {
@@ -81,11 +153,17 @@ const MUTATIONS = [
       { file: 'src/pages.mjs', from: '<link rel="stylesheet" href="/assets/lab.css">', to: `<link rel="stylesheet" href="/assets/lab.css"><link rel="stylesheet" href="${EXTERNAL_CSS}">` },
       { file: 'src/routes.mjs', from: "style-src 'self';", to: "style-src 'self' https://cdn.example.invalid;", count: 2 },
     ],
-    expect: { 'test:e2e': 'fail' },
-    checkEvidence: (e2e) => {
-      const smoke = e2e?.tests?.smoke;
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: [COUNTER_TEST, INDEX_TEST].map((name) => ({
+        name, error: /AssertionError \[ERR_ASSERTION\]: внешние запросы заблокированы и зафиксированы[\s\S]*cdn\.example\.invalid\/x\.css/, required: true,
+      })),
+    }],
+    checkEvidence: (list) => {
+      const smoke = single(list)?.tests?.smoke;
       if (!smoke) return ['нет e2e evidence для smoke'];
-      /** @type {string[]} */
       const problems = [];
       if (!smoke.blocked.includes(EXTERNAL_CSS)) problems.push(`route guard не зафиксировал ${EXTERNAL_CSS}: ${JSON.stringify(smoke.blocked)}`);
       if (smoke.console.some((m) => /Content Security Policy/.test(m.text))) problems.push('сработала CSP, а не route guard');
@@ -109,80 +187,92 @@ function applyEdit(dir, edit) {
   const buf = readFileSync(file);
   if (edit.flipByteAt !== undefined) {
     buf[edit.flipByteAt] ^= 0x01;
-    writeFileSync(file, buf);
+    guardedWriteFile(ROOT, file, buf);
     return;
   }
   const text = buf.toString('utf8');
   const count = text.split(/** @type {string} */ (edit.from)).length - 1;
   if (count !== (edit.count ?? 1)) throw new Error(`${edit.file}: найдено ${count} вхождений «${edit.from}», ожидалось ${edit.count ?? 1}`);
-  writeFileSync(file, text.replaceAll(/** @type {string} */ (edit.from), /** @type {string} */ (edit.to)));
+  guardedWriteFile(ROOT, file, text.replaceAll(/** @type {string} */ (edit.from), /** @type {string} */ (edit.to)));
 }
 
-/** @param {string} output */
-function counts(output) {
-  /** @type {Record<string, number>} */
-  const out = {};
-  for (const m of output.matchAll(/^ℹ (tests|pass|fail|cancelled|skipped) (\d+)$/gm)) out[m[1]] = Number(m[2]);
-  return out;
-}
-
-/** @param {string} dir @returns {E2eEvidence | undefined} */
-function latestE2eEvidence(dir) {
+/** @param {string} dir @returns {{ name: string, data: E2eEvidence }[]} */
+function e2eEvidence(dir) {
   const generated = path.join(dir, 'reports', 'generated');
   let names;
   try {
-    names = readdirSync(generated).filter((n) => n.startsWith('e2e-evidence-')).sort();
+    names = readdirSync(generated).filter((n) => /^e2e-evidence-.+\.json$/.test(n)).sort();
   } catch {
-    return undefined;
+    return [];
   }
-  const last = names.at(-1);
-  return last ? JSON.parse(readFileSync(path.join(generated, last), 'utf8')) : undefined;
+  return names.map((name) => ({ name, data: JSON.parse(readFileSync(path.join(generated, name), 'utf8')) }));
 }
 
 const fingerprintBefore = await fingerprint();
 const sources = await listSourceFiles(ROOT);
-rmSync(WORK, { recursive: true, force: true });
-mkdirSync(WORK, { recursive: true });
-rmSync(LOGS, { recursive: true, force: true });
-mkdirSync(LOGS, { recursive: true });
+guardedMkdir(ROOT, WORK);
+guardedMkdir(ROOT, LOGS);
+console.log(`run ${RUN_ID}: копии .cache/mutation/${RUN_ID}, журналы reports/generated/mutation-runs/${RUN_ID}`);
 
+/** @type {{ id: string, description: string, verdict: string, steps: object[], evidenceViolations: string[] }[]} */
 const results = [];
 for (const mutation of MUTATIONS) {
-  const dir = resolveInsideRoot(ROOT, path.join(WORK, mutation.id.toLowerCase()));
-  for (const rel of sources) {
-    mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
-    cpSync(path.join(ROOT, rel), path.join(dir, rel));
-  }
+  const dir = path.join(WORK, mutation.id.toLowerCase());
+  for (const rel of sources) guardedCopyFile(ROOT, path.join(ROOT, rel), ROOT, path.join(dir, rel));
   for (const edit of mutation.edits) applyEdit(dir, edit);
 
   const steps = [];
-  for (const [script, expected] of Object.entries(mutation.expect)) {
-    const run = spawnSync('npm', ['run', script], { cwd: dir, encoding: 'utf8', env: process.env, timeout: 180_000 });
-    const output = `${run.stdout}${run.stderr}`;
-    const logName = `${mutation.id}-${script.replace(':', '-')}.log`;
-    writeFileSync(path.join(LOGS, logName), `$ npm run ${script}  (cwd: .cache/mutation/${mutation.id.toLowerCase()})\n${output}\nexit=${run.status}\n`);
-    const actual = run.status === 0 ? 'pass' : 'fail';
-    steps.push({ script, expected, actual, exitCode: run.status, counts: counts(output), log: logName });
+  for (const spec of mutation.steps) {
+    const started = Date.now();
+    const run = spawnSync('npm', ['run', spec.script], { cwd: dir, encoding: 'utf8', env: process.env, timeout: STEP_TIMEOUT_MS });
+    const output = `${run.stdout ?? ''}${run.stderr ?? ''}`;
+    const logName = `${mutation.id}-${spec.script.replace(':', '-')}.log`;
+    const error = run.error ? { code: /** @type {NodeJS.ErrnoException} */ (run.error).code, message: run.error.message } : undefined;
+    guardedWriteFile(ROOT, path.join(LOGS, logName),
+      `$ npm run ${spec.script}  (cwd: .cache/mutation/${RUN_ID}/${mutation.id.toLowerCase()})\n${output}\nexit=${run.status} signal=${run.signal}${error ? ` error=${error.code}` : ''}\n`);
+    const classified = classifyStep({ error, signal: run.signal, status: run.status, output }, spec);
+    steps.push({
+      script: spec.script, expect: spec.expect, outcome: classified.outcome, reasons: classified.reasons,
+      exitCode: run.status, signal: run.signal, error: error?.code, counts: classified.counts,
+      failures: classified.failures.filter((f) => !f.cancelled).map((f) => ({ name: f.name, location: f.location })),
+      cancelled: classified.failures.filter((f) => f.cancelled).length, durationMs: Date.now() - started, log: logName,
+    });
   }
 
-  const violations = mutation.checkEvidence?.(latestE2eEvidence(dir)) ?? [];
-  const ok = steps.every((s) => s.expected === s.actual) && violations.length === 0;
-  const verdict = mutation.id === 'M0' ? (ok ? 'CONTROL_PASS' : 'CONTROL_FAIL') : (ok ? 'KILLED' : 'SURVIVED');
+  const evidence = e2eEvidence(dir);
+  for (const { name, data } of evidence) guardedWriteFile(ROOT, path.join(LOGS, `${mutation.id}-${name}`), `${JSON.stringify(data, null, 2)}\n`);
+  const violations = mutation.checkEvidence?.(evidence.map((e) => e.data)) ?? [];
+  const verdict = classifyMutation(mutation, steps, violations);
   results.push({ id: mutation.id, description: mutation.description, verdict, steps, evidenceViolations: violations });
-  console.log(`${mutation.id}: ${verdict}  ${steps.map((s) => `${s.script}=${s.actual}(exit ${s.exitCode})`).join(' ')}${violations.length ? `  violations: ${violations.join('; ')}` : ''}`);
+  console.log(`${mutation.id}: ${verdict}  ${steps.map((s) => `${s.script}=${s.outcome}(exit ${s.exitCode})`).join(' ')}`
+    + `${steps.some((s) => s.reasons.length) ? `  reasons: ${steps.flatMap((s) => s.reasons).join('; ')}` : ''}`
+    + `${violations.length ? `  violations: ${violations.join('; ')}` : ''}`);
+
+  if (mutation.control && verdict !== VERDICT.CONTROL_PASS) {
+    console.log('M0 не CONTROL_PASS: мутанты не запускаются, прогон INVALID');
+    break;
+  }
 }
 
 const fingerprintAfter = await fingerprint();
+const sourcesUnchanged = fingerprintBefore === fingerprintAfter;
+const run = classifyRun(results, sourcesUnchanged, MUTATIONS.length - 1);
 const summary = {
+  runId: RUN_ID,
   finishedAt: new Date().toISOString(),
-  workDir: '.cache/mutation',
+  workDir: `.cache/mutation/${RUN_ID}`,
   fingerprintBefore,
   fingerprintAfter,
-  sourcesUnchanged: fingerprintBefore === fingerprintAfter,
+  sourcesUnchanged,
+  status: run.status,
+  killed: run.killed,
+  reasons: run.reasons,
+  stepOutcomes: STEP,
   results,
 };
-writeFileSync(path.join(LOGS, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
-console.log(`project sources unchanged: ${summary.sourcesUnchanged} (${fingerprintAfter})`);
-
-const allOk = summary.sourcesUnchanged && results.every((r) => r.verdict === 'KILLED' || r.verdict === 'CONTROL_PASS');
-process.exitCode = allOk ? 0 : 1;
+guardedWriteFile(ROOT, path.join(LOGS, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
+// Удаляется только собственный каталог копий этого прогона; журналы и evidence уже в LOGS.
+guardedRm(ROOT, WORK);
+console.log(`project sources unchanged: ${sourcesUnchanged} (${fingerprintAfter})`);
+console.log(`mutation run: ${run.status}, KILLED ${run.killed}/${MUTATIONS.length - 1}${run.reasons.length ? `, reasons: ${run.reasons.join('; ')}` : ''}`);
+process.exitCode = run.status === 'PASS' ? 0 : 1;

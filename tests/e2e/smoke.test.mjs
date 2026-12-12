@@ -2,16 +2,16 @@
 // Любой запрос не к собственному loopback origin блокируется и фиксируется как нарушение.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 import { chromium } from 'playwright';
-import { assertPlaywrightIsolation } from '../../scripts/browser-isolation.mjs';
+import { CODE_ROOT, launchIsolatedChromium } from '../../scripts/browser-isolation.mjs';
+import { guardedMkdir, guardedWriteFile } from '../../scripts/fs-guard.mjs';
 import { createLabServer } from '../../src/server.mjs';
 import { connect } from '../helpers.mjs';
 
 const require = createRequire(import.meta.url);
-const REPORT_DIR = fileURLToPath(new URL('../../reports/generated/', import.meta.url));
+const REPORT_DIR = path.join(CODE_ROOT, 'reports', 'generated');
 const RUN_ID = new Date().toISOString().replace(/[:.]/g, '-');
 
 /** Ресурсы, которые вправе запрашивать страницы стенда. */
@@ -39,15 +39,18 @@ describe('Chromium smoke', () => {
   let browser;
 
   before(async () => {
-    await mkdir(REPORT_DIR, { recursive: true });
-    // Fail closed: только локальный кеш проекта, без fallback на общий.
-    const isolation = assertPlaywrightIsolation(chromium);
+    guardedMkdir(CODE_ROOT, REPORT_DIR);
+    // Fail closed: launch contract проверяет до запуска именно запускаемый headless shell в локальном кеше.
     lab = await createLabServer({ port: 0 });
-    browser = await chromium.launch();
+    const launched = await launchIsolatedChromium(chromium);
+    browser = launched.browser;
+    const isolation = launched.isolation;
+    assert.equal(browser.version(), isolation.pinned.browserVersion);
     Object.assign(evidence, {
       origin: lab.origin,
       browsersPath: isolation.browsersPath,
       chromiumExecutable: isolation.executablePath,
+      launchOptions: isolation.launchOptions,
       playwright: require('playwright/package.json').version,
       chromium: browser.version(),
       node: process.version,
@@ -75,7 +78,7 @@ describe('Chromium smoke', () => {
       durationMs: Math.round(performance.now() - closeStarted),
     };
     evidence.finishedAt = new Date().toISOString();
-    await writeFile(new URL(`e2e-evidence-${RUN_ID}.json`, `file://${REPORT_DIR}`), `${JSON.stringify(evidence, null, 2)}\n`);
+    guardedWriteFile(CODE_ROOT, path.join(REPORT_DIR, `e2e-evidence-${RUN_ID}.json`), `${JSON.stringify(evidence, null, 2)}\n`);
 
     assert.equal(browser.isConnected(), false);
     assert.equal(lab.server.listening, false);
@@ -110,7 +113,7 @@ describe('Chromium smoke', () => {
     page.on('websocket', (ws) => ev.blocked.push(`websocket:${ws.url()}`));
 
     const finish = async () => {
-      await context.tracing.stop({ path: fileURLToPath(new URL(`trace-${name}-${RUN_ID}.zip`, `file://${REPORT_DIR}`)) });
+      await context.tracing.stop({ path: path.join(REPORT_DIR, `trace-${name}-${RUN_ID}.zip`) });
       await context.close();
       /** @type {Record<string, unknown>} */ (evidence.tests)[name] = ev;
     };
@@ -131,6 +134,21 @@ describe('Chromium smoke', () => {
     );
   }
 
+  /**
+   * Клик, ожидание изменения #count (без sleep) и точное сравнение значения: неверное значение
+   * даёт AssertionError с actual/expected, а не таймаут ожидания (квалификация M1, R2).
+   *
+   * @param {import('playwright').Page} page
+   * @param {string} selector
+   * @param {string} expected
+   */
+  async function clickAndExpectCount(page, selector, expected) {
+    const before = await page.textContent('#count');
+    await page.click(selector);
+    await page.waitForFunction((prev) => document.querySelector('#count')?.textContent !== prev, before, { timeout: 5_000 });
+    assert.equal(await page.textContent('#count'), expected, `#count после клика ${selector}: ожидается ${expected}`);
+  }
+
   /** @param {PageEvidence} ev @param {string[]} expectedPaths */
   function assertCleanNetworkAndConsole(ev, expectedPaths) {
     assert.deepEqual(ev.blocked, [], 'внешние запросы заблокированы и зафиксированы');
@@ -148,12 +166,9 @@ describe('Chromium smoke', () => {
       assert.equal(response?.status(), 200);
 
       await waitForCount(page, '0');
-      await page.click('#inc');
-      await waitForCount(page, '1');
-      await page.click('#inc');
-      await waitForCount(page, '2');
-      await page.click('#dec');
-      await waitForCount(page, '1');
+      await clickAndExpectCount(page, '#inc', '1');
+      await clickAndExpectCount(page, '#inc', '2');
+      await clickAndExpectCount(page, '#dec', '1');
 
       assertCleanNetworkAndConsole(ev, EXPECTED_PATHS.smoke);
     } finally {

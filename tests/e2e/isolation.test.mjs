@@ -1,47 +1,57 @@
-// E2E квалификация изоляции браузера (R1): executable и реально запущенный процесс — из локального кеша,
-// после закрытия собственных процессов не остаётся. Доказательства — reports/generated/browser-isolation-<run>.json.
+// E2E квалификация изоляции браузера (R1, R2): запускается именно тот бинарник, который launch contract
+// проверил до запуска (Chrome Headless Shell из локального кеша); после закрытия собственных процессов не остаётся.
+// ps — дополнительное доказательство, а не защита. Доказательства — reports/generated/browser-isolation-<run>.json.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { assertPlaywrightIsolation } from '../../scripts/browser-isolation.mjs';
+import { CODE_ROOT, launchIsolatedChromium } from '../../scripts/browser-isolation.mjs';
+import { guardedWriteFile } from '../../scripts/fs-guard.mjs';
 
 const require = createRequire(import.meta.url);
-const REPORT_DIR = fileURLToPath(new URL('../../reports/generated/', import.meta.url));
+const REPORT_DIR = path.join(CODE_ROOT, 'reports', 'generated');
 const RUN_ID = new Date().toISOString().replace(/[:.]/g, '-');
 
 /**
- * Прямые дочерние процессы текущего процесса: pid и путь executable (`ps -o comm` на macOS даёт полный путь).
+ * Все процессы: pid, ppid и полная командная строка.
  *
- * @returns {{ pid: number, command: string }[]}
+ * @returns {{ pid: number, ppid: number, command: string }[]}
  */
-function childProcesses() {
-  const out = execFileSync('ps', ['-ww', '-A', '-o', 'pid=,ppid=,comm='], { encoding: 'utf8' });
+function processTable() {
+  const out = execFileSync('ps', ['-ww', '-A', '-o', 'pid=,ppid=,command='], { encoding: 'utf8' });
   return out.split('\n').flatMap((line) => {
     const m = line.trim().match(/^(\d+)\s+(\d+)\s+(.+)$/);
-    return m && Number(m[2]) === process.pid ? [{ pid: Number(m[1]), command: m[3] }] : [];
-  }).filter((p) => p.command !== 'ps' && !p.command.endsWith('/ps'));
+    return m ? [{ pid: Number(m[1]), ppid: Number(m[2]), command: m[3] }] : [];
+  });
 }
 
-/** @param {number} pid */
-function isAlive(pid) {
-  try {
-    process.kill(pid, 0);
-    return true;
-  } catch (err) {
-    return /** @type {NodeJS.ErrnoException} */ (err).code !== 'ESRCH';
+/**
+ * Потомки pid (рекурсивно по ppid) в одном снимке таблицы процессов.
+ *
+ * @param {{ pid: number, ppid: number, command: string }[]} table
+ * @param {number} pid
+ */
+function descendantsOf(table, pid) {
+  /** @type {{ pid: number, ppid: number, command: string }[]} */
+  const out = [];
+  const queue = [pid];
+  while (queue.length) {
+    const parent = /** @type {number} */ (queue.shift());
+    for (const p of table) {
+      if (p.ppid === parent) {
+        out.push(p);
+        queue.push(p.pid);
+      }
+    }
   }
+  return out;
 }
 
-test('изоляция: Chromium запускается только из локального кеша проекта, процессы завершаются', { timeout: 30_000 }, async () => {
-  const isolation = assertPlaywrightIsolation(chromium);
-  const before = new Set(childProcesses().map((p) => p.pid));
-
-  const browser = await chromium.launch();
+test('изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются', { timeout: 30_000 }, async () => {
+  const { browser, isolation } = await launchIsolatedChromium(chromium);
+  const profilePrefix = `--user-data-dir=${path.join(isolation.tmpDir, 'playwright_chromiumdev_profile-')}`;
   /** @type {Record<string, unknown>} */
   const evidence = {
     runId: RUN_ID,
@@ -54,29 +64,40 @@ test('изоляция: Chromium запускается только из лок
       TMPDIR: process.env.TMPDIR,
     },
     browsersPath: isolation.browsersPath,
-    chromiumExecutable: isolation.executablePath,
+    expectedExecutable: isolation.executablePath,
+    launchOptions: isolation.launchOptions,
+    pinned: isolation.pinned,
   };
-  /** @type {{ pid: number, command: string }[]} */
-  let launched = [];
+  /** @type {{ pid: number, ppid: number, command: string }[]} */
+  let owned = [];
   try {
     evidence.chromiumVersion = browser.version();
-    launched = childProcesses().filter((p) => !before.has(p.pid));
-    evidence.launchedProcesses = launched;
+    const table = processTable();
+    // Главный процесс браузера идентифицируется по контексту: прямой потомок этого процесса,
+    // командная строка начинается с проверенного executable и содержит профиль в TMPDIR лаборатории.
+    const main = table.filter((p) => p.ppid === process.pid && p.command.startsWith(`${isolation.executablePath} `)
+      && p.command.includes(profilePrefix));
+    owned = main.length === 1 ? [main[0], ...descendantsOf(table, main[0].pid)] : main;
+    evidence.mainProcess = main.map((p) => ({ pid: p.pid, executable: isolation.executablePath, profileInLabTmp: true }));
+    evidence.ownedProcesses = owned.map((p) => ({ pid: p.pid, ppid: p.ppid, command: p.command.split(' --')[0] }));
 
-    assert.equal(launched.length, 1, `ожидается один прямой дочерний процесс браузера: ${JSON.stringify(launched)}`);
-    const [proc] = launched;
-    assert.ok(path.isAbsolute(proc.command), proc.command);
-    assert.ok(proc.command.startsWith(`${isolation.browsersPath}${path.sep}`), `процесс вне локального кеша: ${proc.command}`);
-    assert.match(proc.command, /chromium(_headless_shell)?-1255/);
-    assert.match(browser.version(), /^159\.0\.8154\.6$/);
+    assert.equal(main.length, 1, `ожидается один главный процесс браузера с проверенным executable: ${JSON.stringify(table.filter((p) => p.ppid === process.pid))}`);
+    assert.equal(browser.version(), isolation.pinned.browserVersion);
+    for (const p of owned) {
+      assert.ok(p.command.startsWith(`${isolation.browsersPath}${path.sep}`), `процесс вне локального кеша: ${p.command}`);
+    }
   } finally {
     await browser.close();
-    evidence.afterClose = launched.map((p) => ({ pid: p.pid, alive: isAlive(p.pid) }));
-    evidence.childrenAfterClose = childProcesses();
-    await mkdir(REPORT_DIR, { recursive: true });
-    await writeFile(path.join(REPORT_DIR, `browser-isolation-${RUN_ID}.json`), `${JSON.stringify(evidence, null, 2)}\n`);
+    const after = processTable();
+    // Завершённость проверяется по паре pid+command (не по одному PID) и по отсутствию любых
+    // процессов, ссылающихся на профиль лаборатории.
+    evidence.ownedAliveAfterClose = owned.filter((p) => after.some((q) => q.pid === p.pid && q.command === p.command)).map((p) => p.pid);
+    evidence.profileReferencesAfterClose = after.filter((q) => q.command.includes(profilePrefix)).map((q) => q.pid);
+    guardedWriteFile(CODE_ROOT, path.join(REPORT_DIR, `browser-isolation-${RUN_ID}.json`), `${JSON.stringify(evidence, null, 2)}\n`);
   }
 
   assert.equal(browser.isConnected(), false);
-  for (const p of launched) assert.equal(isAlive(p.pid), false, `процесс ${p.pid} жив после browser.close()`);
+  assert.ok(owned.length >= 1);
+  assert.deepEqual(evidence.ownedAliveAfterClose, [], 'собственные процессы браузера живы после close()');
+  assert.deepEqual(evidence.profileReferencesAfterClose, [], 'остались процессы с профилем лаборатории');
 });

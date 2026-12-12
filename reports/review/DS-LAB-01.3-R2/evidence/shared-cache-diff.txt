@@ -1,0 +1,4 @@
+# diff before/after (без строки времени)
+IDENTICAL
+# сверка записей с началом R1 (2026-12-12T00:07:49Z)
+IDENTICAL

@@ -1,0 +1,10 @@
+{
+  "runId": "2026-12-12T01-16-18-150Z",
+  "startedAt": "2026-12-12T01:16:18.150Z",
+  "tests": {},
+  "teardown": {
+    "portAfterClose": "TypeError: Cannot read properties of undefined (reading 'port')",
+    "durationMs": 0
+  },
+  "finishedAt": "2026-12-12T01:16:18.155Z"
+}

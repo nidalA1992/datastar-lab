@@ -58,15 +58,22 @@ npm run browsers:install   # Chromium r1255 в <проект>/.cache/ms-playwrig
   (в том числе symlink внутри проекта), realpath не выходит за корень;
 - код, запускающий браузер (E2E, `npm run env`, установка), сверяет переменные окружения с ожидаемыми и
   завершается с `[isolation:ENV_MISMATCH]`, если его запустили в обход npm-скриптов;
-- executable Chromium должен существовать и лежать в локальном кеше. Если браузер не установлен —
-  `[isolation:BROWSER_MISSING] … Установите: npm run browsers:install`, браузер не запускается.
-  Общий кеш как fallback **не используется**: Playwright с заданным `PLAYWRIGHT_BROWSERS_PATH` ищет executable
-  только там (проверено unit-тестом на пустом синтетическом кеше);
-- E2E-тест `tests/e2e/isolation.test.mjs` фиксирует путь реально запущенного процесса (`ps`) и проверяет,
-  что он лежит в локальном кеше и завершён после `browser.close()`.
+- launch contract (R2, `launchIsolatedChromium`): `chromium.launch({ headless: true })` по умолчанию
+  запускает **Chrome Headless Shell**, а не полный Chromium из `chromium.executablePath()`. Поэтому до запуска
+  проверяется именно `chromium_headless_shell-<rev>/…/chrome-headless-shell` (ревизия из `browsers.json`
+  playwright-core, платформа darwin-arm64): абсолютный путь, наличие, ни одного symlink, realpath в локальном
+  кеше; реестр Playwright обязан разрешать chromium в тот же кеш и ревизию. В `launch()` уходит ровно
+  `{ headless: true, executablePath: <проверенный путь> }`, другие опции запрещены. При отказе
+  (`BROWSER_MISSING`, `SYMLINK`, `LAUNCH_OPTIONS`, `ENV_MISMATCH`, `REGISTRY_MISMATCH`, `UNSUPPORTED_PLATFORM`)
+  браузер не запускается. Общий кеш как fallback **не используется**;
+- E2E-тест `tests/e2e/isolation.test.mjs` дополнительно (не как защита) сверяет проверенный путь с реально
+  запущенным процессом (`ps`: executable, профиль в TMPDIR лаборатории, потомки) и проверяет их завершение.
+  Проверки путей — не OS sandbox и не исключают TOCTOU.
+
+Файловые операции с удалением/созданием/записью идут через `scripts/fs-guard.mjs`.
 
 `.cache/` в `.gitignore` и исключён из `npm run fingerprint`. Копии проекта для мутационных проверок
-(`.cache/mutation/<id>`) используют тот же кеш лаборатории.
+(`.cache/mutation/<runId>/<id>`) используют тот же кеш лаборатории.
 
 ## Запуск (офлайн)
 
@@ -95,14 +102,15 @@ npm run verify:integrity  # SHA-256 и размер vendor-файлов прот
 npm test                  # node:test: сервер, маршруты, traversal, лимиты, shutdown, integrity, изоляция кеша
 npm run test:e2e          # Playwright Chromium: изоляция, счётчик 0→1→2→1, сеть только loopback, teardown
 npm run verify            # всё вышеперечисленное; ненулевой exit code при любой ошибке
-npm run verify:mutations  # M0–M3 на копиях в .cache/mutation; исходники не меняются
+npm run verify:mutations  # M0–M3b на копиях; CONTROL_PASS + 4/4 KILLED по целевым причинам, иначе exit 1
 npm run env               # версии OS/Node/npm/Playwright/Datastar, путь и версия Chromium из локального кеша
 npm run fingerprint       # SHA-256 исходников (без .git, node_modules, .cache, reports/generated, reports/review)
 ```
 
 E2E пишет доказательства в `reports/generated/`: `e2e-evidence-<run>.json` (все запросы, консоль, teardown),
 `browser-isolation-<run>.json` (executable, версия Chromium, путь запущенного процесса, его завершение) и
-Playwright traces `trace-*.zip`. Каталог не коммитится. Проверенные доказательства для review лежат в
+Playwright traces `trace-*.zip`; мутации — `mutation-runs/<runId>/` (журналы шагов, evidence копий,
+`summary.json` с исходами KILLED/SURVIVED/INVALID/INFRA_ERROR и причинами). Каталог не коммитится. Проверенные доказательства для review лежат в
 `reports/review/<задача>/` с manifest SHA-256.
 
 После установки тесты и сервер не используют сеть, кроме loopback. Внешние запросы страниц стенда
@@ -123,7 +131,8 @@ src/pages.mjs            HTML индекса и smoke
 src/integrity.mjs        проверка vendor по manifest (сервер не стартует при расхождении)
 src/public/lab.css       стили
 scripts/                 verify-vendor, fingerprint (+ source-files), env-report,
-                         browser-isolation, run-isolated, install-browsers, mutation-check
+                         browser-isolation, run-isolated, install-browsers, fs-guard,
+                         mutation-check (+ mutation-classify)
 tests/unit/              node:test
 tests/e2e/               node:test + Playwright
 reports/                 README; generated/ — артефакты прогонов (игнорируются); review/ — проверенные evidence

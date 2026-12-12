@@ -1,0 +1,8 @@
+{
+  "label": "unit-20",
+  "command": "npm test",
+  "requested": 20,
+  "executed": 20,
+  "passed": 20,
+  "status": "PASS"
+}

@@ -34,14 +34,49 @@ describe('graceful shutdown', () => {
     assert.equal(await probe(lab.port), 'refused');
   });
 
-  test('незавершённые заголовки считаются idle и закрываются сразу, forced=false', async () => {
+  // Контракт close() по состояниям соединения (DS-LAB-01.3-R2, Node 22.17.1). Idle — только соединение после
+  // завершённого запроса (тест выше). Принятое сервером соединение без завершённого запроса — с частичными
+  // заголовками или вовсе без данных — Node считает активным: graceful close его не рвёт, ограниченный
+  // forced teardown закрывает его после forceAfterMs. Синхронизация — событие 'connection' на сервере
+  // (соединение принято и учтено), а не порядок действий клиента. Соединение, ещё не принятое сервером
+  // к моменту close(), сбрасывается вместе со слушающим сокетом; детерминированно воспроизвести это
+  // состояние нельзя, поэтому оно не тестируется (см. отчёт R2, DS-R1-F-01).
+
+  /**
+   * @param {string | undefined} payload Данные клиента после принятия соединения сервером.
+   */
+  async function closeWithAcceptedConnection(payload) {
     const lab = await createLabServer({ port: 0, headersTimeoutMs: 60_000, requestTimeoutMs: 120_000 });
+    const accepted = once(lab.server, 'connection');
     const socket = await connect(lab.port);
     socket.on('error', () => {});
-    socket.write(`GET /healthz HTTP/1.1\r\nHost: 127.0.0.1:${lab.port}\r\n`);
-    const result = await lab.close({ forceAfterMs: 2_000 });
-    assert.deepEqual(result, { forced: false });
-    assert.ok(await waitForSocketClose(socket, 1_000));
+    await accepted;
+    if (payload !== undefined) socket.write(payload);
+    const forceAfterMs = 200;
+    const started = performance.now();
+    const result = await lab.close({ forceAfterMs });
+    const durationMs = performance.now() - started;
+    return { lab, socket, result, durationMs, forceAfterMs };
+  }
+
+  test('принятое соединение с частичными заголовками активно: graceful close ждёт, forced teardown закрывает, forced=true', async () => {
+    const { lab, socket, result, durationMs, forceAfterMs } = await closeWithAcceptedConnection(
+      'GET /healthz HTTP/1.1\r\nHost: 127.0.0.1\r\n',
+    );
+    assert.deepEqual(result, { forced: true });
+    assert.ok(durationMs < forceAfterMs + 1_000, `teardown ограничен по времени: ${durationMs} ms`);
+    assert.ok(await waitForSocketClose(socket, 1_000), 'клиентский сокет закрыт');
+    assert.equal(lab.server.listening, false);
+    assert.equal(await probe(lab.port), 'refused');
+  });
+
+  test('принятое соединение без единого байта тоже активно до первого запроса: forced=true, порт освобождён', async () => {
+    const { lab, socket, result, durationMs, forceAfterMs } = await closeWithAcceptedConnection(undefined);
+    assert.deepEqual(result, { forced: true });
+    assert.ok(durationMs < forceAfterMs + 1_000, `teardown ограничен по времени: ${durationMs} ms`);
+    assert.ok(await waitForSocketClose(socket, 1_000), 'клиентский сокет закрыт');
+    assert.equal(lab.server.listening, false);
+    assert.equal(await probe(lab.port), 'refused');
   });
 
   test('незавершённый ответ закрывается принудительно после forceAfterMs', async () => {

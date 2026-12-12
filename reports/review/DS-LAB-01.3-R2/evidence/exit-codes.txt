@@ -1,0 +1,4 @@
+verify exit=0
+verify:mutations exit=0
+env exit=0
+fingerprint exit=0

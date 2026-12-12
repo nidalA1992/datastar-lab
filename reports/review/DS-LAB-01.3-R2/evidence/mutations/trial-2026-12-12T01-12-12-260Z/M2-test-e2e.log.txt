@@ -1,0 +1,53 @@
+$ npm run test:e2e  (cwd: .cache/mutation/2026-12-12T01-12-12-260Z/m2)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (290.553792ms)
+▶ Chromium smoke
+  ✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1
+  ✖ индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов
+  ✖ чувствительность: при подмене bundle заглушкой счётчик не инициализируется
+  ✖ guard: внешний запрос блокируется и фиксируется
+✖ Chromium smoke (2.357583ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 4
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 633.651041
+
+✖ failing tests:
+
+test at tests/e2e/smoke.test.mjs:162:3
+✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1
+  'test did not finish before its parent and was cancelled'
+
+test at tests/e2e/smoke.test.mjs:179:3
+✖ индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/e2e/smoke.test.mjs:197:3
+✖ чувствительность: при подмене bundle заглушкой счётчик не инициализируется
+  'test did not finish before its parent and was cancelled'
+
+test at tests/e2e/smoke.test.mjs:224:3
+✖ guard: внешний запрос блокируется и фиксируется
+  'test did not finish before its parent and was cancelled'
+
+test at tests/e2e/smoke.test.mjs:35:1
+✖ Chromium smoke (2.357583ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-12-12-260Z/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-12-12-260Z/m2/src/server.mjs:56:31)
+      at async SuiteContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-12-12-260Z/m2/tests/e2e/smoke.test.mjs:44:11)
+      at async TestHook.run (node:internal/test_runner/test:1054:7)
+      at async Suite.runHook (node:internal/test_runner/test:965:9)
+      at async Suite.run (node:internal/test_runner/test:1436:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=1 signal=null

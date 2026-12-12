@@ -1,8 +1,9 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
-import os from 'node:os';
+import { cp, mkdtemp, readFile, realpath, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { TMP_DIR_REL, isolationRootFor } from '../../scripts/browser-isolation.mjs';
+import { guardedMkdir, guardedRm } from '../../scripts/fs-guard.mjs';
 import { DEFAULT_VENDOR_DIR, loadVerifiedVendor, sha256 } from '../../src/integrity.mjs';
 import { createLabServer } from '../../src/server.mjs';
 
@@ -12,11 +13,15 @@ describe('vendor manifest integrity', () => {
   /** @type {string} */
   let tmp;
 
+  // Fixture — во временном каталоге лаборатории, удаление — только через guard (R2-04).
+  const LAB = isolationRootFor();
+
   before(async () => {
-    tmp = await mkdtemp(path.join(os.tmpdir(), 'ds-lab-vendor-'));
+    const tmpRoot = guardedMkdir(LAB, path.join(LAB, TMP_DIR_REL));
+    tmp = await realpath(await mkdtemp(path.join(tmpRoot, 'ds-lab-vendor-')));
   });
-  after(async () => {
-    await rm(tmp, { recursive: true, force: true });
+  after(() => {
+    guardedRm(LAB, tmp);
   });
 
   /** Копия vendor-каталога для порчи. */

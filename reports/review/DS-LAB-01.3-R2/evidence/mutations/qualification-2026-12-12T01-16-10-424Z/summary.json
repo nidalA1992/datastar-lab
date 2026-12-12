@@ -1,0 +1,296 @@
+{
+  "runId": "2026-12-12T01-16-10-424Z",
+  "finishedAt": "2026-12-12T01:16:22.633Z",
+  "workDir": ".cache/mutation/2026-12-12T01-16-10-424Z",
+  "fingerprintBefore": "b7715437462e05d35ab2b94d6ac435041e5fc3fad080386cbdb232cd829c9fd7",
+  "fingerprintAfter": "b7715437462e05d35ab2b94d6ac435041e5fc3fad080386cbdb232cd829c9fd7",
+  "sourcesUnchanged": true,
+  "status": "PASS",
+  "killed": 4,
+  "reasons": [],
+  "stepOutcomes": {
+    "PASS": "PASS",
+    "TARGET_FAIL": "TARGET_FAIL",
+    "UNEXPECTED_FAIL": "UNEXPECTED_FAIL",
+    "UNEXPECTED_PASS": "UNEXPECTED_PASS",
+    "UNRELATED_FAIL": "UNRELATED_FAIL",
+    "INFRA_ERROR": "INFRA_ERROR",
+    "INVALID": "INVALID"
+  },
+  "results": [
+    {
+      "id": "M0",
+      "description": "контроль: немодифицированная копия",
+      "verdict": "CONTROL_PASS",
+      "steps": [
+        {
+          "script": "verify:integrity",
+          "expect": "pass",
+          "outcome": "PASS",
+          "reasons": [],
+          "exitCode": 0,
+          "signal": null,
+          "counts": null,
+          "failures": [],
+          "cancelled": 0,
+          "durationMs": 287,
+          "log": "M0-verify-integrity.log"
+        },
+        {
+          "script": "test",
+          "expect": "pass",
+          "outcome": "PASS",
+          "reasons": [],
+          "exitCode": 0,
+          "signal": null,
+          "counts": {
+            "tests": 112,
+            "suites": 12,
+            "pass": 112,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failures": [],
+          "cancelled": 0,
+          "durationMs": 1087,
+          "log": "M0-test.log"
+        },
+        {
+          "script": "test:e2e",
+          "expect": "pass",
+          "outcome": "PASS",
+          "reasons": [],
+          "exitCode": 0,
+          "signal": null,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failures": [],
+          "cancelled": 0,
+          "durationMs": 2167,
+          "log": "M0-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M1",
+      "description": "сломанный счётчик: $count++ → $count+=2",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "test:e2e",
+          "expect": "fail",
+          "outcome": "TARGET_FAIL",
+          "reasons": [],
+          "exitCode": 1,
+          "signal": null,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 4,
+            "fail": 1,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failures": [
+            {
+              "name": "счётчик на реальном Datastar: 0 → 1 → 2 → 1",
+              "location": "tests/e2e/smoke.test.mjs:162:3"
+            }
+          ],
+          "cancelled": 0,
+          "durationMs": 2301,
+          "log": "M1-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M2",
+      "description": "1 байт в vendor/datastar/datastar.js",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "verify:integrity",
+          "expect": "fail",
+          "outcome": "TARGET_FAIL",
+          "reasons": [],
+          "exitCode": 1,
+          "signal": null,
+          "counts": null,
+          "failures": [],
+          "cancelled": 0,
+          "durationMs": 253,
+          "log": "M2-verify-integrity.log"
+        },
+        {
+          "script": "test",
+          "expect": "fail",
+          "outcome": "TARGET_FAIL",
+          "reasons": [],
+          "exitCode": 1,
+          "signal": null,
+          "counts": {
+            "tests": 112,
+            "suites": 12,
+            "pass": 60,
+            "fail": 7,
+            "cancelled": 45,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failures": [
+            {
+              "name": "pinned bundle: v1.0.5, ожидаемый SHA-256 и размер",
+              "location": "tests/unit/integrity.test.mjs:34:3"
+            },
+            {
+              "name": "HTTP server",
+              "location": "tests/unit/server.test.mjs:10:1"
+            },
+            {
+              "name": "idle keep-alive соединение закрывается, порт освобождается, forced=false",
+              "location": "tests/unit/shutdown.test.mjs:27:3"
+            },
+            {
+              "name": "принятое соединение с частичными заголовками активно: graceful close ждёт, forced teardown закрывает, forced=true",
+              "location": "tests/unit/shutdown.test.mjs:62:3"
+            },
+            {
+              "name": "принятое соединение без единого байта тоже активно до первого запроса: forced=true, порт освобождён",
+              "location": "tests/unit/shutdown.test.mjs:73:3"
+            },
+            {
+              "name": "незавершённый ответ закрывается принудительно после forceAfterMs",
+              "location": "tests/unit/shutdown.test.mjs:82:3"
+            },
+            {
+              "name": "повторный close возвращает тот же результат",
+              "location": "tests/unit/shutdown.test.mjs:106:3"
+            },
+            {
+              "name": "PORT=0: печатает loopback URL, отвечает, по SIGTERM завершается с кодом 0",
+              "location": "tests/unit/shutdown.test.mjs:114:3"
+            }
+          ],
+          "cancelled": 45,
+          "durationMs": 608,
+          "log": "M2-test.log"
+        },
+        {
+          "script": "test:e2e",
+          "expect": "fail",
+          "outcome": "TARGET_FAIL",
+          "reasons": [],
+          "exitCode": 1,
+          "signal": null,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 4,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failures": [
+            {
+              "name": "Chromium smoke",
+              "location": "tests/e2e/smoke.test.mjs:35:1"
+            }
+          ],
+          "cancelled": 4,
+          "durationMs": 1000,
+          "log": "M2-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M3a",
+      "description": "внешний stylesheet https://cdn.example.invalid/x.css в layout; CSP не менялась → блокирует CSP",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "test:e2e",
+          "expect": "fail",
+          "outcome": "TARGET_FAIL",
+          "reasons": [],
+          "exitCode": 1,
+          "signal": null,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 3,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failures": [
+            {
+              "name": "счётчик на реальном Datastar: 0 → 1 → 2 → 1",
+              "location": "tests/e2e/smoke.test.mjs:162:3"
+            },
+            {
+              "name": "индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов",
+              "location": "tests/e2e/smoke.test.mjs:179:3"
+            }
+          ],
+          "cancelled": 0,
+          "durationMs": 2141,
+          "log": "M3a-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    },
+    {
+      "id": "M3b",
+      "description": "внешний stylesheet https://cdn.example.invalid/x.css + CSP разрешает этот origin → блокирует Playwright route guard",
+      "verdict": "KILLED",
+      "steps": [
+        {
+          "script": "test:e2e",
+          "expect": "fail",
+          "outcome": "TARGET_FAIL",
+          "reasons": [],
+          "exitCode": 1,
+          "signal": null,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 3,
+            "fail": 2,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          },
+          "failures": [
+            {
+              "name": "счётчик на реальном Datastar: 0 → 1 → 2 → 1",
+              "location": "tests/e2e/smoke.test.mjs:162:3"
+            },
+            {
+              "name": "индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов",
+              "location": "tests/e2e/smoke.test.mjs:179:3"
+            }
+          ],
+          "cancelled": 0,
+          "durationMs": 2298,
+          "log": "M3b-test-e2e.log"
+        }
+      ],
+      "evidenceViolations": []
+    }
+  ]
+}

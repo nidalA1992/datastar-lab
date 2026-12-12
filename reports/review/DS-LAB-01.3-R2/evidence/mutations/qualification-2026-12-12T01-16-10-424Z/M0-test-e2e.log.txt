@@ -1,0 +1,23 @@
+$ npm run test:e2e  (cwd: .cache/mutation/2026-12-12T01-16-10-424Z/m0)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (309.366375ms)
+▶ Chromium smoke
+  ✔ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (267.319ms)
+  ✔ индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов (100.409167ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (648.849833ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (90.682792ms)
+✔ Chromium smoke (1212.015833ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1892.188334
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=0 signal=null

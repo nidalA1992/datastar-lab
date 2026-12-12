@@ -1,0 +1,8 @@
+{
+  "label": "shutdown-100",
+  "command": "node scripts/run-isolated.mjs node --test --test-reporter=spec --test-name-pattern=^принятое соединение tests/unit/shutdown.test.mjs",
+  "requested": 100,
+  "executed": 100,
+  "passed": 100,
+  "status": "PASS"
+}

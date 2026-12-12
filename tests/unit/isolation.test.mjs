@@ -3,7 +3,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import {
@@ -18,6 +18,7 @@ import {
   isolationRootFor,
   resolveInsideRoot,
 } from '../../scripts/browser-isolation.mjs';
+import { guardedRm } from '../../scripts/fs-guard.mjs';
 
 const execFileAsync = promisify(execFile);
 const ROOT = isolationRootFor();
@@ -63,7 +64,7 @@ describe('browser isolation: пути', () => {
     mkdirSync(outside);
   });
   after(() => {
-    rmSync(path.dirname(synth), { recursive: true, force: true });
+    guardedRm(ROOT, path.dirname(synth));
   });
 
   test('1. разрешённый локальный путь принимается и канонизируется', () => {

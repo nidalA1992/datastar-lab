@@ -1,0 +1,44 @@
+$ npm run test:e2e  (cwd: .cache/mutation/2026-12-12T01-12-12-260Z/m1)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (290.927708ms)
+▶ Chromium smoke
+  ✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (164.89ms)
+  ✔ индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов (94.779125ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (638.007291ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (48.809167ms)
+✖ Chromium smoke (1061.106541ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1698.783458
+
+✖ failing tests:
+
+test at tests/e2e/smoke.test.mjs:162:3
+✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (164.89ms)
+  AssertionError [ERR_ASSERTION]: #count после клика #inc: ожидается 1
+  
+  '2' !== '1'
+  
+      at clickAndExpectCount (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-12-12-260Z/m1/tests/e2e/smoke.test.mjs:149:12)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-12-12-260Z/m1/tests/e2e/smoke.test.mjs:169:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '2',
+    expected: '1',
+    operator: 'strictEqual'
+  }
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=1 signal=null

@@ -1,0 +1,9 @@
+taken_at_utc: 2026-12-12T01:17:01Z
+## /private/tmp playwright*
+(none)
+## USER_TMPDIR playwright*
+playwright-transform-cache-501   (существовала до R0, mtime 2026-12-08; лабораторией не создавалась и не изменялась)
+## new top-level entries in /private/tmp since R2 marker
+1 запись стороннего приложения (не playwright*, не лаборатория; имя скрыто при очистке evidence)
+## new top-level entries in USER_TMPDIR since R2 marker
+1 системная запись macOS (TemporaryItems)

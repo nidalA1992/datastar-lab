@@ -1,0 +1,4 @@
+{"node":"v22.17.1","mode":"r1","runs":200,"forceAfterMs":100,"outcomes":{"acceptedBeforeClose=false forced=false clientSocketClosed=true closeMs<100":195,"acceptedBeforeClose=true forced=true clientSocketClosed=true closeMs>=100":5}}
+{"node":"v22.17.1","mode":"accepted","runs":200,"forceAfterMs":100,"outcomes":{"acceptedBeforeClose=true forced=true clientSocketClosed=true closeMs>=100":197,"acceptedBeforeClose=true forced=true clientSocketClosed=true closeMs<100":3}}
+{"node":"v22.17.1","mode":"silent","runs":200,"forceAfterMs":100,"outcomes":{"acceptedBeforeClose=true forced=true clientSocketClosed=true closeMs>=100":197,"acceptedBeforeClose=true forced=true clientSocketClosed=true closeMs<100":3}}
+{"node":"v22.17.1","mode":"completed","runs":200,"forceAfterMs":100,"outcomes":{"acceptedBeforeClose=true forced=false clientSocketClosed=n/a closeMs<100":200}}

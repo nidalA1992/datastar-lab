@@ -1,0 +1,422 @@
+$ npm run test  (cwd: .cache/mutation/2026-12-12T01-16-10-424Z/m2)
+
+> datastar-lab@0.1.0 test
+> node scripts/run-isolated.mjs node --test --test-reporter=spec "tests/unit/**/*.test.mjs"
+
+▶ fs guard
+  ✔ обычный путь внутри проекта разрешён: callback получает канонический путь (2.53025ms)
+  ✔ symlink-родитель на соседний каталог с sentinel → SYMLINK, rm не вызывается (3.944209ms)
+  ✔ symlink-лист на соседний каталог → SYMLINK (сам каталог ссылкой быть не может) (1.51575ms)
+  ✔ traversal и неоднозначные пути → AMBIGUOUS_PATH (0.751125ms)
+  ✔ сам корень, путь вне корня и относительный путь отклоняются (0.893292ms)
+  ✔ запись и копирование тоже проходят guard: через symlink-родитель запись не выполняется (0.883875ms)
+  ✔ реальные операции внутри проекта: mkdir, write, copy, rm только своего каталога (4.383709ms)
+✔ fs guard (22.299708ms)
+▶ vendor manifest integrity
+  ✖ pinned bundle: v1.0.5, ожидаемый SHA-256 и размер (3.081375ms)
+  ✔ изменение одного байта bundle → ошибка целостности (10.377708ms)
+  ✔ подмена bundle другим содержимым → ошибка size и sha256 (4.33825ms)
+  ✔ отсутствующий файл → ошибка (3.550625ms)
+  ✔ путь с выходом из каталога в manifest → ошибка (5.200542ms)
+  ✔ сервер не стартует с подменённым bundle (3.958459ms)
+✖ vendor manifest integrity (35.0685ms)
+▶ browser isolation: пути
+  ✔ 1. разрешённый локальный путь принимается и канонизируется (1.004792ms)
+  ✔ конфигурация проекта: кеш и TMPDIR внутри канонического корня (2.897042ms)
+  ✔ 2. путь за пределами проекта отклоняется (1.069417ms)
+  ✔ 3. symlink, ведущий за пределы проекта, отклоняется (промежуточный и конечный) (1.003208ms)
+  ✔ symlink внутри проекта на каталог проекта тоже отклоняется (без исключений) (0.200541ms)
+  ✔ копия проекта в <lab>/.cache/… использует кеш внешней лаборатории, прочие — свой (0.441375ms)
+  ✔ 4a. отсутствие браузера в локальном кеше — понятная ошибка, без fallback (1.137583ms)
+  ✔ 4b. Playwright с пустым локальным кешем падает на локальном пути, а не берёт общий кеш (189.647459ms)
+  ✔ без run-isolated: assertIsolatedEnv и npm run env завершаются с ошибкой (24.517834ms)
+✔ browser isolation: пути (224.708875ms)
+▶ browser isolation: единая конфигурация команд
+  ✔ 6a. все команды с Playwright и тестами идут через run-isolated.mjs (0.148875ms)
+  ✔ 6b. run-isolated выставляет одинаковые переменные и перекрывает унаследованные (54.102708ms)
+  ✔ run-isolated передаёт exit code дочернего процесса (45.5905ms)
+✔ browser isolation: единая конфигурация команд (99.983125ms)
+▶ launch contract
+  ✔ разрешённый случай: launch вызывается один раз ровно с проверенным headless shell (6.462417ms)
+  ✔ нет ожидаемого headless shell при наличии полного Chromium → BROWSER_MISSING, без launch (4.066667ms)
+  ✔ headless shell — symlink на файл вне синтетического проекта → SYMLINK, sentinel не тронут (1.65425ms)
+  ✔ каталог ревизии — symlink на внешний каталог с той же раскладкой → SYMLINK (5.536041ms)
+  ✔ подмена опций запуска (executablePath, headless:false, channel, args) → LAUNCH_OPTIONS (2.6595ms)
+  ✔ неправильное окружение (нет переменных, чужой путь кеша, TMPDIR вне проекта) → ENV_MISMATCH (1.626542ms)
+  ✔ реестр Playwright разрешает chromium вне локального кеша/в другую ревизию → REGISTRY_MISMATCH (нет fallback) (1.409375ms)
+  ✔ неквалифицированная платформа → UNSUPPORTED_PLATFORM, без угадывания пути (1.381709ms)
+  ✔ prepareChromiumLaunch ничего не запускает и возвращает те же опции (2.001666ms)
+✔ launch contract (38.710833ms)
+▶ launch contract: закреплённые ревизии
+  ✔ browsers.json установленного playwright-core: chromium и headless shell r1255 / 159.0.8154.6 (0.892584ms)
+  ✔ расхождение ревизий chromium и headless shell → PIN_MISMATCH (0.09925ms)
+✔ launch contract: закреплённые ревизии (1.059583ms)
+▶ mutation classifier: шаги
+  ✔ parseTestOutput: счётчики, имена без длительности, отменённые (0.886166ms)
+  ✔ normal pass: exit 0 и чистые счётчики → PASS (0.156292ms)
+  ✔ exit 0, но skip/fail в счётчиках → INVALID (не PASS) (0.124417ms)
+  ✔ expected target failure → TARGET_FAIL (0.19575ms)
+  ✔ unrelated failure (другой тест или другая причина) → UNRELATED_FAIL (0.67275ms)
+  ✔ отменённые тесты допустимы только при allowCancelled (0.336708ms)
+  ✔ обязательный целевой отказ отсутствует → INVALID (0.102584ms)
+  ✔ spawn ENOENT, signal, timeout, null status → INFRA_ERROR (0.162416ms)
+  ✔ тесты не загрузились (нет сводки) или ни одного теста → INFRA_ERROR (1.401375ms)
+  ✔ ошибка изоляции окружения и неожиданный exit code → INFRA_ERROR (0.620792ms)
+  ✔ integrity: сигнатура обязательна (0.145667ms)
+✔ mutation classifier: шаги (5.809833ms)
+▶ mutation classifier: мутации и прогон
+  ✔ survivor: шаг прошёл на мутанте → SURVIVED (1.219792ms)
+  ✔ bad/missing evidence → INVALID, даже если шаги упали как ожидалось (0.059875ms)
+  ✔ INFRA_ERROR шага → INFRA_ERROR мутации; UNRELATED_FAIL → INVALID (0.037417ms)
+  ✔ M0: CONTROL_PASS только при всех PASS и чистом evidence (0.038958ms)
+  ✔ M0 failure: прогон INVALID, обнаруженные мутации не засчитываются (0.074875ms)
+  ✔ прогон PASS только при M0 CONTROL_PASS, 4/4 KILLED и неизменных исходниках (0.115375ms)
+✔ mutation classifier: мутации и прогон (1.625ms)
+✔ escapeHtml экранирует спецсимволы (0.990625ms)
+✔ индекс экранирует данные runtime (0.682375ms)
+✔ пять будущих экспериментов, все Not implemented (0.797083ms)
+✔ smoke: начальный текст счётчика не «0» (значение появляется только после инициализации Datastar) (0.24875ms)
+▶ HTTP server
+  ✖ слушает только 127.0.0.1 на эфемерном порту
+  ✖ GET /healthz → 200 JSON с версией и хешем runtime
+  ✖ GET / → индекс: версия runtime, 5 экспериментов Not implemented, строгая CSP без скриптов
+  ✖ GET /smoke → реальные data-атрибуты Datastar, локальный bundle, временная CSP с unsafe-eval
+  ✖ CSP: unsafe-eval только на /smoke, unsafe-inline нигде
+  ✖ allowlist ассетов: корректные content-type
+  ✖ HEAD → заголовки без тела
+  ✖ неизвестный маршрут /nope → 404 text/plain
+  ✖ неизвестный маршрут /index.html → 404 text/plain
+  ✖ неизвестный маршрут /assets/ → 404 text/plain
+  ✖ неизвестный маршрут /assets/missing.css → 404 text/plain
+  ✖ неизвестный маршрут /vendor/datastar/manifest.json → 404 text/plain
+  ✖ неизвестный маршрут /vendor/datastar/LICENSE.md → 404 text/plain
+  ✖ неизвестный маршрут /vendor/datastar/datastar.js.map → 404 text/plain
+  ✖ неизвестный маршрут /src/server.mjs → 404 text/plain
+  ✖ неизвестный маршрут /package.json → 404 text/plain
+  ✖ неизвестный маршрут /healthz/ → 404 text/plain
+  ✖ метод POST → 405 с Allow: GET, HEAD
+  ✖ метод PUT → 405 с Allow: GET, HEAD
+  ✖ метод PATCH → 405 с Allow: GET, HEAD
+  ✖ метод DELETE → 405 с Allow: GET, HEAD
+  ✖ метод OPTIONS → 405 с Allow: GET, HEAD
+  ✖ метод TRACE → 405 с Allow: GET, HEAD
+  ✖ path traversal / некорректный путь "/../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/../../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/vendor/datastar/../../package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%2e%2e/package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%2E%2E/%2E%2E/package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/..%2fpackage.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%2e%2e%2fpackage.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%252e%252e/package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets\\..\\package.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/%5c..%5cpackage.json" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/assets/lab.css%00" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/./healthz" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "//127.0.0.1/healthz" → 400/404, без утечки файлов
+  ✖ path traversal / некорректный путь "/%zz" → 400/404, без утечки файлов
+  ✖ absolute-form request target → 400
+  ✖ чужой Host (DNS rebinding) → 421
+  ✖ Host localhost:<port> допустим
+  ✖ слишком длинный URL → 414
+  ✖ слишком большие заголовки → 431
+  ✖ тело у GET → 413 и закрытие соединения
+  ✖ незавершённые заголовки → сервер закрывает соединение по headersTimeout
+✖ HTTP server (2.955ms)
+▶ конфигурация
+  ✔ host отличный от 127.0.0.1 запрещён (0.462542ms)
+  ✔ parsePort: default, 0 и диапазон (0.174542ms)
+  ✔ parsePathname (0.11375ms)
+✔ конфигурация (0.830125ms)
+▶ graceful shutdown
+  ✖ idle keep-alive соединение закрывается, порт освобождается, forced=false (5.37ms)
+  ✖ принятое соединение с частичными заголовками активно: graceful close ждёт, forced teardown закрывает, forced=true (1.722583ms)
+  ✖ принятое соединение без единого байта тоже активно до первого запроса: forced=true, порт освобождён (1.756083ms)
+  ✖ незавершённый ответ закрывается принудительно после forceAfterMs (1.880875ms)
+  ✖ повторный close возвращает тот же результат (2.257042ms)
+✖ graceful shutdown (13.803667ms)
+▶ CLI (npm start)
+  ✖ PORT=0: печатает loopback URL, отвечает, по SIGTERM завершается с кодом 0 (39.363834ms)
+  ✔ некорректный PORT → exit code 1 (33.251958ms)
+✖ CLI (npm start) (72.891583ms)
+ℹ tests 112
+ℹ suites 12
+ℹ pass 60
+ℹ fail 7
+ℹ cancelled 45
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 397.141166
+
+✖ failing tests:
+
+test at tests/unit/integrity.test.mjs:34:3
+✖ pinned bundle: v1.0.5, ожидаемый SHA-256 и размер (3.081375ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/integrity.mjs:78:11)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/integrity.test.mjs:35:33)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at tests/unit/server.test.mjs:21:3
+✖ слушает только 127.0.0.1 на эфемерном порту
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:29:3
+✖ GET /healthz → 200 JSON с версией и хешем runtime
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:39:3
+✖ GET / → индекс: версия runtime, 5 экспериментов Not implemented, строгая CSP без скриптов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:57:3
+✖ GET /smoke → реальные data-атрибуты Datastar, локальный bundle, временная CSP с unsafe-eval
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:71:3
+✖ CSP: unsafe-eval только на /smoke, unsafe-inline нигде
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:78:3
+✖ allowlist ассетов: корректные content-type
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:92:3
+✖ HEAD → заголовки без тела
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /nope → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /index.html → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /assets/ → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /assets/missing.css → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /vendor/datastar/manifest.json → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /vendor/datastar/LICENSE.md → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /vendor/datastar/datastar.js.map → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /src/server.mjs → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /package.json → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:103:5
+✖ неизвестный маршрут /healthz/ → 404 text/plain
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод POST → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод PUT → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод PATCH → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод DELETE → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод OPTIONS → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:111:5
+✖ метод TRACE → 405 с Allow: GET, HEAD
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/../../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/vendor/datastar/../../package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%2e%2e/package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%2E%2E/%2E%2E/package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/..%2fpackage.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%2e%2e%2fpackage.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%252e%252e/package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets\\..\\package.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/%5c..%5cpackage.json" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/assets/lab.css%00" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/./healthz" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "//127.0.0.1/healthz" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:135:5
+✖ path traversal / некорректный путь "/%zz" → 400/404, без утечки файлов
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:143:3
+✖ absolute-form request target → 400
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:148:3
+✖ чужой Host (DNS rebinding) → 421
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:153:3
+✖ Host localhost:<port> допустим
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:158:3
+✖ слишком длинный URL → 414
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:163:3
+✖ слишком большие заголовки → 431
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:168:3
+✖ тело у GET → 413 и закрытие соединения
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:174:3
+✖ незавершённые заголовки → сервер закрывает соединение по headersTimeout
+  'test did not finish before its parent and was cancelled'
+
+test at tests/unit/server.test.mjs:10:1
+✖ HTTP server (2.955ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/server.mjs:56:31)
+      at async SuiteContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/server.test.mjs:15:11)
+      at async TestHook.run (node:internal/test_runner/test:1054:7)
+      at async Suite.runHook (node:internal/test_runner/test:965:9)
+      at async Suite.run (node:internal/test_runner/test:1436:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at tests/unit/shutdown.test.mjs:27:3
+✖ idle keep-alive соединение закрывается, порт освобождается, forced=false (5.37ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/server.mjs:56:31)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:28:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+
+test at tests/unit/shutdown.test.mjs:62:3
+✖ принятое соединение с частичными заголовками активно: graceful close ждёт, forced teardown закрывает, forced=true (1.722583ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/server.mjs:56:31)
+      at async closeWithAcceptedConnection (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:49:17)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:63:63)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/unit/shutdown.test.mjs:73:3
+✖ принятое соединение без единого байта тоже активно до первого запроса: forced=true, порт освобождён (1.756083ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/server.mjs:56:31)
+      at async closeWithAcceptedConnection (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:49:17)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:74:63)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/unit/shutdown.test.mjs:82:3
+✖ незавершённый ответ закрывается принудительно после forceAfterMs (1.880875ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/server.mjs:56:31)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:83:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/unit/shutdown.test.mjs:106:3
+✖ повторный close возвращает тот же результат (2.257042ms)
+  Error: vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+      at loadVerifiedVendor (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/integrity.mjs:78:11)
+      at async createLabServer (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/src/server.mjs:56:31)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:107:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at tests/unit/shutdown.test.mjs:114:3
+✖ PORT=0: печатает loopback URL, отвечает, по SIGTERM завершается с кодом 0 (39.363834ms)
+  Error: exited early: 1
+  vendor integrity check failed:
+    datastar.js: sha256 8b80f55474e300eef1f89ce4fbe5fc58e1a14d52a94e2e0594061b9b3b8280c0 != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd
+  
+      at ChildProcess.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T01-16-10-424Z/m2/tests/unit/shutdown.test.mjs:129:43)
+      at Object.onceWrapper (node:events:633:26)
+      at ChildProcess.emit (node:events:518:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=1 signal=null

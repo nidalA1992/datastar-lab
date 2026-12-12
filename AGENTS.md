@@ -33,8 +33,12 @@ PO — пользователь. Technical Lead — ChatGPT. Исполните�
   `playwright install` в обход `scripts/run-isolated.mjs`.
 - Тесты и вспомогательные команды — только через npm-скрипты (`npm test`, `npm run test:e2e`, `npm run verify`,
   `npm run env`, `npm run verify:mutations`). Новая команда, которая загружает Playwright или запускает тесты,
-  обязана идти через `scripts/run-isolated.mjs`, а код, запускающий браузер, — вызывать
-  `assertPlaywrightIsolation()`.
+  обязана идти через `scripts/run-isolated.mjs`, а браузер запускается только через
+  `launchIsolatedChromium()` (launch contract R2: до запуска проверяется именно запускаемый headless shell,
+  опции запуска фиксированы). Прямой `chromium.launch()` запрещён.
+- Рекурсивное удаление, создание каталогов и запись evidence/временных файлов — только через
+  `scripts/fs-guard.mjs` (canonical root, strict containment, без symlink, без `..`). Новые прогоны пишут
+  в уникальные per-run каталоги и не удаляют старые evidence.
 - Ошибка изоляции (`[isolation:*]`), отказ в доступе или признаки записи за пределы проекта — остановиться и
   сообщить PO, не обходить.
 
@@ -97,7 +101,7 @@ git ls-remote origin <branch>       # после push: SHA совпадает с
 
 ```sh
 npm run verify            # integrity + unit + e2e, должен завершиться с exit code 0
-npm run verify:mutations  # M0–M3 на копиях, исходники не меняются
+npm run verify:mutations  # M0–M3b на копиях, exit 0 только при CONTROL_PASS и 4/4 KILLED
 npm run fingerprint       # приложить итоговый fingerprint к отчёту
 npm run env               # приложить версии окружения и путь Chromium из локального кеша
 ```

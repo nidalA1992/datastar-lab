@@ -1,8 +1,9 @@
 // Изоляция браузеров Playwright в пределах проекта (DS-LAB-01.3-R1).
 // Общий кеш (~/Library/Caches/ms-playwright) не используется ни напрямую, ни как fallback:
 // все команды запускаются через scripts/run-isolated.mjs, который выставляет переменные
-// до загрузки Playwright, а код, запускающий браузер, сверяет их через assertIsolatedEnv().
+// до загрузки Playwright, а браузер запускается только через launchIsolatedChromium() (R2).
 import { existsSync, lstatSync, readFileSync, realpathSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -173,13 +174,122 @@ export function assertLocalExecutable(executablePath, config) {
   return real;
 }
 
+/** Единственные допустимые опции запуска Chromium в лаборатории (без них — default Playwright: headless shell). */
+export const CHROMIUM_LAUNCH_OPTIONS = Object.freeze({ headless: true });
+
 /**
- * Проверка перед запуском браузера в тестах и скриптах.
- *
- * @param {{ executablePath(): string }} browserType Например, chromium из playwright.
- * @returns {IsolationConfig & { executablePath: string }}
+ * Раскладка Chrome Headless Shell внутри каталога ревизии. Поддерживается только платформа стенда;
+ * для остальных — отказ (fail closed), а не догадка о пути.
  */
-export function assertPlaywrightIsolation(browserType) {
-  const config = assertIsolatedEnv();
-  return { ...config, executablePath: assertLocalExecutable(browserType.executablePath(), config) };
+const HEADLESS_SHELL_LAYOUT = Object.freeze({ 'darwin-arm64': ['chrome-headless-shell-mac-arm64', 'chrome-headless-shell'] });
+
+/**
+ * @typedef {object} PinnedChromium
+ * @property {string} revision Общая ревизия chromium и chromium-headless-shell.
+ * @property {string} browserVersion
+ */
+
+/**
+ * Закреплённые ревизии из browsers.json установленного playwright-core (1.65.2, lockfile).
+ *
+ * @param {{ browsers: { name: string, revision: string, browserVersion?: string }[] }} [browsersJson]
+ * @returns {PinnedChromium}
+ */
+export function pinnedChromium(browsersJson = readBrowsersJson()) {
+  const find = (/** @type {string} */ name) => browsersJson.browsers.find((b) => b.name === name);
+  const full = find('chromium');
+  const shell = find('chromium-headless-shell');
+  if (!full || !shell || full.revision !== shell.revision || full.browserVersion !== shell.browserVersion) {
+    throw new IsolationError('PIN_MISMATCH', `ревизии chromium и chromium-headless-shell расходятся: ${JSON.stringify({ full, shell })}`);
+  }
+  return { revision: shell.revision, browserVersion: /** @type {string} */ (shell.browserVersion) };
+}
+
+function readBrowsersJson() {
+  const pkg = createRequire(import.meta.url).resolve('playwright-core/package.json');
+  return JSON.parse(readFileSync(path.join(path.dirname(pkg), 'browsers.json'), 'utf8'));
+}
+
+/**
+ * Ожидаемый путь Chrome Headless Shell в локальном кеше — именно этот бинарник запускает
+ * chromium.launch({ headless: true }) без executablePath.
+ *
+ * @param {IsolationConfig} config
+ * @param {{ revision: string, platform?: string, arch?: string }} opts
+ * @returns {string}
+ */
+export function expectedHeadlessShellPath(config, { revision, platform = process.platform, arch = process.arch }) {
+  const layout = HEADLESS_SHELL_LAYOUT[/** @type {keyof typeof HEADLESS_SHELL_LAYOUT} */ (`${platform}-${arch}`)];
+  if (!layout) throw new IsolationError('UNSUPPORTED_PLATFORM', `раскладка headless shell для ${platform}-${arch} не квалифицирована`);
+  return path.join(config.browsersPath, `chromium_headless_shell-${revision}`, ...layout);
+}
+
+/**
+ * @typedef {object} PreparedLaunch
+ * @property {string} root
+ * @property {string} browsersPath
+ * @property {string} tmpDir
+ * @property {string} executablePath Проверенный канонический путь, который будет запущен.
+ * @property {Readonly<{ headless: true, executablePath: string }>} launchOptions Ровно то, что уйдёт в launch().
+ * @property {PinnedChromium} pinned
+ */
+
+/**
+ * Launch contract (DS-LAB-01.3-R2): до запуска проверяет окружение, опции и тот бинарник, который
+ * будет запущен, и возвращает опции с этим проверенным путём. Ничего не запускает.
+ *
+ * @param {{ executablePath(): string }} browserType chromium из playwright (или тестовая подмена).
+ * @param {object} [opts]
+ * @param {Record<string, unknown>} [opts.options] Опции вызывающего кода; допускаются только пустые.
+ * @param {NodeJS.ProcessEnv} [opts.env]
+ * @param {IsolationConfig} [opts.config]
+ * @param {PinnedChromium} [opts.pinned]
+ * @param {string} [opts.platform]
+ * @param {string} [opts.arch]
+ * @returns {PreparedLaunch}
+ */
+export function prepareChromiumLaunch(browserType, opts = {}) {
+  const config = opts.config ?? isolationConfig();
+  assertIsolatedEnv(opts.env ?? process.env, config);
+  const options = opts.options ?? {};
+  if (Object.keys(options).length !== 0) {
+    throw new IsolationError('LAUNCH_OPTIONS', `опции запуска фиксированы контрактом, получено: ${Object.keys(options).join(', ')}`);
+  }
+  const pinned = opts.pinned ?? pinnedChromium();
+
+  // Реестр Playwright должен разрешать chromium в локальный кеш с закреплённой ревизией:
+  // иначе PLAYWRIGHT_BROWSERS_PATH не действует или ревизия не та (нет fallback).
+  const registryDir = path.join(config.browsersPath, `chromium-${pinned.revision}`);
+  const registryPath = browserType.executablePath();
+  if (!path.isAbsolute(registryPath) || !isInside(registryDir, path.resolve(registryPath))) {
+    throw new IsolationError('REGISTRY_MISMATCH', `Playwright разрешает chromium в ${registryPath}, ожидается внутри ${registryDir}`);
+  }
+
+  const expected = expectedHeadlessShellPath(config, { revision: pinned.revision, platform: opts.platform, arch: opts.arch });
+  // Ни одного symlink в компонентах пути, включая сам бинарник; затем наличие и realpath внутри кеша.
+  const checked = resolveInsideRoot(config.root, expected);
+  const executablePath = assertLocalExecutable(checked, config);
+  if (executablePath !== checked) throw new IsolationError('SYMLINK', `executable разрешается в другой путь: ${executablePath}`);
+
+  return {
+    ...config,
+    executablePath,
+    launchOptions: Object.freeze({ ...CHROMIUM_LAUNCH_OPTIONS, executablePath }),
+    pinned,
+  };
+}
+
+/**
+ * Единственная точка запуска Chromium в лаборатории: launch вызывается только после успешного
+ * prepareChromiumLaunch и только с проверенным executablePath.
+ *
+ * @param {{ executablePath(): string, launch(options: object): Promise<any> }} browserType
+ * @param {Parameters<typeof prepareChromiumLaunch>[1] & { launcher?: (options: object) => Promise<any> }} [opts]
+ * @returns {Promise<{ browser: any, isolation: PreparedLaunch }>}
+ */
+export async function launchIsolatedChromium(browserType, opts = {}) {
+  const isolation = prepareChromiumLaunch(browserType, opts);
+  const launch = opts.launcher ?? ((/** @type {object} */ o) => browserType.launch(o));
+  const browser = await launch(isolation.launchOptions);
+  return { browser, isolation };
 }
