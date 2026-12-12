@@ -1,0 +1,78 @@
+$ npm run test:e2e  (cwd: .cache/mutation/2026-12-12T13-47-58-283Z/m1)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+▶ E01 — Reactive engine
+  ✔ E01-01: канонический сценарий, независимый oracle, повтор детерминирован (439.079667ms)
+  ✔ E01-02: канонический сценарий, независимый oracle, повтор детерминирован (380.744709ms)
+  ✔ E01-03: канонический сценарий, независимый oracle, повтор детерминирован (380.892125ms)
+  ✔ E01-04: канонический сценарий, независимый oracle, повтор детерминирован (397.9255ms)
+  ✔ E01-05: канонический сценарий, независимый oracle, повтор детерминирован (395.977708ms)
+  ✔ E01-06: канонический сценарий, независимый oracle, повтор детерминирован (398.747542ms)
+  ✔ E01-07: канонический сценарий, независимый oracle, повтор детерминирован (401.456ms)
+  ✔ E01-08: канонический сценарий, независимый oracle, повтор детерминирован (379.404916ms)
+  ✔ индекс E01: восемь сценариев со ссылками на Playground (76.512125ms)
+✔ E01 — Reactive engine (3361.48725ms)
+▶ E02 — Lifecycle & cleanup
+  ✔ E02-01: канонический сценарий, независимый oracle (275.180125ms)
+  ✔ E02-02: канонический сценарий, независимый oracle (286.657792ms)
+  ✔ E02-03: канонический сценарий, независимый oracle (430.204833ms)
+  ✔ E02-04: канонический сценарий, независимый oracle (266.64025ms)
+  ✔ E02-05: канонический сценарий, независимый oracle (9984.457958ms)
+  ✔ E02-06: ошибка cleanup наблюдается отдельно от неожиданных, аварийная очистка в finally (314.901167ms)
+  ✔ E02-07: Reset/повтор в фрейме, новый Run и навигация уничтожают фрейм, 5 свежих context (2166.056875ms)
+  ✔ индекс E02: семь сценариев, модуль probe отдаётся как read-only fixture (78.98875ms)
+✔ E02 — Lifecycle & cleanup (14247.983084ms)
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (469.50475ms)
+▶ P00 — Playground isolation qualification (E01-01)
+  ✔ канонический исходник показан без подмены: байты файлов, SHA-256, обвязка отдельно (134.76175ms)
+  ✔ Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle (247.308167ms)
+  ✔ pinned bundle: подмена bundle → BLOCKED в оболочке, Run недоступен (117.798958ms)
+  ✔ pinned bundle: фрейм сам отвергает bundle с неверным SHA-256 (вторая линия проверки) (102.511041ms)
+  ✔ Playground Mode: правки HTML, JS и CSS меняют реальный результат; Reset возвращает оригинал (510.177541ms)
+  ✔ ошибки видимы: синтаксис и runtime с file:line, ошибка выражения Datastar, запрещённый импорт (747.79175ms)
+  ✔ новый Run не наследует состояние: новый iframe, глобальные переменные и таймеры не переживают Run (399.088833ms)
+  ✔ sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены (190.31975ms)
+  ✔ оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций (234.917667ms)
+  ✔ внешние ресурсы из фрейма блокируются CSP до сети: fetch, img, import, WebSocket, beacon, CSS, навигация (3210.471125ms)
+  ✔ frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run (84.585083ms)
+✔ P00 — Playground isolation qualification (E01-01) (6079.320791ms)
+▶ Chromium smoke
+  ✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (207.938ms)
+  ✔ индекс: версия runtime, статусы и ссылки E01–E05, без внешних запросов (99.25ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (658.210583ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (70.368709ms)
+✖ Chromium smoke (1173.962416ms)
+ℹ tests 33
+ℹ suites 4
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26314.096791
+
+✖ failing tests:
+
+test at tests/e2e/smoke.test.mjs:162:3
+✖ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (207.938ms)
+  AssertionError [ERR_ASSERTION]: #count после клика #inc: ожидается 1
+  
+  '2' !== '1'
+  
+      at clickAndExpectCount (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m1/tests/e2e/smoke.test.mjs:149:12)
+      at async TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m1/tests/e2e/smoke.test.mjs:169:7)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1442:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '2',
+    expected: '1',
+    operator: 'strictEqual'
+  }
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=1 signal=null

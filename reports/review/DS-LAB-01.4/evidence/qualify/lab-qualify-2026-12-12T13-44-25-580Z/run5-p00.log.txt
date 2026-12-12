@@ -1,0 +1,24 @@
+$ node --test tests/e2e/playground-p00.test.mjs
+▶ P00 — Playground isolation qualification (E01-01)
+  ✔ канонический исходник показан без подмены: байты файлов, SHA-256, обвязка отдельно (131.137916ms)
+  ✔ Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle (257.213ms)
+  ✔ pinned bundle: подмена bundle → BLOCKED в оболочке, Run недоступен (100.831833ms)
+  ✔ pinned bundle: фрейм сам отвергает bundle с неверным SHA-256 (вторая линия проверки) (96.793542ms)
+  ✔ Playground Mode: правки HTML, JS и CSS меняют реальный результат; Reset возвращает оригинал (490.481042ms)
+  ✔ ошибки видимы: синтаксис и runtime с file:line, ошибка выражения Datastar, запрещённый импорт (718.978125ms)
+  ✔ новый Run не наследует состояние: новый iframe, глобальные переменные и таймеры не переживают Run (393.767209ms)
+  ✔ sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены (212.745ms)
+  ✔ оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций (213.724333ms)
+  ✔ внешние ресурсы из фрейма блокируются CSP до сети: fetch, img, import, WebSocket, beacon, CSS, навигация (3211.974458ms)
+  ✔ frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run (80.295625ms)
+✔ P00 — Playground isolation qualification (E01-01) (6031.558709ms)
+ℹ tests 11
+ℹ suites 1
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6238.332542
+
+exit=0 signal=null

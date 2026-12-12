@@ -1,0 +1,19 @@
+
+> datastar-lab@0.1.0 lab:heap
+> node scripts/run-isolated.mjs node scripts/lab-heap.mjs
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+native run 1: growth 99456 B, nodes 0
+native run 2: growth 99456 B, nodes 0
+native run 3: growth 99456 B, nodes 0
+datastar run 1: growth 157876 B, nodes 0
+datastar run 2: growth 157876 B, nodes 0
+datastar run 3: growth 157876 B, nodes 0
+leak run 1: growth 4262984 B, nodes 2000
+leak run 2: growth 4262984 B, nodes 2000
+leak run 3: growth 4262984 B, nodes 2000
+heap observation: PASS
+native: median growth 99456 B (range 99456..99456), median DOM nodes growth 0
+datastar: median growth 157876 B (range 157876..157876), median DOM nodes growth 0
+leak: median growth 4262984 B (range 4262984..4262984), median DOM nodes growth 2000
+results: reports/generated/heap-2026-12-12T13-46-26-906Z/results.json

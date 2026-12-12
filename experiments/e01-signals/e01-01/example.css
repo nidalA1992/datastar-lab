@@ -1,0 +1,5 @@
+.demo { font-family: system-ui, sans-serif; padding: .75rem; }
+.values { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+.values dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.hint { color: #666; font-size: .85rem; }

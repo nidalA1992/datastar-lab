@@ -36,7 +36,7 @@ describe('HTTP server', () => {
     });
   });
 
-  test('GET / → индекс: версия runtime, 5 экспериментов Not implemented, строгая CSP без скриптов', async () => {
+  test('GET / → индекс: версия runtime, статусы E01–E05, строгая CSP без скриптов', async () => {
     const res = await fetch(`${lab.origin}/`);
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('content-type'), 'text/html; charset=utf-8');
@@ -46,10 +46,14 @@ describe('HTTP server', () => {
     const html = await res.text();
     assert.match(html, /<h1>Datastar Lab<\/h1>/);
     assert.match(html, /Datastar Free v1\.0\.5/);
-    for (const id of ['E01', 'E02', 'E03', 'E04', 'E05']) {
-      assert.match(html, new RegExp(`data-experiment="${id}"[\\s\\S]*?Not implemented`));
+    for (const id of ['E01', 'E02']) {
+      assert.match(html, new RegExp(`data-experiment="${id}"[\\s\\S]*?href="/experiments/${id.toLowerCase()}"[\\s\\S]*?Implemented / awaiting review`));
     }
-    assert.equal(html.match(/Not implemented/g)?.length, 5);
+    for (const id of ['E03', 'E04', 'E05']) {
+      assert.match(html, new RegExp(`data-experiment="${id}"[^]*?<span class="status status-pending">Not implemented</span>`));
+    }
+    assert.equal(html.match(/Not implemented/g)?.length, 3);
+    assert.equal(html.match(/Implemented \/ awaiting review/g)?.length, 2);
     assert.doesNotMatch(html, /<script/i);
     assert.doesNotMatch(html, /https?:\/\//, 'никаких внешних URL в разметке');
   });

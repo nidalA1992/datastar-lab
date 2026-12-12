@@ -32,7 +32,7 @@ PO — пользователь. Technical Lead — ChatGPT. Исполните�
 - Установка браузера — только `npm run browsers:install`. Запрещены `npx playwright install` и любой
   `playwright install` в обход `scripts/run-isolated.mjs`.
 - Тесты и вспомогательные команды — только через npm-скрипты (`npm test`, `npm run test:e2e`, `npm run verify`,
-  `npm run env`, `npm run verify:mutations`). Новая команда, которая загружает Playwright или запускает тесты,
+  `npm run env`, `npm run verify:mutations`, `npm run test:p00|test:e01|test:e02`, `npm run lab:qualify`, `npm run lab:heap`). Новая команда, которая загружает Playwright или запускает тесты,
   обязана идти через `scripts/run-isolated.mjs`, а браузер запускается только через
   `launchIsolatedChromium()` (launch contract R2: до запуска проверяется именно запускаемый headless shell,
   опции запуска фиксированы). Прямой `chromium.launch()` запрещён.
@@ -49,6 +49,22 @@ PO — пользователь. Technical Lead — ChatGPT. Исполните�
 - Deploy, публикация вне подтверждённого репозитория, любые действия в production.
 - Переход к экспериментам E01–E05 и к следующим пакетам DS-LAB.
 - Изменение архитектуры стенда v0.1.
+
+## Interactive Learning Playground Standard
+
+Обязательный стандарт Datastar Lab (утверждён PO 12.12.2026, DS-LAB-01.4 v1.1 §8). Полный текст —
+`docs/INTERACTIVE-LEARNING-PLAYGROUND.md`. Кратко:
+
+- Каждый применимый эксперимент: теория на русском (пометки «Документация / Вывод из source / Гипотеза»), ссылки
+  на официальную документацию и pinned source, настоящий код, объяснения, редактируемая временная копия,
+  явные Run/Reset, preview на pinned Datastar, диагностика, задания для самостоятельной практики, ограничения.
+- Research Mode (канонический fixture, им пользуются тесты и evidence) и Playground Mode (копия, не qualification)
+  разделены. Пользовательские изменения не пишутся в файлы, git и отчёты и не заменяют evidence.
+- Изоляция P00 — обязательный gate до запуска редактируемого кода: sandboxed iframe без allow-same-origin,
+  отдельная CSP без сети, проверка сообщений (source + session/run + схема), без доступа к файлам и credentials,
+  без заявлений об абсолютном sandbox. Невозможно квалифицировать — BLOCKED, ограничения не ослаблять.
+- Серверный код можно показывать для чтения; изменять и выполнять его из браузера запрещено.
+- Без новых зависимостей ради редактора; расширения стандарта — по отдельному согласованию.
 
 ## Notion Access Policy
 
@@ -101,7 +117,7 @@ git ls-remote origin <branch>       # после push: SHA совпадает с
 
 ```sh
 npm run verify            # integrity + unit + e2e, должен завершиться с exit code 0
-npm run verify:mutations  # M0–M3b на копиях, exit 0 только при CONTROL_PASS и 4/4 KILLED
+npm run verify:mutations  # M0–M3b + M4a–M6b на копиях, exit 0 только при CONTROL_PASS и всех KILLED
 npm run fingerprint       # приложить итоговый fingerprint к отчёту
 npm run env               # приложить версии окружения и путь Chromium из локального кеша
 ```

@@ -1,0 +1,303 @@
+[
+  {
+    "scenario": "E01-01",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 555,
+    "observed": {
+      "aChanged": true,
+      "bChanged": true,
+      "repeatChanged": false,
+      "eaAfterA": 1,
+      "ebAfterA": 0,
+      "eaAfterB": 0,
+      "ebAfterB": 1,
+      "eaAfterRepeat": 0,
+      "ebAfterRepeat": 0,
+      "a": 2,
+      "b": 11
+    }
+  },
+  {
+    "scenario": "E01-02",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 393,
+    "observed": {
+      "t": 15,
+      "effectDelta": 1,
+      "lDelta": 1,
+      "rDelta": 1,
+      "tDelta": 1,
+      "observed": "15",
+      "glitches": 0,
+      "unsubscribedDeltaAfterWrite": 0,
+      "unsubscribedT": 15,
+      "unsubscribedDeltaAfterRead": 1,
+      "lazyBeforeRead": 0,
+      "afterFirstRead": 1,
+      "afterRepeatRead": 1
+    }
+  },
+  {
+    "scenario": "E01-03",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 446,
+    "observed": {
+      "trace": "A=2:1/1/2 flag=false:1/1/10 A=3:0/0/10 B=11:1/1/11 flag=true:1/1/3 B=12:0/0/3 A=4:1/1/4"
+    }
+  },
+  {
+    "scenario": "E01-04",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 456,
+    "observed": {
+      "plainRuns": 2,
+      "plainSeen": "12,13",
+      "batchRunsInside": 0,
+      "batchReadInside": 3,
+      "batchRuns": 1,
+      "batchSeen": "15",
+      "nestedRunsAfterInner": 0,
+      "nestedRuns": 1,
+      "nestedSeen": "17",
+      "throwCaught": "внутри batch",
+      "throwRuns": 1,
+      "throwSeen": "18",
+      "balancedRuns": 1,
+      "balancedSeen": "19"
+    }
+  },
+  {
+    "scenario": "E01-05",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 415,
+    "observed": {
+      "trace": "age=31[age+1] other=2[other+1] user=same[-] user.name=Bob[name+1] add email[keys+1] patch email=null[keys+1] list[0]=10[join+1] push 4[join+1] splice[join+5] batch splice[join+1] patch other=null[-] plain.x=2[-]",
+      "splicedStates": "2,2,3,4 | 2,3,3,4 | 2,3,4,4 | 2,3,4, | 2,3,4",
+      "batchedStates": "3,4",
+      "otherAfterDelete": "2",
+      "hasOther": "no",
+      "list": "3,4"
+    }
+  },
+  {
+    "scenario": "E01-06",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 412,
+    "observed": {
+      "trace": "initial:1/1 A=2:2/2 dispose:2/2 A=3:2/3 dispose2:2/3 A=4:2/4",
+      "repeatError": "none",
+      "returnedCleanupCalls": 0,
+      "a": 4
+    }
+  },
+  {
+    "scenario": "E01-07",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 417,
+    "observed": {
+      "count": "2",
+      "double": "4",
+      "other": "100",
+      "countMutations": 2,
+      "doubleMutations": 2,
+      "otherMutations": 0,
+      "apiCountRuns": 2,
+      "apiOtherRuns": 0,
+      "htmlEffectRuns": 2
+    }
+  },
+  {
+    "scenario": "E01-08",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 454,
+    "observed": {
+      "initialError": "initial",
+      "initialRuns": 1,
+      "initialAfterWrite": 0,
+      "queuedError": "queued",
+      "badAfterError": 1,
+      "goodAfterError": 1,
+      "badAfterRecovery": 1,
+      "goodAfterRecovery": 1,
+      "b": 3
+    }
+  },
+  {
+    "scenario": "E02-01",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 288,
+    "observed": {
+      "applies": 2,
+      "active": 2,
+      "listeners": 2,
+      "intervals": 2,
+      "timeouts": 2,
+      "observers": 2,
+      "effects": 2,
+      "initialEffectRuns": 2,
+      "clicks": 1,
+      "effectDeltaOnTick": 2,
+      "handlerDeltaOnPing": 1,
+      "zombie": 0
+    }
+  },
+  {
+    "scenario": "E02-02",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 282,
+    "observed": {
+      "appliesAfterChange": 1,
+      "cleanupsAfterChange": 1,
+      "activeAfterChange": 1,
+      "pingV1": 0,
+      "pingV2": 1,
+      "sameValueApplies": 1,
+      "sameValueCleanups": 1,
+      "activeAfterSame": 1,
+      "clickA": 0,
+      "clickB": 1,
+      "a": 1,
+      "b": 1,
+      "activeAfterRemove": 0,
+      "handlerAfterRemove": 0,
+      "effectAfterRemove": 0,
+      "activeAfterReadd": 1,
+      "zombie": 0,
+      "maxCleanupsPerId": 1
+    }
+  },
+  {
+    "scenario": "E02-03",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 433,
+    "observed": {
+      "mounted": 3,
+      "activeAfterChild": 2,
+      "cleanupsAfterChild": 1,
+      "idsAfterChild": "P,C2",
+      "activeAfterParent": 0,
+      "cleanupsAfterParent": 2,
+      "listeners": 0,
+      "intervals": 0,
+      "timeouts": 0,
+      "observers": 0,
+      "effects": 0,
+      "handlerDelta": 0,
+      "effectDelta": 0,
+      "intervalDelta": 0,
+      "observerDelta": 0,
+      "zombie": 0,
+      "maxCleanupsPerId": 1
+    }
+  },
+  {
+    "scenario": "E02-04",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 263,
+    "observed": {
+      "moveApply": 1,
+      "moveCleanup": 1,
+      "identityPreserved": true,
+      "idChanged": true,
+      "sameTurnApply": 1,
+      "sameTurnCleanup": 1,
+      "separateRemoveActive": 0,
+      "separateReinsertActive": 1,
+      "clicksDelta": 1,
+      "pingDelta": 1,
+      "active": 1,
+      "zombie": 0,
+      "maxCleanupsPerId": 1
+    }
+  },
+  {
+    "scenario": "E02-05",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 9650,
+    "observed": {
+      "cycles": 1000,
+      "cleanups": 1000,
+      "nonZeroAfterUnmount": 0,
+      "maxActive": 1,
+      "checkpoints": "0:0 100:0 250:0 500:0 750:0 1000:0",
+      "finalClicks": 1,
+      "finalPing": 1,
+      "finalActive": 1,
+      "endActive": 0,
+      "endListeners": 0,
+      "endIntervals": 0,
+      "endTimeouts": 0,
+      "endObservers": 0,
+      "endEffects": 0,
+      "zombie": 0,
+      "maxCleanupsPerId": 1
+    }
+  },
+  {
+    "scenario": "E02-06",
+    "context": null,
+    "status": "PASS",
+    "durationMs": 275,
+    "observed": {
+      "mounted": 3,
+      "errorCount": 1,
+      "error": "AggregateError: Datastar attribute cleanup failed",
+      "throwingCleanups": 1,
+      "cleanupsAfterRemove": 1,
+      "activeAfterRemove": 2,
+      "activeIds": "C,Z",
+      "detachedLive": 1,
+      "secondBindingDisposed": true,
+      "independentPing": 1,
+      "zombie": 0
+    }
+  },
+  {
+    "scenario": "E02-07",
+    "context": 1,
+    "status": "PASS",
+    "durationMs": 2054,
+    "observed": null
+  },
+  {
+    "scenario": "E02-07",
+    "context": 2,
+    "status": "PASS",
+    "durationMs": 2054,
+    "observed": null
+  },
+  {
+    "scenario": "E02-07",
+    "context": 3,
+    "status": "PASS",
+    "durationMs": 2054,
+    "observed": null
+  },
+  {
+    "scenario": "E02-07",
+    "context": 4,
+    "status": "PASS",
+    "durationMs": 2054,
+    "observed": null
+  },
+  {
+    "scenario": "E02-07",
+    "context": 5,
+    "status": "PASS",
+    "durationMs": 2054,
+    "observed": null
+  }
+]

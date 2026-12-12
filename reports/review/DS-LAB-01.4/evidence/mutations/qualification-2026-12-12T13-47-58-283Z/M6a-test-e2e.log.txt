@@ -1,0 +1,111 @@
+$ npm run test:e2e  (cwd: .cache/mutation/2026-12-12T13-47-58-283Z/m6a)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+▶ E01 — Reactive engine
+  ✔ E01-01: канонический сценарий, независимый oracle, повтор детерминирован (409.586917ms)
+  ✔ E01-02: канонический сценарий, независимый oracle, повтор детерминирован (380.650125ms)
+  ✔ E01-03: канонический сценарий, независимый oracle, повтор детерминирован (392.79375ms)
+  ✔ E01-04: канонический сценарий, независимый oracle, повтор детерминирован (395.261625ms)
+  ✔ E01-05: канонический сценарий, независимый oracle, повтор детерминирован (392.456709ms)
+  ✔ E01-06: канонический сценарий, независимый oracle, повтор детерминирован (379.770959ms)
+  ✔ E01-07: канонический сценарий, независимый oracle, повтор детерминирован (392.061792ms)
+  ✔ E01-08: канонический сценарий, независимый oracle, повтор детерминирован (375.405208ms)
+  ✔ индекс E01: восемь сценариев со ссылками на Playground (71.810666ms)
+✔ E01 — Reactive engine (3302.0345ms)
+▶ E02 — Lifecycle & cleanup
+  ✔ E02-01: канонический сценарий, независимый oracle (273.63675ms)
+  ✔ E02-02: канонический сценарий, независимый oracle (310.571625ms)
+  ✔ E02-03: канонический сценарий, независимый oracle (413.92375ms)
+  ✔ E02-04: канонический сценарий, независимый oracle (271.592625ms)
+  ✔ E02-05: канонический сценарий, независимый oracle (10041.772625ms)
+  ✔ E02-06: ошибка cleanup наблюдается отдельно от неожиданных, аварийная очистка в finally (270.583667ms)
+  ✔ E02-07: Reset/повтор в фрейме, новый Run и навигация уничтожают фрейм, 5 свежих context (2122.015083ms)
+  ✔ индекс E02: семь сценариев, модуль probe отдаётся как read-only fixture (91.170083ms)
+✔ E02 — Lifecycle & cleanup (14002.630458ms)
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (308.145875ms)
+▶ P00 — Playground isolation qualification (E01-01)
+  ✔ канонический исходник показан без подмены: байты файлов, SHA-256, обвязка отдельно (151.057083ms)
+  ✖ Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle (242.7395ms)
+  ✔ pinned bundle: подмена bundle → BLOCKED в оболочке, Run недоступен (101.694292ms)
+  ✔ pinned bundle: фрейм сам отвергает bundle с неверным SHA-256 (вторая линия проверки) (94.135709ms)
+  ✔ Playground Mode: правки HTML, JS и CSS меняют реальный результат; Reset возвращает оригинал (490.2445ms)
+  ✔ ошибки видимы: синтаксис и runtime с file:line, ошибка выражения Datastar, запрещённый импорт (714.499625ms)
+  ✔ новый Run не наследует состояние: новый iframe, глобальные переменные и таймеры не переживают Run (389.570458ms)
+  ✖ sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены (182.106583ms)
+  ✔ оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций (182.371917ms)
+  ✔ внешние ресурсы из фрейма блокируются CSP до сети: fetch, img, import, WebSocket, beacon, CSS, навигация (3191.466875ms)
+  ✖ frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run (77.492125ms)
+✖ P00 — Playground isolation qualification (E01-01) (5931.40325ms)
+▶ Chromium smoke
+  ✔ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (250.078583ms)
+  ✔ индекс: версия runtime, статусы и ссылки E01–E05, без внешних запросов (87.191916ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (647.057042ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (61.738459ms)
+✔ Chromium smoke (1145.671667ms)
+ℹ tests 33
+ℹ suites 4
+ℹ pass 30
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25594.250375
+
+✖ failing tests:
+
+test at tests/e2e/playground-p00.test.mjs:53:3
+✖ Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle (242.7395ms)
+  AssertionError [ERR_ASSERTION]: preview в opaque origin
+  + actual - expected
+  
+  + 'http://127.0.0.1:62761'
+  - 'null'
+  
+      at TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m6a/tests/e2e/playground-p00.test.mjs:76:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'http://127.0.0.1:62761',
+    expected: 'null',
+    operator: 'strictEqual'
+  }
+
+test at tests/e2e/playground-p00.test.mjs:239:3
+✖ sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены (182.106583ms)
+  AssertionError [ERR_ASSERTION]: код preview выполняется в opaque origin
+  + actual - expected
+  
+  + 'http://127.0.0.1:62761'
+  - 'null'
+  
+      at TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m6a/tests/e2e/playground-p00.test.mjs:268:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'http://127.0.0.1:62761',
+    expected: 'null',
+    operator: 'strictEqual'
+  }
+
+test at tests/e2e/playground-p00.test.mjs:406:3
+✖ frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run (77.492125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sandbox allow-scripts$/. Input:
+  
+  "default-src 'none'; script-src 'sha256-FpX/FQE7U17Tm8Sh21q+Ve/iwu+JZoG8Mde0jUmf3Jo=' blob: 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+  
+      at TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m6a/tests/e2e/playground-p00.test.mjs:411:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "default-src 'none'; script-src 'sha256-FpX/FQE7U17Tm8Sh21q+Ve/iwu+JZoG8Mde0jUmf3Jo=' blob: 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
+    expected: /sandbox allow-scripts$/,
+    operator: 'match'
+  }
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=1 signal=null

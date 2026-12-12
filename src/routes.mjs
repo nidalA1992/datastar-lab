@@ -23,6 +23,32 @@ export const CSP_STRICT = "default-src 'none'; style-src 'self'; img-src 'self';
 export const CSP_SMOKE_TEMPORARY = "default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 /**
+ * CSP оболочки Interactive Learning Playground (DS-LAB-01.4): скрипты только с own origin и без eval;
+ * fetch только к own origin (pinned bundle и обвязка для проверки SHA-256); frame-src только own origin
+ * (preview-фрейм, в том числе его последующие навигации).
+ */
+export const CSP_PLAYGROUND_SHELL = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+/**
+ * CSP canonical heap harness E02-08: только own-origin модули, без eval (используется лишь data-probe,
+ * выражения Datastar не компилируются), без сети.
+ */
+export const CSP_HEAP_HARNESS = "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+
+/**
+ * CSP sandboxed preview-фрейма. Inline bootstrap — только по хешу; blob: — модули, созданные bootstrap
+ * из проверенных байтов; 'unsafe-eval' — default expression mode Datastar (Function). style-src
+ * 'unsafe-inline' — CSS примера во фрейме. Сеть, вложенные фреймы, workers, формы и base запрещены.
+ * Директива sandbox дублирует атрибут iframe: документ остаётся в opaque origin, даже если открыт напрямую.
+ *
+ * @param {string} scriptHash Например, sha256-<base64>.
+ */
+export function cspPlaygroundFrame(scriptHash) {
+  if (!/^sha256-[A-Za-z0-9+/]{43}=$/.test(scriptHash)) throw new Error(`некорректный хеш скрипта: ${scriptHash}`);
+  return `default-src 'none'; script-src '${scriptHash}' blob: 'unsafe-eval'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; sandbox allow-scripts`;
+}
+
+/**
  * @typedef {object} Resource
  * @property {string} contentType
  * @property {Buffer} body
@@ -36,6 +62,7 @@ export const CSP_SMOKE_TEMPORARY = "default-src 'none'; script-src 'self' 'unsaf
  * @property {string} bundleSha256
  * @property {Buffer} css
  * @property {() => Set<string>} allowedHosts Допустимые значения заголовка Host (защита от DNS rebinding).
+ * @property {Map<string, Resource>} [extraRoutes] Маршруты экспериментов (src/experiments.mjs); не перекрывают базовые.
  */
 
 /**
@@ -57,6 +84,12 @@ export function createRequestHandler(opts) {
     ['/assets/lab.css', { contentType: 'text/css; charset=utf-8', body: opts.css }],
     ['/vendor/datastar/datastar.js', { contentType: 'text/javascript; charset=utf-8', body: opts.bundle }],
   ]);
+  for (const [pathname, resource] of opts.extraRoutes ?? []) {
+    if (routes.has(pathname) || !pathname.startsWith('/') || pathname.includes('//') || parsePathname(pathname) !== pathname) {
+      throw new Error(`недопустимый или повторный маршрут: ${pathname}`);
+    }
+    routes.set(pathname, resource);
+  }
 
   return function handle(req, res) {
     const rawUrl = req.url ?? '';

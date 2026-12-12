@@ -1,0 +1,8 @@
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+index: ok
+e01-01-research-desktop: ok
+e01-01-playground-desktop: ok
+e02-02-research-desktop: ok
+e01-04-narrow: ok
+blocked external requests: 0
+out: reports/generated/screenshots-2026-12-12T13-52-24-013Z

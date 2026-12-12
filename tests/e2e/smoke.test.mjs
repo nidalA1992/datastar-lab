@@ -176,7 +176,7 @@ describe('Chromium smoke', () => {
     }
   });
 
-  test('индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов', { timeout: 30_000 }, async () => {
+  test('индекс: версия runtime, статусы и ссылки E01–E05, без внешних запросов', { timeout: 30_000 }, async () => {
     const { page, ev, finish } = await openGuardedPage('index');
     try {
       const response = await page.goto(`${lab.origin}/`);
@@ -186,8 +186,16 @@ describe('Chromium smoke', () => {
       const statuses = await page.$$eval('.experiment', (els) => els.map((el) => [
         el.getAttribute('data-experiment'),
         el.querySelector('.status')?.textContent,
+        el.querySelector('a')?.getAttribute('href') ?? null,
       ]));
-      assert.deepEqual(statuses, ['E01', 'E02', 'E03', 'E04', 'E05'].map((id) => [id, 'Not implemented']));
+      // DS-LAB-01.4: E01/E02 реализованы и ожидают review; E03–E05 не реализованы и без ссылок.
+      assert.deepEqual(statuses, [
+        ['E01', 'Implemented / awaiting review', '/experiments/e01'],
+        ['E02', 'Implemented / awaiting review', '/experiments/e02'],
+        ['E03', 'Not implemented', null],
+        ['E04', 'Not implemented', null],
+        ['E05', 'Not implemented', null],
+      ]);
       assertCleanNetworkAndConsole(ev, EXPECTED_PATHS.index);
     } finally {
       await finish();

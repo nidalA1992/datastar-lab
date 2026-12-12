@@ -1,0 +1,14 @@
+DS-LAB-01.4 P01 preflight (2026-12-12, до изменений; выводы команд из сессии)
+git rev-parse HEAD (review/ds-lab-01.3-r1)   f32a4509b03f1a8319b2234a76420559e411f367 (accepted SHA)
+git ls-remote origin                         main=da7f295…, review/ds-lab-01.3-r1=f32a4509…; feature/ds-lab-01.4 отсутствовала локально и в remote
+git status                                   clean
+git switch -c feature/ds-lab-01.4 f32a4509…  HEAD=f32a4509b03f1a8319b2234a76420559e411f367
+npm run fingerprint                          files: 38, fingerprint b7715437462e05d35ab2b94d6ac435041e5fc3fad080386cbdb232cd829c9fd7 (= accepted)
+node -v / npm -v                             v22.17.1 / 11.6.2
+gh auth status                               active account nidalA1992 (второй аккаунт в keyring неактивен и не использовался)
+git config --local user.name/email/helper   nidalA1992 / 94831849+nidalA1992@users.noreply.github.com / !gh auth git-credential
+.cache/ms-playwright                         chromium-1255, chromium_headless_shell-1255, ffmpeg-1013
+npm run verify (baseline, на f32a450)        exit 0: integrity OK, unit 112/112, e2e 5/5 (baseline-verify.txt)
+Notion                                       только официальный Notion MCP (notion-fetch проекта и ТЗ v1.1)
+Pinned source                                raw.githubusercontent.com/starfederation/datastar/fb03989a…/library/src/** прочитан во временный каталог сессии вне проекта (только чтение)
+Docs                                         data-star.dev: reference/attributes, guide/reactive_signals, guide/getting_started, reference/actions, guide/datastar_expressions (HTTP 200; JS API не документирован)

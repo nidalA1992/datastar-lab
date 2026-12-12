@@ -1,13 +1,18 @@
 // HTML-страницы стенда. Только статическая разметка и синтетические данные.
 
-/** Будущие эксперименты DS-LAB-01. Ни один не реализован на этапе bootstrap. */
+/**
+ * Эксперименты DS-LAB-01. E01/E02 реализованы в DS-LAB-01.4 и ожидают независимого review;
+ * E03–E05 не реализованы. href — только для реализованных.
+ */
 export const EXPERIMENTS = Object.freeze([
-  { id: 'E01', title: 'Локальная реактивность: signals, computed, effects, batching' },
-  { id: 'E02', title: 'Lifecycle: mount/unmount, cleanup, listeners' },
-  { id: 'E03', title: 'Morph и DOM ownership' },
-  { id: 'E04', title: 'HTTP / SSE transport' },
-  { id: 'E05', title: 'CSP, nonce, Trusted Types' },
+  { id: 'E01', title: 'Локальная реактивность: signals, computed, effects, batching', status: 'implemented', href: '/experiments/e01' },
+  { id: 'E02', title: 'Lifecycle: mount/unmount, cleanup, listeners', status: 'implemented', href: '/experiments/e02' },
+  { id: 'E03', title: 'Morph и DOM ownership', status: 'pending' },
+  { id: 'E04', title: 'HTTP / SSE transport', status: 'pending' },
+  { id: 'E05', title: 'CSP, nonce, Trusted Types', status: 'pending' },
 ]);
+
+export const STATUS_LABEL = Object.freeze({ implemented: 'Implemented / awaiting review', pending: 'Not implemented' });
 
 /**
  * @param {string} value
@@ -26,10 +31,10 @@ export function escapeHtml(value) {
 }
 
 /**
- * @param {{ title: string, body: string, scripts?: string }} parts
+ * @param {{ title: string, body: string, scripts?: string, stylesheets?: string[], bodyAttrs?: string }} parts
  * @returns {string}
  */
-function layout({ title, body, scripts = '' }) {
+export function layout({ title, body, scripts = '', stylesheets = [], bodyAttrs = '' }) {
   return `<!doctype html>
 <html lang="ru">
 <head>
@@ -37,8 +42,8 @@ function layout({ title, body, scripts = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <link rel="stylesheet" href="/assets/lab.css">
-${scripts}</head>
-<body>
+${stylesheets.map((href) => `<link rel="stylesheet" href="${escapeHtml(href)}">\n`).join('')}${scripts}</head>
+<body${bodyAttrs}>
 ${body}
 </body>
 </html>
@@ -52,8 +57,8 @@ ${body}
 export function renderIndex(runtime) {
   const rows = EXPERIMENTS.map((e) => `      <li class="experiment" data-experiment="${e.id}">
         <span class="experiment-id">${e.id}</span>
-        <span class="experiment-title">${escapeHtml(e.title)}</span>
-        <span class="status status-pending">Not implemented</span>
+        ${e.href ? `<a class="experiment-title" href="${e.href}">${escapeHtml(e.title)}</a>` : `<span class="experiment-title">${escapeHtml(e.title)}</span>`}
+        <span class="status status-${e.status}">${STATUS_LABEL[e.status]}</span>
       </li>`).join('\n');
 
   return layout({
@@ -62,12 +67,12 @@ export function renderIndex(runtime) {
   <h1>Datastar Lab</h1>
   <p class="runtime">Исследуемый runtime: <strong id="runtime-version">Datastar Free v${escapeHtml(runtime.version)}</strong>
     <br><span class="muted">bundle sha256: <code id="runtime-sha">${escapeHtml(runtime.sha256)}</code></span></p>
-  <p class="muted">Локальный стенд DS-LAB-01.3 (bootstrap). Только синтетические данные. Не production.</p>
+  <p class="muted">Локальный стенд DS-LAB (bootstrap DS-LAB-01.3, эксперименты DS-LAB-01.4). Только синтетические данные. Не production.</p>
 </header>
 <main>
   <section>
     <h2>Эксперименты</h2>
-    <p class="muted">Метрики отсутствуют: ни один эксперимент ещё не выполнялся.</p>
+    <p class="muted">Метрики на странице не показываются: результаты измерений — только в evidence отчёта. Каждый эксперимент открывается в Interactive Learning Playground.</p>
     <ul class="experiments">
 ${rows}
     </ul>

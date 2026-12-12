@@ -1,0 +1,14 @@
+<section class="demo" data-signals="{count: 0, other: 100}" data-computed:double="$count * 2">
+  <h2>E01-07 · HTML-атрибуты Datastar</h2>
+  <dl class="values">
+    <dt>count (data-text)</dt><dd id="count" data-text="$count">not initialized</dd>
+    <dt>double (data-computed)</dt><dd id="double" data-text="$double">not initialized</dd>
+    <dt>other (независимый)</dt><dd id="other" data-text="$other">not initialized</dd>
+    <dt>data-effect запусков</dt><dd id="html-effect" data-effect="$count; window.htmlEffectRuns = (window.htmlEffectRuns || 0) + 1">—</dd>
+  </dl>
+  <div class="actions">
+    <button type="button" id="inc" data-on:click="$count++">count + 1</button>
+    <button type="button" id="run-sequence">Прогнать сценарий</button>
+  </div>
+  <p class="hint">Изменения DOM считает MutationObserver из example.js.</p>
+</section>

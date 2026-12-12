@@ -3,6 +3,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_VENDOR_DIR, loadVerifiedVendor } from './integrity.mjs';
+import { loadExperimentRoutes } from './experiments.mjs';
 import { createRequestHandler } from './routes.mjs';
 
 export const LOOPBACK_HOST = '127.0.0.1';
@@ -58,6 +59,7 @@ export async function createLabServer(options = {}) {
   const bundle = files.get('datastar.js');
   if (!bundleEntry || !bundle) throw new Error('vendor manifest не содержит datastar.js');
   const css = await readFile(CSS_PATH);
+  const extraRoutes = await loadExperimentRoutes({ version: manifest.version, sha256: bundleEntry.sha256, commit: manifest.source.commitSha });
 
   /** @type {Set<string>} */
   let allowedHosts = new Set();
@@ -75,6 +77,7 @@ export async function createLabServer(options = {}) {
     bundleSha256: bundleEntry.sha256,
     css,
     allowedHosts: () => allowedHosts,
+    extraRoutes,
   }));
   server.maxRequestsPerSocket = 100;
 

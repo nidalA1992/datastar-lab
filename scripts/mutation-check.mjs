@@ -1,4 +1,5 @@
-// npm run verify:mutations — мутационные проверки M0–M3b на копиях проекта (DS-LAB-01.3-R1, квалификация R2).
+// npm run verify:mutations — мутационные проверки на копиях проекта: M0–M3b (DS-LAB-01.3-R1, квалификация R2;
+// адаптированы в DS-LAB-01.4 под новые страницы) и targeted sensitivity M4a–M6b (DS-LAB-01.4: E01, E02, P00).
 // Каждый прогон получает новые уникальные каталоги: копии — .cache/mutation/<runId>/<id>, журналы и сводка —
 // reports/generated/mutation-runs/<runId>/. Старые журналы и evidence не удаляются. Все записи и единственное
 // рекурсивное удаление (собственный каталог копий этого прогона) идут через fs-guard.
@@ -19,11 +20,23 @@ const RUN_ID = new Date().toISOString().replace(/[:.]/g, '-');
 const WORK = path.join(ROOT, '.cache', 'mutation', RUN_ID);
 const LOGS = path.join(ROOT, 'reports', 'generated', 'mutation-runs', RUN_ID);
 const EXTERNAL_CSS = 'https://cdn.example.invalid/x.css';
-const STEP_TIMEOUT_MS = 180_000;
+const STEP_TIMEOUT_MS = 300_000;
 
 const INTEGRITY_ERROR = /vendor integrity check failed:\s+datastar\.js: sha256 [0-9a-f]{64} != 7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd/;
 const COUNTER_TEST = 'счётчик на реальном Datastar: 0 → 1 → 2 → 1';
-const INDEX_TEST = 'индекс: версия runtime, пять экспериментов Not implemented, без внешних запросов';
+const INDEX_TEST = 'индекс: версия runtime, статусы и ссылки E01–E05, без внешних запросов';
+const E01_01_TEST = 'E01-01: канонический сценарий, независимый oracle, повтор детерминирован';
+const P00_RESEARCH_TEST = 'Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle';
+const P00_SANDBOX_TEST = 'sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены';
+const P00_DIRECT_TEST = 'frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run';
+const P00_FORGED_TEST = 'оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций';
+const E02 = (/** @type {string} */ id) => `${id}: канонический сценарий, независимый oracle`;
+const E02_06_TEST = 'E02-06: ошибка cleanup наблюдается отдельно от неожиданных, аварийная очистка в finally';
+const M3A_ERROR = /AssertionError \[ERR_ASSERTION\]: нет console errors[\s\S]*cdn\.example\.invalid\/x\.css[\s\S]*Content Security Policy/;
+const M3B_ERROR = /AssertionError \[ERR_ASSERTION\]: внешние запросы заблокированы и зафиксированы[\s\S]*cdn\.example\.invalid\/x\.css/;
+const DEEP_EQUAL = 'AssertionError \\[ERR_ASSERTION\\]: Expected values to be strictly deep-equal:';
+/** Отказ deepStrictEqual результата, в diff которого есть строка актуального значения `+   <field>`. @param {string} field */
+const resultDiff = (field) => new RegExp(`${DEEP_EQUAL}[\\s\\S]*\\+ +${field}`);
 
 /** @typedef {import('./mutation-classify.mjs').StepSpec} StepSpec */
 
@@ -119,7 +132,13 @@ const MUTATIONS = [
         kind: 'node-test',
         expect: 'fail',
         allowCancelled: true,
-        failures: [{ name: 'Chromium smoke', error: INTEGRITY_ERROR, required: true }],
+        // DS-LAB-01.4: каждая suite, стартующая сервер (smoke, P00, E01, E02), падает в before с той же
+        // ошибкой integrity; isolation.test.mjs сервер не запускает и проходит.
+        failures: [
+          { name: 'Chromium smoke', error: INTEGRITY_ERROR, required: true },
+          { name: 'E01 — Reactive engine', error: INTEGRITY_ERROR, required: true },
+          { error: INTEGRITY_ERROR },
+        ],
       },
     ],
   },
@@ -131,9 +150,12 @@ const MUTATIONS = [
       script: 'test:e2e',
       kind: 'node-test',
       expect: 'fail',
-      failures: [COUNTER_TEST, INDEX_TEST].map((name) => ({
-        name, error: /AssertionError \[ERR_ASSERTION\]: нет console errors[\s\S]*cdn\.example\.invalid\/x\.css[\s\S]*Content Security Policy/, required: true,
-      })),
+      // DS-LAB-01.4: страницы экспериментов и Playground используют тот же layout, поэтому каждый тест,
+      // проверяющий чистую console на такой странице, падает по той же причине (catch-all без required).
+      failures: [
+        ...[COUNTER_TEST, INDEX_TEST, E01_01_TEST].map((name) => ({ name, error: M3A_ERROR, required: true })),
+        { error: M3A_ERROR },
+      ],
     }],
     checkEvidence: (list) => {
       const smoke = single(list)?.tests?.smoke;
@@ -151,15 +173,17 @@ const MUTATIONS = [
     description: `внешний stylesheet ${EXTERNAL_CSS} + CSP разрешает этот origin → блокирует Playwright route guard`,
     edits: [
       { file: 'src/pages.mjs', from: '<link rel="stylesheet" href="/assets/lab.css">', to: `<link rel="stylesheet" href="/assets/lab.css"><link rel="stylesheet" href="${EXTERNAL_CSS}">` },
-      { file: 'src/routes.mjs', from: "style-src 'self';", to: "style-src 'self' https://cdn.example.invalid;", count: 2 },
+      // DS-LAB-01.4: в routes.mjs четыре CSP со style-src 'self' (strict, smoke, оболочка Playground, heap harness).
+      { file: 'src/routes.mjs', from: "style-src 'self';", to: "style-src 'self' https://cdn.example.invalid;", count: 4 },
     ],
     steps: [{
       script: 'test:e2e',
       kind: 'node-test',
       expect: 'fail',
-      failures: [COUNTER_TEST, INDEX_TEST].map((name) => ({
-        name, error: /AssertionError \[ERR_ASSERTION\]: внешние запросы заблокированы и зафиксированы[\s\S]*cdn\.example\.invalid\/x\.css/, required: true,
-      })),
+      failures: [
+        ...[COUNTER_TEST, INDEX_TEST, E01_01_TEST].map((name) => ({ name, error: M3B_ERROR, required: true })),
+        { error: M3B_ERROR },
+      ],
     }],
     checkEvidence: (list) => {
       const smoke = single(list)?.tests?.smoke;
@@ -169,6 +193,87 @@ const MUTATIONS = [
       if (smoke.console.some((m) => /Content Security Policy/.test(m.text))) problems.push('сработала CSP, а не route guard');
       return problems;
     },
+  },
+  // ---- DS-LAB-01.4: targeted sensitivity checks на изолированных копиях (fixture и Playground) ----
+  {
+    id: 'M4a',
+    description: 'E01 «отключённое обновление»: в сценарии E01-01 запись A ← 2 заменена на no-op',
+    edits: [{ file: 'experiments/e01-signals/e01-01/example.js', from: "const s1 = step('A ← 2', () => a(2));", to: "const s1 = step('A ← 2', () => false);" }],
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: [E01_01_TEST, P00_RESEARCH_TEST].map((name) => ({ name, error: resultDiff('aChanged: false'), required: true })),
+    }],
+  },
+  {
+    id: 'M4b',
+    description: 'E01 «лишняя подписка»: эффект EB в E01-01 дополнительно читает A',
+    edits: [{ file: 'experiments/e01-signals/e01-01/example.js', from: 'const value = b();', to: 'const value = b() + a() * 0;' }],
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: [E01_01_TEST, P00_RESEARCH_TEST].map((name) => ({ name, error: resultDiff('ebAfterA: 1'), required: true })),
+    }],
+  },
+  {
+    id: 'M5a',
+    description: 'E02 «пропущенный cleanup»: probe не снимает listener, но счётчик уменьшает (ловится только поведением)',
+    edits: [{ file: 'experiments/e02-lifecycle/modules/lifecycle-probe.js', from: "        el.removeEventListener('probe-ping', onPing);\n", to: '' }],
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: ['e02-02', 'e02-03', 'e02-04'].map((id) => ({ name: E02(id.toUpperCase()), error: resultDiff('zombie: [1-9]'), required: true })),
+    }],
+  },
+  {
+    id: 'M5b',
+    description: 'E02 «дублированный handler»: probe добавляет второй listener (отдельная функция)',
+    edits: [{ file: 'experiments/e02-lifecycle/modules/lifecycle-probe.js', from: "      el.addEventListener('probe-ping', onPing);\n", to: "      el.addEventListener('probe-ping', onPing);\n      el.addEventListener('probe-ping', () => onPing());\n" }],
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: [
+        { name: E02('E02-01'), error: resultDiff('handlerDeltaOnPing: 2'), required: true },
+        { name: E02('E02-02'), error: resultDiff('pingV2: 2'), required: true },
+        { name: E02('E02-03'), error: resultDiff('zombie: [1-9]'), required: true },
+        { name: E02('E02-04'), error: resultDiff('pingDelta: 2'), required: true },
+        { name: E02('E02-05'), error: resultDiff('finalPing: 2'), required: true },
+        { name: E02_06_TEST, error: resultDiff('independentPing: 2'), required: true },
+      ],
+    }],
+  },
+  {
+    id: 'M6a',
+    description: 'P00: preview без изоляции — iframe sandbox с allow-same-origin и без CSP-директивы sandbox',
+    edits: [
+      { file: 'src/playground/shell.js', from: "frame.setAttribute('sandbox', 'allow-scripts');", to: "frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');" },
+      { file: 'src/routes.mjs', from: "; sandbox allow-scripts`;", to: '`;' },
+    ],
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: [
+        { name: P00_RESEARCH_TEST, error: /AssertionError \[ERR_ASSERTION\]: preview в opaque origin/, required: true },
+        { name: P00_SANDBOX_TEST, error: /AssertionError \[ERR_ASSERTION\]: код preview выполняется в opaque origin[\s\S]*'http:\/\/127\.0\.0\.1:\d+'/, required: true },
+        { name: P00_DIRECT_TEST, error: /AssertionError \[ERR_ASSERTION\]: The input did not match the regular expression \/sandbox allow-scripts\$\//, required: true },
+      ],
+    }],
+  },
+  {
+    id: 'M6b',
+    description: 'P00: оболочка не проверяет event.source сообщений фрейма',
+    edits: [{ file: 'src/playground/shell.js', from: "if (!state.frame || event.source !== state.frame.contentWindow) return reject('source');", to: "if (!state.frame) return reject('source');" }],
+    steps: [{
+      script: 'test:e2e',
+      kind: 'node-test',
+      expect: 'fail',
+      failures: [{ name: P00_FORGED_TEST, error: /AssertionError \[ERR_ASSERTION\]: сообщение не от iframe отвергнуто, валидное принято как текст/, required: true }],
+    }],
   },
 ];
 

@@ -1,0 +1,7 @@
+.demo { font-family: system-ui, sans-serif; padding: .75rem; }
+.stage { display: flex; gap: .75rem; min-height: 3rem; padding: .5rem; border: 1px dashed #aaa; }
+.stage > div, .box { padding: .25rem .5rem; border: 1px solid #888; border-radius: .25rem; }
+.box { min-width: 6rem; min-height: 2rem; }
+.values { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; font-size: .85rem; }
+.values dd { margin: 0; font-family: ui-monospace, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }

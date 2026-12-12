@@ -1,7 +1,9 @@
 # Datastar Lab (DS-LAB)
 
-Локальный исследовательский стенд для изучения Datastar. Текущий этап — **DS-LAB-01.3 Bootstrap**
-(с корректирующей задачей R1: изоляция кеша браузеров): минимальный каркас без экспериментов E01–E05.
+Локальный исследовательский стенд для изучения Datastar. Bootstrap **DS-LAB-01.3** принят PO (SHA f32a450);
+текущий пакет — **DS-LAB-01.4 Reactive Engine & Lifecycle**: эксперименты E01/E02 в формате
+**Interactive Learning Playground** (обязательный стандарт, `docs/INTERACTIVE-LEARNING-PLAYGROUND.md`).
+E03–E05 не реализованы.
 
 > Только синтетические данные. Не production. Сервер слушает исключительно `127.0.0.1`.
 
@@ -89,11 +91,30 @@ PORT=9000 npm start   # другой порт; PORT=0 — эфемерный
 
 | Путь | Назначение |
 | --- | --- |
-| `GET /` | Индекс: версия runtime, пять будущих экспериментов (все *Not implemented*) |
+| `GET /` | Индекс: версия runtime; E01/E02 *Implemented / awaiting review* (ссылки), E03–E05 *Not implemented* |
 | `GET /healthz` | JSON `{status, datastar: {version, sha256}}` |
 | `GET /smoke` | Счётчик на `data-signals` / `data-on:click` / `data-text` |
 | `GET /assets/lab.css` | Стили |
 | `GET /vendor/datastar/datastar.js` | Pinned bundle Datastar |
+| `GET /experiments/e01`, `/experiments/e02` | Списки сценариев E01 (8) и E02 (7), строгая CSP |
+| `GET /experiments/e01/e01-0N`, `/experiments/e02/e02-0N` | Оболочка Playground: теория, код, Research/Playground Mode, preview, диагностика (CSP оболочки без eval) |
+| `GET /experiments/playground/frame?session=…&run=…` | Sandboxed preview-документ: inline bootstrap по sha256, `sandbox allow-scripts` |
+| `GET /assets/playground/{shell.js,lab-probe.js,playground.css}` | Оболочка, диагностическая обвязка, стили |
+| `GET /experiments/e02/modules/lifecycle-probe.js` | Read-only модуль fixture E02 (`data-probe`) |
+| `GET /experiments/e02/heap`, `/experiments/e02/heap/harness.js` | Canonical heap harness E02-08 (без Playground) |
+
+## Interactive Learning Playground (DS-LAB-01.4)
+
+Каждый сценарий E01/E02 открывается как урок: теория на русском с пометками «Документация / Вывод из source /
+Гипотеза», ссылки на data-star.dev и pinned source, настоящий код (HTML/JS/CSS), объяснение конструкций,
+задания «попробуй изменить», ограничения. **Research Mode** выполняет неизменяемый канонический fixture
+(его же используют тесты и evidence); **Playground Mode** — редактируемая копия в памяти вкладки с Run/Stop/
+Reset to original/Copy, результат которой не является qualification. Изменённый код выполняется на настоящем
+pinned Datastar в sandboxed iframe (opaque origin, отдельная CSP, сеть запрещена). Подробно, включая модель
+изоляции и её ограничения, — `docs/INTERACTIVE-LEARNING-PLAYGROUND.md`.
+
+Запуск редактируемого кода предназначен только для кода, который вы написали или проверили сами
+(сторонние snippets не выполнять): iframe не защищает от бесконечного цикла и не является OS sandbox.
 
 ## Тесты и проверки
 
@@ -102,7 +123,12 @@ npm run verify:integrity  # SHA-256 и размер vendor-файлов прот
 npm test                  # node:test: сервер, маршруты, traversal, лимиты, shutdown, integrity, изоляция кеша
 npm run test:e2e          # Playwright Chromium: изоляция, счётчик 0→1→2→1, сеть только loopback, teardown
 npm run verify            # всё вышеперечисленное; ненулевой exit code при любой ошибке
-npm run verify:mutations  # M0–M3b на копиях; CONTROL_PASS + 4/4 KILLED по целевым причинам, иначе exit 1
+npm run verify:mutations  # M0–M3b + M4a–M6b на копиях; CONTROL_PASS + 10/10 KILLED по целевым причинам, иначе exit 1
+npm run test:p00          # P00: квалификация изоляции Playground (E01-01)
+npm run test:e01          # E01: 8 сценариев, независимый oracle, повтор в новом фрейме
+npm run test:e02          # E02: 7 функциональных сценариев (включая 1000 циклов), teardown, 5 свежих context
+npm run lab:qualify       # 5 независимых прогонов P00/E01/E02 без retry → reports/generated/lab-qualify-<run>/
+npm run lab:heap          # E02-08: heap-серии native/datastar/leak 3×3 через CDP → reports/generated/heap-<run>/
 npm run env               # версии OS/Node/npm/Playwright/Datastar, путь и версия Chromium из локального кеша
 npm run fingerprint       # SHA-256 исходников (без .git, node_modules, .cache, reports/generated, reports/review)
 ```
@@ -127,12 +153,17 @@ AGENTS.md                правила для агентов-исполните
 vendor/datastar/         datastar.js, LICENSE.md (MIT, Star Federation), manifest.json
 src/server.mjs           node:http, loopback-only, таймауты, graceful shutdown, CLI
 src/routes.mjs           allowlist маршрутов, валидация URL, CSP, заголовки
-src/pages.mjs            HTML индекса и smoke
+src/pages.mjs            HTML индекса и smoke, общий layout
+src/experiments.mjs      загрузка fixture E01/E02, страницы Playground, allowlist маршрутов экспериментов
+src/playground/          shell.js (оболочка), frame-bootstrap.js (inline bootstrap фрейма), lab-probe.js, playground.css
+experiments/             e01-signals/, e02-lifecycle/: README, scenarios.mjs (уроки), <id>/example.{html,js,css};
+                         e02-lifecycle/modules/lifecycle-probe.js, e02-lifecycle/heap/ (harness E02-08)
+docs/                    INTERACTIVE-LEARNING-PLAYGROUND.md — обязательный стандарт
 src/integrity.mjs        проверка vendor по manifest (сервер не стартует при расхождении)
 src/public/lab.css       стили
 scripts/                 verify-vendor, fingerprint (+ source-files), env-report,
                          browser-isolation, run-isolated, install-browsers, fs-guard,
-                         mutation-check (+ mutation-classify)
+                         mutation-check (+ mutation-classify), lab-qualify, lab-heap
 tests/unit/              node:test
 tests/e2e/               node:test + Playwright
 reports/                 README; generated/ — артефакты прогонов (игнорируются); review/ — проверенные evidence
@@ -140,14 +171,14 @@ reports/                 README; generated/ — артефакты прогон�
 CLAUDE.md                ссылка на AGENTS.md для Claude Code
 ```
 
-Каталоги `experiments/`, `src/transport/`, `src/fixtures/` из предложенной архитектуры v0.1 **не созданы**:
-пустые пакеты будущих этапов не создаются (E01–E05 — следующие задачи).
+Каталоги `src/transport/`, `src/fixtures/` из предложенной архитектуры v0.1 **не созданы**: пустые пакеты
+будущих этапов не создаются (E03–E05 — следующие задачи).
 
 ## Ограничения
 
-- CSP на `/smoke` временно содержит `'unsafe-eval'`: Datastar без `data-nonce` компилирует выражения через
-  `Function`. Это не заявление о CSP security readiness; nonce-режим проверяется в E05.
-  Индекс и ответы с ошибками отдаются со строгой CSP без скриптов.
+- CSP на `/smoke` и в sandboxed preview-фрейме Playground содержит `'unsafe-eval'`: Datastar без `data-nonce`
+  компилирует выражения через `Function`. Это не заявление о CSP security readiness; nonce-режим — E05.
+  Индекс, списки экспериментов, оболочка Playground, heap harness и ответы с ошибками — без `unsafe-*`.
 - Проверен только Chromium. Firefox и WebKit для Playwright 1.65.2 не установлены и не прогонялись.
 - Изоляция кеша гарантируется для команд из `package.json`. Прямой запуск `npx playwright …` или
   `node --test tests/e2e/…` в обход npm-скриптов не защищён от записи в общий кеш на уровне ОС;
@@ -158,6 +189,6 @@ CLAUDE.md                ссылка на AGENTS.md для Claude Code
 - `.npmrc` отключает файлы логов npm (`logs-max=0`) и update-notifier, чтобы `npm run` не писал в `~/.npm`.
 - Принудительный teardown проверен в unit-тесте с подменённым «никогда не отвечающим» обработчиком:
   все маршруты bootstrap синхронны, реального долгоживущего ответа пока нет (появится с SSE в E04).
-- Хранилища, SSE, fault-сценарии, `/api/e04/*`, `/experiments/*` отсутствуют намеренно.
+- Хранилища, SSE, fault-сценарии и `/api/e04/*` отсутствуют намеренно; `/experiments/*` — только E01/E02.
 - Исходники и review evidence — в GitHub-репозитории Datastar Lab (правила — `AGENTS.md`);
   `npm run fingerprint` не зависит от git и остаётся основной сверкой исходников.

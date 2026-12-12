@@ -1,0 +1,83 @@
+/* Interactive Learning Playground (DS-LAB-01.4). Без внешних ресурсов. */
+body.playground { max-width: 96rem; }
+.pg-header h1 { font-size: 1.5rem; }
+.pg-hypothesis { margin: .25rem 0 .75rem; }
+.pg-modes { display: inline-flex; gap: 0; border: 1px solid var(--line); border-radius: .375rem; overflow: hidden; }
+.pg-modes button { border: 0; border-radius: 0; min-width: 10rem; }
+.pg-modes button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.pg-mode-note { font-size: .9rem; color: var(--muted); }
+body[data-mode="research"] .playground-only, body[data-mode="playground"] .research-only { display: none; }
+
+.pg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "editor preview" "diag docs";
+  gap: 1rem 1.5rem;
+  margin-top: 1rem;
+}
+.pg-editor { grid-area: editor; min-width: 0; }
+.pg-preview-wrap { grid-area: preview; min-width: 0; }
+.pg-diagnostics { grid-area: diag; min-width: 0; }
+.pg-docs { grid-area: docs; min-width: 0; }
+@media (max-width: 64rem) {
+  .pg-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "editor" "preview" "diag" "docs"; }
+}
+
+.pg-tabs { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--line); }
+.pg-tabs button { border-radius: .375rem .375rem 0 0; border-bottom: 0; min-width: 0; font-size: .85rem; }
+.pg-tabs button[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.pg-tabs button[data-modified]::after { content: " •"; color: #d97706; }
+.pg-file { font-size: .75rem; color: var(--muted); margin: .4rem 0 .2rem; }
+.pg-code {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 22rem;
+  margin: 0;
+  padding: .6rem;
+  font: .8rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 2;
+  color: inherit;
+  background: color-mix(in srgb, var(--bg) 92%, var(--fg));
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+}
+.pg-code[readonly] { background: color-mix(in srgb, var(--bg) 85%, var(--fg)); }
+.pg-readonly { min-height: 0; max-height: 18rem; }
+.pg-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+.pg-toolbar button[disabled] { opacity: .45; cursor: not-allowed; }
+#pg-run { font-weight: 600; }
+.pg-check { font-size: .8rem; margin: .25rem 0; color: var(--muted); }
+.pg-check[data-ok="true"]::before { content: "✓ "; color: #15803d; }
+.pg-check[data-ok="false"] { color: #b91c1c; font-weight: 600; }
+#pg-modified[data-modified="true"] { color: #d97706; font-weight: 600; }
+
+.pg-runline { font-size: .85rem; margin: .2rem 0; }
+#pg-verdict[data-verdict="PASS"] { color: #15803d; font-weight: 700; }
+#pg-verdict[data-verdict="FAIL"], #pg-verdict[data-verdict="BLOCKED"] { color: #b91c1c; font-weight: 700; }
+#pg-run-status[data-state="error"], #pg-run-status[data-state="blocked"] { color: #b91c1c; }
+.pg-preview { min-height: 22rem; border: 1px dashed var(--line); border-radius: .375rem; background: #fff; }
+.pg-preview iframe { display: block; width: 100%; height: 26rem; border: 0; }
+
+.pg-diagnostics h2, .pg-docs h2 { margin-top: .5rem; }
+.pg-diagnostics h3 { font-size: .9rem; margin: .75rem 0 .25rem; }
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; }
+.pg-grid > div:first-child { grid-column: 1 / -1; }
+.pg-kv { margin: 0; font-size: .8rem; }
+.pg-kv > div { display: grid; grid-template-columns: minmax(6rem, max-content) 1fr; gap: .5rem; border-bottom: 1px solid var(--line); padding: .15rem 0; }
+.pg-kv dt { color: var(--muted); }
+.pg-kv dd { margin: 0; font-family: ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.pg-list { margin: 0; padding-left: 1.5rem; max-height: 12rem; overflow: auto; font: .75rem/1.4 ui-monospace, Menlo, monospace; }
+.pg-errors li { color: #b91c1c; }
+
+.pg-statements { padding-left: 1rem; }
+.pg-statements li { margin: .35rem 0; }
+.kind { display: inline-block; font-size: .7rem; padding: 0 .4rem; border-radius: .25rem; margin-right: .25rem; border: 1px solid var(--line); }
+.kind-doc .kind { background: #dbeafe; color: #1e3a8a; }
+.kind-source .kind { background: #ede9fe; color: #4c1d95; }
+.kind-hypothesis .kind { background: #fef3c7; color: #78350f; }
+.pg-constructs dt { margin-top: .5rem; }
+.pg-constructs dd { margin: .1rem 0 0 1rem; }
+.pg-tasks li p { margin: .2rem 0; }

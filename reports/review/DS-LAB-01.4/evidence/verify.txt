@@ -1,0 +1,262 @@
+
+> datastar-lab@0.1.0 verify
+> npm run verify:integrity && npm test && npm run test:e2e
+
+
+> datastar-lab@0.1.0 verify:integrity
+> node scripts/verify-vendor.mjs
+
+OK  datastar.js  sha256=7380e0344b7f937d80ad70ededa1c28578173157ee4748be1850991491d911fd  size=35673
+OK  LICENSE.md  sha256=17da0e216d3c6a819526f5b72a6a44d84d34bcd9beb4191ac6af89c1508ef08f  size=1052
+vendor integrity: datastar v1.0.5 (v1.0.5 @ fb03989a5fbb5584d15198e1a4bac151a848ef08)
+
+> datastar-lab@0.1.0 test
+> node scripts/run-isolated.mjs node --test --test-reporter=spec "tests/unit/**/*.test.mjs"
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+▶ CSP Playground
+  ✔ оболочка: без unsafe-*, скрипты и fetch только own origin, frame-src self, без внешних источников (1.140625ms)
+  ✔ фрейм: скрипт по хешу + blob: + unsafe-eval, сеть и вложенные контексты запрещены, sandbox без same-origin (0.398541ms)
+  ✔ фрейм: некорректный хеш отклоняется (0.233ms)
+  ✔ heap harness: без unsafe-* и без сети; strict/smoke CSP не изменены (0.078625ms)
+✔ CSP Playground (2.809958ms)
+▶ рендер
+  ✔ inline: экранирует HTML, `код` → <code> (0.10675ms)
+  ✔ страница сценария: исходник в textarea без потерь, </textarea> экранирован, JSON-конфиг не закрывает тег (3.775209ms)
+  ✔ frame-документ содержит только bootstrap; плейсхолдер bundle подставляется ровно один раз (6.41675ms)
+✔ рендер (10.9195ms)
+▶ fixture и метаданные уроков
+  ✔ 8 сценариев E01 и 7 E02, id по порядку (0.623666ms)
+  ✔ e01-01: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (2.9995ms)
+  ✔ e01-02: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.681542ms)
+  ✔ e01-03: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (2.180917ms)
+  ✔ e01-04: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.637917ms)
+  ✔ e01-05: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.907584ms)
+  ✔ e01-06: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (0.682125ms)
+  ✔ e01-07: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.107458ms)
+  ✔ e01-08: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (0.879792ms)
+  ✔ e02-01: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.21875ms)
+  ✔ e02-02: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.226875ms)
+  ✔ e02-03: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.211209ms)
+  ✔ e02-04: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (0.971ms)
+  ✔ e02-05: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.71975ms)
+  ✔ e02-06: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (2.30675ms)
+  ✔ e02-07: исходники существуют, ссылки только на pinned source и data-star.dev, есть задания и теория (1.279208ms)
+  ✔ lab-probe и lifecycle-probe не импортируют ничего (Datastar передаётся аргументом) (1.445125ms)
+  ✔ примеры импортируют только datastar, lab и lab/<module> (4.429833ms)
+✔ fixture и метаданные уроков (30.503166ms)
+▶ маршруты экспериментов
+  ✔ страницы сценариев: CSP оболочки, исходники равны файлам fixture, SHA-256 в конфиге (47.6575ms)
+  ✔ frame: CSP разрешает ровно inline bootstrap по его sha256; bundle hash подставлен (2.37025ms)
+  ✔ обвязка и модули fixture отдаются как JavaScript; heap harness со своей CSP (4.306292ms)
+  ✔ вне allowlist: /experiments → 404/400 (1.049167ms)
+  ✔ вне allowlist: /experiments/ → 404/400 (0.495459ms)
+  ✔ вне allowlist: /experiments/e03 → 404/400 (0.340584ms)
+  ✔ вне allowlist: /experiments/e01/e01-09 → 404/400 (0.383291ms)
+  ✔ вне allowlist: /experiments/e01/e01-01/ → 404/400 (0.389792ms)
+  ✔ вне allowlist: /experiments/e01/e01-01/example.js → 404/400 (0.307083ms)
+  ✔ вне allowlist: /experiments/e02/modules/ → 404/400 (0.430166ms)
+  ✔ вне allowlist: /experiments/e02/modules/../scenarios.mjs → 404/400 (0.327791ms)
+  ✔ вне allowlist: /experiments/e02/scenarios.mjs → 404/400 (0.908584ms)
+  ✔ вне allowlist: /src/playground/shell.js → 404/400 (0.405583ms)
+  ✔ вне allowlist: /experiments/playground/frame/ → 404/400 (0.288292ms)
+  ✔ extraRoutes не могут перекрыть базовые маршруты и должны быть нормализованы (0.358875ms)
+✔ маршруты экспериментов (88.976209ms)
+▶ fs guard
+  ✔ обычный путь внутри проекта разрешён: callback получает канонический путь (5.799709ms)
+  ✔ symlink-родитель на соседний каталог с sentinel → SYMLINK, rm не вызывается (4.578458ms)
+  ✔ symlink-лист на соседний каталог → SYMLINK (сам каталог ссылкой быть не может) (4.139875ms)
+  ✔ traversal и неоднозначные пути → AMBIGUOUS_PATH (1.924458ms)
+  ✔ сам корень, путь вне корня и относительный путь отклоняются (3.926958ms)
+  ✔ запись и копирование тоже проходят guard: через symlink-родитель запись не выполняется (3.028042ms)
+  ✔ реальные операции внутри проекта: mkdir, write, copy, rm только своего каталога (5.017625ms)
+✔ fs guard (40.999166ms)
+▶ vendor manifest integrity
+  ✔ pinned bundle: v1.0.5, ожидаемый SHA-256 и размер (6.360541ms)
+  ✔ изменение одного байта bundle → ошибка целостности (12.301084ms)
+  ✔ подмена bundle другим содержимым → ошибка size и sha256 (5.438167ms)
+  ✔ отсутствующий файл → ошибка (5.487833ms)
+  ✔ путь с выходом из каталога в manifest → ошибка (9.053917ms)
+  ✔ сервер не стартует с подменённым bundle (5.51625ms)
+✔ vendor manifest integrity (51.191417ms)
+▶ browser isolation: пути
+  ✔ 1. разрешённый локальный путь принимается и канонизируется (2.087458ms)
+  ✔ конфигурация проекта: кеш и TMPDIR внутри канонического корня (6.241958ms)
+  ✔ 2. путь за пределами проекта отклоняется (1.372125ms)
+  ✔ 3. symlink, ведущий за пределы проекта, отклоняется (промежуточный и конечный) (1.343083ms)
+  ✔ symlink внутри проекта на каталог проекта тоже отклоняется (без исключений) (0.826541ms)
+  ✔ копия проекта в <lab>/.cache/… использует кеш внешней лаборатории, прочие — свой (4.88225ms)
+  ✔ 4a. отсутствие браузера в локальном кеше — понятная ошибка, без fallback (0.860292ms)
+  ✔ 4b. Playwright с пустым локальным кешем падает на локальном пути, а не берёт общий кеш (232.502083ms)
+  ✔ без run-isolated: assertIsolatedEnv и npm run env завершаются с ошибкой (26.886959ms)
+✔ browser isolation: пути (279.951333ms)
+▶ browser isolation: единая конфигурация команд
+  ✔ 6a. все команды с Playwright и тестами идут через run-isolated.mjs (0.20825ms)
+  ✔ 6b. run-isolated выставляет одинаковые переменные и перекрывает унаследованные (49.909375ms)
+  ✔ run-isolated передаёт exit code дочернего процесса (62.140708ms)
+✔ browser isolation: единая конфигурация команд (112.433625ms)
+▶ launch contract
+  ✔ разрешённый случай: launch вызывается один раз ровно с проверенным headless shell (9.724666ms)
+  ✔ нет ожидаемого headless shell при наличии полного Chromium → BROWSER_MISSING, без launch (6.904584ms)
+  ✔ headless shell — symlink на файл вне синтетического проекта → SYMLINK, sentinel не тронут (3.763625ms)
+  ✔ каталог ревизии — symlink на внешний каталог с той же раскладкой → SYMLINK (5.726625ms)
+  ✔ подмена опций запуска (executablePath, headless:false, channel, args) → LAUNCH_OPTIONS (4.791458ms)
+  ✔ неправильное окружение (нет переменных, чужой путь кеша, TMPDIR вне проекта) → ENV_MISMATCH (3.211958ms)
+  ✔ реестр Playwright разрешает chromium вне локального кеша/в другую ревизию → REGISTRY_MISMATCH (нет fallback) (3.6115ms)
+  ✔ неквалифицированная платформа → UNSUPPORTED_PLATFORM, без угадывания пути (3.821833ms)
+  ✔ prepareChromiumLaunch ничего не запускает и возвращает те же опции (2.079125ms)
+✔ launch contract (55.831167ms)
+▶ launch contract: закреплённые ревизии
+  ✔ browsers.json установленного playwright-core: chromium и headless shell r1255 / 159.0.8154.6 (1.4415ms)
+  ✔ расхождение ревизий chromium и headless shell → PIN_MISMATCH (0.102875ms)
+✔ launch contract: закреплённые ревизии (1.612209ms)
+▶ mutation classifier: шаги
+  ✔ parseTestOutput: счётчики, имена без длительности, отменённые (5.041625ms)
+  ✔ normal pass: exit 0 и чистые счётчики → PASS (0.194541ms)
+  ✔ exit 0, но skip/fail в счётчиках → INVALID (не PASS) (0.141042ms)
+  ✔ expected target failure → TARGET_FAIL (0.108709ms)
+  ✔ unrelated failure (другой тест или другая причина) → UNRELATED_FAIL (0.109334ms)
+  ✔ отменённые тесты допустимы только при allowCancelled (0.155541ms)
+  ✔ обязательный целевой отказ отсутствует → INVALID (0.067083ms)
+  ✔ spawn ENOENT, signal, timeout, null status → INFRA_ERROR (0.1415ms)
+  ✔ тесты не загрузились (нет сводки) или ни одного теста → INFRA_ERROR (0.176291ms)
+  ✔ ошибка изоляции окружения и неожиданный exit code → INFRA_ERROR (0.824584ms)
+  ✔ integrity: сигнатура обязательна (0.14775ms)
+✔ mutation classifier: шаги (7.897416ms)
+▶ mutation classifier: мутации и прогон
+  ✔ survivor: шаг прошёл на мутанте → SURVIVED (0.276916ms)
+  ✔ bad/missing evidence → INVALID, даже если шаги упали как ожидалось (0.09925ms)
+  ✔ INFRA_ERROR шага → INFRA_ERROR мутации; UNRELATED_FAIL → INVALID (0.069292ms)
+  ✔ M0: CONTROL_PASS только при всех PASS и чистом evidence (0.087542ms)
+  ✔ M0 failure: прогон INVALID, обнаруженные мутации не засчитываются (0.210708ms)
+  ✔ прогон PASS только при M0 CONTROL_PASS, 4/4 KILLED и неизменных исходниках (0.350833ms)
+✔ mutation classifier: мутации и прогон (2.847958ms)
+✔ escapeHtml экранирует спецсимволы (0.363375ms)
+✔ индекс экранирует данные runtime (4.950292ms)
+✔ индекс: E01/E02 Implemented / awaiting review со ссылками, E03–E05 Not implemented без ссылок (0.968167ms)
+✔ smoke: начальный текст счётчика не «0» (значение появляется только после инициализации Datastar) (0.113709ms)
+▶ HTTP server
+  ✔ слушает только 127.0.0.1 на эфемерном порту (0.469583ms)
+  ✔ GET /healthz → 200 JSON с версией и хешем runtime (13.908291ms)
+  ✔ GET / → индекс: версия runtime, статусы E01–E05, строгая CSP без скриптов (3.040167ms)
+  ✔ GET /smoke → реальные data-атрибуты Datastar, локальный bundle, временная CSP с unsafe-eval (1.609333ms)
+  ✔ CSP: unsafe-eval только на /smoke, unsafe-inline нигде (0.215917ms)
+  ✔ allowlist ассетов: корректные content-type (5.241917ms)
+  ✔ HEAD → заголовки без тела (2.659583ms)
+  ✔ неизвестный маршрут /nope → 404 text/plain (1.615834ms)
+  ✔ неизвестный маршрут /index.html → 404 text/plain (1.903167ms)
+  ✔ неизвестный маршрут /assets/ → 404 text/plain (2.7335ms)
+  ✔ неизвестный маршрут /assets/missing.css → 404 text/plain (0.78ms)
+  ✔ неизвестный маршрут /vendor/datastar/manifest.json → 404 text/plain (0.784791ms)
+  ✔ неизвестный маршрут /vendor/datastar/LICENSE.md → 404 text/plain (0.759292ms)
+  ✔ неизвестный маршрут /vendor/datastar/datastar.js.map → 404 text/plain (0.951667ms)
+  ✔ неизвестный маршрут /src/server.mjs → 404 text/plain (0.4265ms)
+  ✔ неизвестный маршрут /package.json → 404 text/plain (0.276958ms)
+  ✔ неизвестный маршрут /healthz/ → 404 text/plain (0.611792ms)
+  ✔ метод POST → 405 с Allow: GET, HEAD (0.742834ms)
+  ✔ метод PUT → 405 с Allow: GET, HEAD (0.370792ms)
+  ✔ метод PATCH → 405 с Allow: GET, HEAD (0.599042ms)
+  ✔ метод DELETE → 405 с Allow: GET, HEAD (1.12875ms)
+  ✔ метод OPTIONS → 405 с Allow: GET, HEAD (0.340917ms)
+  ✔ метод TRACE → 405 с Allow: GET, HEAD (0.824667ms)
+  ✔ path traversal / некорректный путь "/../package.json" → 400/404, без утечки файлов (1.059959ms)
+  ✔ path traversal / некорректный путь "/assets/../package.json" → 400/404, без утечки файлов (1.12975ms)
+  ✔ path traversal / некорректный путь "/assets/../../package.json" → 400/404, без утечки файлов (0.974333ms)
+  ✔ path traversal / некорректный путь "/vendor/datastar/../../package.json" → 400/404, без утечки файлов (0.997ms)
+  ✔ path traversal / некорректный путь "/assets/%2e%2e/package.json" → 400/404, без утечки файлов (0.8695ms)
+  ✔ path traversal / некорректный путь "/assets/%2E%2E/%2E%2E/package.json" → 400/404, без утечки файлов (1.154958ms)
+  ✔ path traversal / некорректный путь "/assets/..%2fpackage.json" → 400/404, без утечки файлов (2.257916ms)
+  ✔ path traversal / некорректный путь "/assets/%2e%2e%2fpackage.json" → 400/404, без утечки файлов (0.810791ms)
+  ✔ path traversal / некорректный путь "/assets/%252e%252e/package.json" → 400/404, без утечки файлов (0.528291ms)
+  ✔ path traversal / некорректный путь "/assets\\..\\package.json" → 400/404, без утечки файлов (0.313416ms)
+  ✔ path traversal / некорректный путь "/assets/%5c..%5cpackage.json" → 400/404, без утечки файлов (0.640708ms)
+  ✔ path traversal / некорректный путь "/assets/lab.css%00" → 400/404, без утечки файлов (0.7395ms)
+  ✔ path traversal / некорректный путь "/./healthz" → 400/404, без утечки файлов (0.733833ms)
+  ✔ path traversal / некорректный путь "//127.0.0.1/healthz" → 400/404, без утечки файлов (0.603834ms)
+  ✔ path traversal / некорректный путь "/%zz" → 400/404, без утечки файлов (0.836792ms)
+  ✔ absolute-form request target → 400 (0.479292ms)
+  ✔ чужой Host (DNS rebinding) → 421 (1.229083ms)
+  ✔ Host localhost:<port> допустим (1.121292ms)
+  ✔ слишком длинный URL → 414 (0.740167ms)
+  ✔ слишком большие заголовки → 431 (0.679709ms)
+  ✔ тело у GET → 413 и закрытие соединения (0.42475ms)
+  ✔ незавершённые заголовки → сервер закрывает соединение по headersTimeout (439.768625ms)
+✔ HTTP server (541.011084ms)
+▶ конфигурация
+  ✔ host отличный от 127.0.0.1 запрещён (0.37825ms)
+  ✔ parsePort: default, 0 и диапазон (0.232833ms)
+  ✔ parsePathname (0.045167ms)
+✔ конфигурация (0.715292ms)
+▶ graceful shutdown
+  ✔ idle keep-alive соединение закрывается, порт освобождается, forced=false (57.598917ms)
+  ✔ принятое соединение с частичными заголовками активно: graceful close ждёт, forced teardown закрывает, forced=true (224.766625ms)
+  ✔ принятое соединение без единого байта тоже активно до первого запроса: forced=true, порт освобождён (210.364291ms)
+  ✔ незавершённый ответ закрывается принудительно после forceAfterMs (214.842084ms)
+  ✔ повторный close возвращает тот же результат (5.924958ms)
+✔ graceful shutdown (714.114333ms)
+▶ CLI (npm start)
+  ✔ PORT=0: печатает loopback URL, отвечает, по SIGTERM завершается с кодом 0 (53.4295ms)
+  ✔ некорректный PORT → exit code 1 (35.108625ms)
+✔ CLI (npm start) (88.884542ms)
+ℹ tests 152
+ℹ suites 16
+ℹ pass 152
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 932.051292
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+▶ E01 — Reactive engine
+  ✔ E01-01: канонический сценарий, независимый oracle, повтор детерминирован (555.149541ms)
+  ✔ E01-02: канонический сценарий, независимый oracle, повтор детерминирован (393.203583ms)
+  ✔ E01-03: канонический сценарий, независимый oracle, повтор детерминирован (446.094875ms)
+  ✔ E01-04: канонический сценарий, независимый oracle, повтор детерминирован (456.315958ms)
+  ✔ E01-05: канонический сценарий, независимый oracle, повтор детерминирован (414.583208ms)
+  ✔ E01-06: канонический сценарий, независимый oracle, повтор детерминирован (412.173041ms)
+  ✔ E01-07: канонический сценарий, независимый oracle, повтор детерминирован (416.795292ms)
+  ✔ E01-08: канонический сценарий, независимый oracle, повтор детерминирован (454.235917ms)
+  ✔ индекс E01: восемь сценариев со ссылками на Playground (79.423791ms)
+✔ E01 — Reactive engine (3872.147ms)
+▶ E02 — Lifecycle & cleanup
+  ✔ E02-01: канонический сценарий, независимый oracle (288.191375ms)
+  ✔ E02-02: канонический сценарий, независимый oracle (282.218542ms)
+  ✔ E02-03: канонический сценарий, независимый oracle (432.651167ms)
+  ✔ E02-04: канонический сценарий, независимый oracle (263.260459ms)
+  ✔ E02-05: канонический сценарий, независимый oracle (9649.838667ms)
+  ✔ E02-06: ошибка cleanup наблюдается отдельно от неожиданных, аварийная очистка в finally (274.734917ms)
+  ✔ E02-07: Reset/повтор в фрейме, новый Run и навигация уничтожают фрейм, 5 свежих context (2054.350375ms)
+  ✔ индекс E02: семь сценариев, модуль probe отдаётся как read-only fixture (70.560167ms)
+✔ E02 — Lifecycle & cleanup (13517.793833ms)
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (287.646875ms)
+▶ P00 — Playground isolation qualification (E01-01)
+  ✔ канонический исходник показан без подмены: байты файлов, SHA-256, обвязка отдельно (178.973875ms)
+  ✔ Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle (291.899ms)
+  ✔ pinned bundle: подмена bundle → BLOCKED в оболочке, Run недоступен (143.742416ms)
+  ✔ pinned bundle: фрейм сам отвергает bundle с неверным SHA-256 (вторая линия проверки) (107.415125ms)
+  ✔ Playground Mode: правки HTML, JS и CSS меняют реальный результат; Reset возвращает оригинал (523.187958ms)
+  ✔ ошибки видимы: синтаксис и runtime с file:line, ошибка выражения Datastar, запрещённый импорт (726.407875ms)
+  ✔ новый Run не наследует состояние: новый iframe, глобальные переменные и таймеры не переживают Run (391.236083ms)
+  ✔ sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены (197.878542ms)
+  ✔ оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций (198.819583ms)
+  ✔ внешние ресурсы из фрейма блокируются CSP до сети: fetch, img, import, WebSocket, beacon, CSS, навигация (3211.5045ms)
+  ✔ frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run (63.639917ms)
+✔ P00 — Playground isolation qualification (E01-01) (6158.23075ms)
+▶ Chromium smoke
+  ✔ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (295.532292ms)
+  ✔ индекс: версия runtime, статусы и ссылки E01–E05, без внешних запросов (99.999208ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (655.844167ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (47.74ms)
+✔ Chromium smoke (1214.392333ms)
+ℹ tests 33
+ℹ suites 4
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26161.0595

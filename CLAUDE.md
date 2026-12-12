@@ -8,6 +8,8 @@
 
 - Notion — только через официальный Notion MCP. Браузер, Claude in Chrome, Browser Automation и Computer Use
   как альтернативный доступ запрещены. MCP недоступен — остановиться и сообщить PO.
+- Эксперименты оформляются по Interactive Learning Playground Standard (`docs/INTERACTIVE-LEARNING-PLAYGROUND.md`,
+  раздел AGENTS.md): Research Mode ≠ Playground Mode, P00 isolation gate, без ослабления защиты.
 - GitHub — только аккаунт `nidalA1992` и репозиторий `https://github.com/nidalA1992/datastar-lab`.
   Перед каждым commit/push проверить identity и remote. Без merge, force push и deploy.
 

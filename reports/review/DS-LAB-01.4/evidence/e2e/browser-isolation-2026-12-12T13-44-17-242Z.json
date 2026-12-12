@@ -1,0 +1,48 @@
+{
+  "runId": "2026-12-12T13-44-17-242Z",
+  "playwright": "1.65.2",
+  "node": "v22.17.1",
+  "platform": "darwin arm64",
+  "env": {
+    "PLAYWRIGHT_BROWSERS_PATH": "PROJECT_ROOT/.cache/ms-playwright",
+    "PLAYWRIGHT_SKIP_BROWSER_GC": "1",
+    "TMPDIR": "PROJECT_ROOT/.cache/tmp"
+  },
+  "browsersPath": "PROJECT_ROOT/.cache/ms-playwright",
+  "expectedExecutable": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "launchOptions": {
+    "headless": true,
+    "executablePath": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+  },
+  "pinned": {
+    "revision": "1255",
+    "browserVersion": "159.0.8154.6"
+  },
+  "chromiumVersion": "159.0.8154.6",
+  "mainProcess": [
+    {
+      "pid": 17053,
+      "executable": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+      "profileInLabTmp": true
+    }
+  ],
+  "ownedProcesses": [
+    {
+      "pid": 17053,
+      "ppid": 16992,
+      "command": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 17070,
+      "ppid": 17053,
+      "command": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    },
+    {
+      "pid": 17071,
+      "ppid": 17053,
+      "command": "PROJECT_ROOT/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell"
+    }
+  ],
+  "ownedAliveAfterClose": [],
+  "profileReferencesAfterClose": []
+}

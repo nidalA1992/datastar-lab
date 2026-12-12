@@ -1,0 +1,283 @@
+{
+  "runId": "2026-12-12T13-44-25-580Z",
+  "runs": 5,
+  "suites": [
+    "p00",
+    "e01",
+    "e02"
+  ],
+  "retries": 0,
+  "status": "PASS",
+  "rows": [
+    {
+      "run": 1,
+      "suite": "p00",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 11,
+        "suites": 1,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 6259,
+      "log": "run1-p00.log.txt"
+    },
+    {
+      "run": 1,
+      "suite": "e01",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 9,
+        "suites": 1,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 3605,
+      "log": "run1-e01.log.txt"
+    },
+    {
+      "run": 1,
+      "suite": "e02",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 8,
+        "suites": 1,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 13967,
+      "log": "run1-e02.log.txt"
+    },
+    {
+      "run": 2,
+      "suite": "p00",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 11,
+        "suites": 1,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 6493,
+      "log": "run2-p00.log.txt"
+    },
+    {
+      "run": 2,
+      "suite": "e01",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 9,
+        "suites": 1,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 3587,
+      "log": "run2-e01.log.txt"
+    },
+    {
+      "run": 2,
+      "suite": "e02",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 8,
+        "suites": 1,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 14443,
+      "log": "run2-e02.log.txt"
+    },
+    {
+      "run": 3,
+      "suite": "p00",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 11,
+        "suites": 1,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 6468,
+      "log": "run3-p00.log.txt"
+    },
+    {
+      "run": 3,
+      "suite": "e01",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 9,
+        "suites": 1,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 3630,
+      "log": "run3-e01.log.txt"
+    },
+    {
+      "run": 3,
+      "suite": "e02",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 8,
+        "suites": 1,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 14285,
+      "log": "run3-e02.log.txt"
+    },
+    {
+      "run": 4,
+      "suite": "p00",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 11,
+        "suites": 1,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 6331,
+      "log": "run4-p00.log.txt"
+    },
+    {
+      "run": 4,
+      "suite": "e01",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 9,
+        "suites": 1,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 3692,
+      "log": "run4-e01.log.txt"
+    },
+    {
+      "run": 4,
+      "suite": "e02",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 8,
+        "suites": 1,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 14216,
+      "log": "run4-e02.log.txt"
+    },
+    {
+      "run": 5,
+      "suite": "p00",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 11,
+        "suites": 1,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 6263,
+      "log": "run5-p00.log.txt"
+    },
+    {
+      "run": 5,
+      "suite": "e01",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 9,
+        "suites": 1,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 3620,
+      "log": "run5-e01.log.txt"
+    },
+    {
+      "run": 5,
+      "suite": "e02",
+      "exitCode": 0,
+      "signal": null,
+      "counts": {
+        "tests": 8,
+        "suites": 1,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "durationMs": 14054,
+      "log": "run5-e02.log.txt"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+taken_at_utc: 2026-12-12T13:41:27Z
+pattern: playwright_chromiumdev_profile|playwright-artifacts|playwright_firefoxdev|datastar|ds-lab (сторонние записи не перечисляются — только счётчик)
+/private/tmp: total=204 lab-matching:
+  (none)
+USER_TMPDIR: total=953 lab-matching:
+  (none)

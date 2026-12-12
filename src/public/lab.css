@@ -61,3 +61,4 @@ button {
   color: inherit;
   cursor: pointer;
 }
+.status-implemented { background: #dcfce7; color: #14532d; }

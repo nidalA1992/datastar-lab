@@ -1,0 +1,149 @@
+$ npm run test:e2e  (cwd: .cache/mutation/2026-12-12T13-47-58-283Z/m5a)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+▶ E01 — Reactive engine
+  ✔ E01-01: канонический сценарий, независимый oracle, повтор детерминирован (405.298291ms)
+  ✔ E01-02: канонический сценарий, независимый oracle, повтор детерминирован (389.93075ms)
+  ✔ E01-03: канонический сценарий, независимый oracle, повтор детерминирован (395.66675ms)
+  ✔ E01-04: канонический сценарий, независимый oracle, повтор детерминирован (380.804083ms)
+  ✔ E01-05: канонический сценарий, независимый oracle, повтор детерминирован (392.762958ms)
+  ✔ E01-06: канонический сценарий, независимый oracle, повтор детерминирован (392.855542ms)
+  ✔ E01-07: канонический сценарий, независимый oracle, повтор детерминирован (380.565583ms)
+  ✔ E01-08: канонический сценарий, независимый oracle, повтор детерминирован (398.235542ms)
+  ✔ индекс E01: восемь сценариев со ссылками на Playground (73.266208ms)
+✔ E01 — Reactive engine (3315.571042ms)
+▶ E02 — Lifecycle & cleanup
+  ✔ E02-01: канонический сценарий, независимый oracle (271.498666ms)
+  ✖ E02-02: канонический сценарий, независимый oracle (292.446125ms)
+  ✖ E02-03: канонический сценарий, независимый oracle (394.454167ms)
+  ✖ E02-04: канонический сценарий, независимый oracle (279.678375ms)
+  ✔ E02-05: канонический сценарий, независимый oracle (10066.675584ms)
+  ✔ E02-06: ошибка cleanup наблюдается отдельно от неожиданных, аварийная очистка в finally (281.793917ms)
+  ✔ E02-07: Reset/повтор в фрейме, новый Run и навигация уничтожают фрейм, 5 свежих context (2154.831833ms)
+  ✔ индекс E02: семь сценариев, модуль probe отдаётся как read-only fixture (76.249667ms)
+✖ E02 — Lifecycle & cleanup (14045.999375ms)
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (300.066333ms)
+▶ P00 — Playground isolation qualification (E01-01)
+  ✔ канонический исходник показан без подмены: байты файлов, SHA-256, обвязка отдельно (128.300208ms)
+  ✔ Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle (240.508458ms)
+  ✔ pinned bundle: подмена bundle → BLOCKED в оболочке, Run недоступен (98.287125ms)
+  ✔ pinned bundle: фрейм сам отвергает bundle с неверным SHA-256 (вторая линия проверки) (94.861833ms)
+  ✔ Playground Mode: правки HTML, JS и CSS меняют реальный результат; Reset возвращает оригинал (490.744291ms)
+  ✔ ошибки видимы: синтаксис и runtime с file:line, ошибка выражения Datastar, запрещённый импорт (710.011375ms)
+  ✔ новый Run не наследует состояние: новый iframe, глобальные переменные и таймеры не переживают Run (390.321542ms)
+  ✔ sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены (178.183292ms)
+  ✔ оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций (182.640666ms)
+  ✔ внешние ресурсы из фрейма блокируются CSP до сети: fetch, img, import, WebSocket, beacon, CSS, навигация (3213.397666ms)
+  ✔ frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run (89.064333ms)
+✔ P00 — Playground isolation qualification (E01-01) (5917.366916ms)
+▶ Chromium smoke
+  ✔ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (261.988917ms)
+  ✔ индекс: версия runtime, статусы и ссылки E01–E05, без внешних запросов (88.242042ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (645.542875ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (59.636958ms)
+✔ Chromium smoke (1166.230042ms)
+ℹ tests 33
+ℹ suites 4
+ℹ pass 30
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25674.498875
+
+✖ failing tests:
+
+test at tests/e2e/e02-lifecycle.test.mjs:66:5
+✖ E02-02: канонический сценарий, независимый oracle (292.446125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      a: 1,
+      activeAfterChange: 1,
+      activeAfterReadd: 1,
+      activeAfterRemove: 0,
+  ...
+      sameValueCleanups: 1,
+  +   zombie: 4
+  -   zombie: 0
+    }
+  
+      at TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m5a/tests/e2e/e02-lifecycle.test.mjs:75:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:453:9)
+      at process.callbackTrampoline (node:internal/async_hooks:130:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { appliesAfterChange: 1, cleanupsAfterChange: 1, activeAfterChange: 1, pingV1: 0, pingV2: 1, sameValueApplies: 1, sameValueCleanups: 1, activeAfterSame: 1, clickA: 0, clickB: 1, a: 1, b: 1, activeAfterRemove: 0, handlerAfterRemove: 0, effectAfterRemove: 0, activeAfterReadd: 1, zombie: 4, maxCleanupsPerId: 1 },
+    expected: { appliesAfterChange: 1, cleanupsAfterChange: 1, activeAfterChange: 1, pingV1: 0, pingV2: 1, sameValueApplies: 1, sameValueCleanups: 1, activeAfterSame: 1, clickA: 0, clickB: 1, a: 1, b: 1, activeAfterRemove: 0, handlerAfterRemove: 0, effectAfterRemove: 0, activeAfterReadd: 1, zombie: 0, maxCleanupsPerId: 1 },
+    operator: 'deepStrictEqual'
+  }
+
+test at tests/e2e/e02-lifecycle.test.mjs:66:5
+✖ E02-03: канонический сценарий, независимый oracle (394.454167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      activeAfterChild: 2,
+      activeAfterParent: 0,
+      cleanupsAfterChild: 1,
+      cleanupsAfterParent: 2,
+  ...
+      timeouts: 0,
+  +   zombie: 3
+  -   zombie: 0
+    }
+  
+      at TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m5a/tests/e2e/e02-lifecycle.test.mjs:75:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:453:9)
+      at process.callbackTrampoline (node:internal/async_hooks:130:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { mounted: 3, activeAfterChild: 2, cleanupsAfterChild: 1, idsAfterChild: 'P,C2', activeAfterParent: 0, cleanupsAfterParent: 2, listeners: 0, intervals: 0, timeouts: 0, observers: 0, effects: 0, handlerDelta: 0, effectDelta: 0, intervalDelta: 0, observerDelta: 0, zombie: 3, maxCleanupsPerId: 1 },
+    expected: { mounted: 3, activeAfterChild: 2, cleanupsAfterChild: 1, idsAfterChild: 'P,C2', activeAfterParent: 0, cleanupsAfterParent: 2, listeners: 0, intervals: 0, timeouts: 0, observers: 0, effects: 0, handlerDelta: 0, effectDelta: 0, intervalDelta: 0, observerDelta: 0, zombie: 0, maxCleanupsPerId: 1 },
+    operator: 'deepStrictEqual'
+  }
+
+test at tests/e2e/e02-lifecycle.test.mjs:66:5
+✖ E02-04: канонический сценарий, независимый oracle (279.678375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      active: 1,
+      clicksDelta: 1,
+      idChanged: true,
+      identityPreserved: true,
+  ...
+      separateRemoveActive: 0,
+  +   zombie: 3
+  -   zombie: 0
+    }
+  
+      at TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m5a/tests/e2e/e02-lifecycle.test.mjs:75:16)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:453:9)
+      at process.callbackTrampoline (node:internal/async_hooks:130:17)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { moveApply: 1, moveCleanup: 1, identityPreserved: true, idChanged: true, sameTurnApply: 1, sameTurnCleanup: 1, separateRemoveActive: 0, separateReinsertActive: 1, clicksDelta: 1, pingDelta: 1, active: 1, zombie: 3, maxCleanupsPerId: 1 },
+    expected: { moveApply: 1, moveCleanup: 1, identityPreserved: true, idChanged: true, sameTurnApply: 1, sameTurnCleanup: 1, separateRemoveActive: 0, separateReinsertActive: 1, clicksDelta: 1, pingDelta: 1, active: 1, zombie: 0, maxCleanupsPerId: 1 },
+    operator: 'deepStrictEqual'
+  }
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=1 signal=null

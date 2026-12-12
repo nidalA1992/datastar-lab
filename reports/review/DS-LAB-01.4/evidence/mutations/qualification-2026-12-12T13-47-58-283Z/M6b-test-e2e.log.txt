@@ -1,0 +1,79 @@
+$ npm run test:e2e  (cwd: .cache/mutation/2026-12-12T13-47-58-283Z/m6b)
+
+> datastar-lab@0.1.0 test:e2e
+> node scripts/run-isolated.mjs node --test --test-concurrency=1 --test-reporter=spec "tests/e2e/**/*.test.mjs"
+
+▶ E01 — Reactive engine
+  ✔ E01-01: канонический сценарий, независимый oracle, повтор детерминирован (403.205958ms)
+  ✔ E01-02: канонический сценарий, независимый oracle, повтор детерминирован (377.199792ms)
+  ✔ E01-03: канонический сценарий, независимый oracle, повтор детерминирован (396.928542ms)
+  ✔ E01-04: канонический сценарий, независимый oracle, повтор детерминирован (394.990583ms)
+  ✔ E01-05: канонический сценарий, независимый oracle, повтор детерминирован (391.624416ms)
+  ✔ E01-06: канонический сценарий, независимый oracle, повтор детерминирован (393.513917ms)
+  ✔ E01-07: канонический сценарий, независимый oracle, повтор детерминирован (384.618375ms)
+  ✔ E01-08: канонический сценарий, независимый oracle, повтор детерминирован (391.390583ms)
+  ✔ индекс E01: восемь сценариев со ссылками на Playground (73.282458ms)
+✔ E01 — Reactive engine (3316.323708ms)
+▶ E02 — Lifecycle & cleanup
+  ✔ E02-01: канонический сценарий, независимый oracle (270.467209ms)
+  ✔ E02-02: канонический сценарий, независимый oracle (291.235708ms)
+  ✔ E02-03: канонический сценарий, независимый oracle (427.551458ms)
+  ✔ E02-04: канонический сценарий, независимый oracle (270.329833ms)
+  ✔ E02-05: канонический сценарий, независимый oracle (10123.319709ms)
+  ✔ E02-06: ошибка cleanup наблюдается отдельно от неожиданных, аварийная очистка в finally (279.941375ms)
+  ✔ E02-07: Reset/повтор в фрейме, новый Run и навигация уничтожают фрейм, 5 свежих context (2140.559333ms)
+  ✔ индекс E02: семь сценариев, модуль probe отдаётся как read-only fixture (76.905667ms)
+✔ E02 — Lifecycle & cleanup (14105.086459ms)
+✔ изоляция: запускается проверенный до запуска headless shell из локального кеша, процессы завершаются (305.055125ms)
+▶ P00 — Playground isolation qualification (E01-01)
+  ✔ канонический исходник показан без подмены: байты файлов, SHA-256, обвязка отдельно (130.77925ms)
+  ✔ Research Mode: канонический E01-01 выполняется на pinned Datastar, независимый oracle (243.035583ms)
+  ✔ pinned bundle: подмена bundle → BLOCKED в оболочке, Run недоступен (95.5125ms)
+  ✔ pinned bundle: фрейм сам отвергает bundle с неверным SHA-256 (вторая линия проверки) (92.449542ms)
+  ✔ Playground Mode: правки HTML, JS и CSS меняют реальный результат; Reset возвращает оригинал (495.28875ms)
+  ✔ ошибки видимы: синтаксис и runtime с file:line, ошибка выражения Datastar, запрещённый импорт (708.434625ms)
+  ✔ новый Run не наследует состояние: новый iframe, глобальные переменные и таймеры не переживают Run (402.923208ms)
+  ✔ sandbox: нет доступа к DOM, storage, cookies оболочки; popups, top navigation и формы запрещены (179.47575ms)
+  ✖ оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций (183.930125ms)
+  ✔ внешние ресурсы из фрейма блокируются CSP до сети: fetch, img, import, WebSocket, beacon, CSS, навигация (3199.687958ms)
+  ✔ frame-документ, открытый напрямую, остаётся в sandbox и ничего не выполняет без session/run (75.70725ms)
+✖ P00 — Playground isolation qualification (E01-01) (5914.382125ms)
+▶ Chromium smoke
+  ✔ счётчик на реальном Datastar: 0 → 1 → 2 → 1 (251.54025ms)
+  ✔ индекс: версия runtime, статусы и ссылки E01–E05, без внешних запросов (88.405459ms)
+  ✔ чувствительность: при подмене bundle заглушкой счётчик не инициализируется (647.509583ms)
+  ✔ guard: внешний запрос блокируется и фиксируется (56.687333ms)
+✔ Chromium smoke (1147.748333ms)
+ℹ tests 33
+ℹ suites 4
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25683.454209
+
+✖ failing tests:
+
+test at tests/e2e/playground-p00.test.mjs:294:3
+✖ оболочка отвергает поддельные и посторонние сообщения и не выполняет по ним операций (183.930125ms)
+  AssertionError [ERR_ASSERTION]: сообщение не от iframe отвергнуто, валидное принято как текст
+  + actual - expected
+  
+    [
+  +   'не от iframe',
+      '<img src=x onerror=alert(1)>'
+    ]
+  
+      at TestContext.<anonymous> (file://PROJECT_ROOT/.cache/mutation/2026-12-12T13-47-58-283Z/m6b/tests/e2e/playground-p00.test.mjs:333:14)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'не от iframe', '<img src=x onerror=alert(1)>' ],
+    expected: [ '<img src=x onerror=alert(1)>' ],
+    operator: 'deepStrictEqual'
+  }
+[isolation] PLAYWRIGHT_BROWSERS_PATH=PROJECT_ROOT/.cache/ms-playwright PLAYWRIGHT_SKIP_BROWSER_GC=1 TMPDIR=PROJECT_ROOT/.cache/tmp
+
+exit=1 signal=null
